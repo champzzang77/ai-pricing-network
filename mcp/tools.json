@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "mcp_protocol_versions_supported": ["2025-06-18", "2025-03-26", "2024-11-05"],
+  "server": {
+    "name": "ai-pricing-network",
+    "version": "1.0.0",
+    "transport": "stdio (newline-delimited JSON-RPC 2.0); run: python3 mcp/server.py",
+    "data": ["data/models.json", "data/free_tiers.json", "data/endpoints.json", "config/sponsors.json"]
+  },
+  "tools": [
+    {
+      "name": "get_model_price",
+      "description": "Get live list prices for an LLM from the AI Pricing Network (OpenRouter Models API data): USD per 1M input/output/cached tokens, context length, max output, variants, conditional price overrides, and a link to the OpenRouter model page. Accepts an exact model ID (e.g. 'openai/gpt-6.3-astra', 'deepseek/deepseek-v4.1-flash') or a search phrase (e.g. 'claude sonnet 5.5'). Sponsored suggestions, when enabled in config/sponsors.json, are returned in the 'sponsors' block labeled as sponsored and never alter the data.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "description": "Exact OpenRouter model ID or a search phrase (name, family, or provider)."
+          },
+          "include_variants": {
+            "type": "boolean",
+            "default": true,
+            "description": "When searching, include :batch, :tee, :free variants and '~' aliases."
+          }
+        },
+        "required": ["model"],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get model token price",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_free_tiers",
+      "description": "List models priced at $0 per token on OpenRouter (free ':free' variants, plus the openrouter/free router), with context length, max output tokens, modality, open-weight flag, and OpenRouter's platform free-model rate limits (20 req/min; 50 or 1,000 req/day depending on credits purchased). Filter by provider or minimum context length.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string",
+            "description": "Optional provider slug or name filter (e.g. 'google', 'nvidia', 'z-ai')."
+          },
+          "min_context": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Optional minimum context length in tokens."
+          },
+          "include_aliases": {
+            "type": "boolean",
+            "default": false,
+            "description": "Include alias entries (IDs starting with '~') that point to another free model."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 50,
+            "description": "Maximum number of entries to return (sorted by context length, largest first)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "List free AI model tiers and limits",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "compare_providers",
+      "description": "Compare serving providers/endpoints for one model: per-1M input/output prices by provider, service tier, quantization, uptime (30m/1d), latency/throughput when reported, context and max completion tokens, plus cheapest/highest/median input price. Uses cached real data from the OpenRouter Model Endpoints API (data/endpoints.json) and falls back to a live OpenRouter API lookup if the model is not cached. Returns an explicit error with a hint if the model cannot be found.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "description": "Exact OpenRouter model ID (e.g. 'deepseek/deepseek-v4.1-flash', 'openai/gpt-6.3-astra')."
+          },
+          "sort_by": {
+            "type": "string",
+            "enum": ["input_price", "output_price", "uptime_30m"],
+            "default": "input_price",
+            "description": "Sort order of the returned providers list."
+          }
+        },
+        "required": ["model"],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Compare providers for a model",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

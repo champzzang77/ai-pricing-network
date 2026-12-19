@@ -1,0 +1,49 @@
+# LLM Token Pricing Index & Change Log
+> Input, output, and cache token prices per 1M tokens for every model listed on OpenRouter — with a baseline snapshot for future price-change diffs.
+
+Canonical: https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/
+Source: OpenRouter Models API (https://openrouter.ai/api/v1/models) — fetched 2026-12-19T12:47:18Z
+Unit: USD per 1,000,000 tokens. Currency: USD.
+No prices are estimated; all values come from the live API response.
+
+## Key facts
+- Canonical models: 451 (API entries: 479; 28 alias entries start with '~')
+- Providers: 58
+- Free entries: 15 (13 canonical)
+- Variants (canonical): standard 335, batch 91, free 12, tee 13
+- Models with tiered/time price overrides: 81
+
+## Machine-readable files
+- [data.json](https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/data.json): full catalog, providers, stats, diff log summary, sponsor config state
+- [index.md](https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/index.md): Markdown summary
+- [index.html](https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/index.html): human-readable site
+- Global dataset: data/models.json (models), data/free_tiers.json (free tiers), data/diff_log.json (snapshots/diffs), data/endpoints.json (provider endpoints)
+- Unified schema: api/schema.json · MCP tools: get_model_price, list_free_tiers, compare_providers
+
+## Headline models (USD per 1M tokens: input / output / cached input)
+- openai/gpt-6.3-astra (OpenAI: GPT-6.3 Astra): $8.00 / $40.00 / $0.40, context 1,050,000 [OpenAI flagship]
+- openai/gpt-6.2-sol (OpenAI: GPT-6.2 Sol): $2.00 / $10.00 / $0.10, context 1,050,000 [OpenAI mid-tier]
+- openai/gpt-6-luna (OpenAI: GPT-6 Luna): $0.10 / $0.50 / $0.01, context 1,050,000 [OpenAI low-cost]
+- anthropic/claude-fable-5.2 (Anthropic: Claude Fable 5.2): $8.00 / $40.00 / $0.20, context 1,000,000 [Anthropic frontier]
+- anthropic/claude-sonnet-5.5 (Anthropic: Claude Sonnet 5.5): $2.00 / $10.00 / $0.10, context 1,000,000 [Anthropic balanced]
+- anthropic/claude-haiku-5.5 (Anthropic: Claude Haiku 5.5): $0.10 / $0.50 / $0.01, context 1,000,000 [Anthropic small]
+- google/gemini-4-neon (Google: Gemini 4 Neon): $3.00 / $15.00 / $0.15, context 1,048,576 [Google flagship]
+- google/gemini-3.8-flash (Google: Gemini 3.8 Flash): $0.825 / $4.12 / $0.0825, context 1,048,576 [Google flash]
+- google/gemini-3.5-flash-lite (Google: Gemini 3.5 Flash Lite): $0.30 / $2.50 / $0.03, context 1,048,576 [Google lite]
+- deepseek/deepseek-v4.1-flash (DeepSeek: DeepSeek V4.1 Flash): $0.05 / $0.48 / $0.018, context 1,048,576 [DeepSeek value]
+- deepseek/deepseek-v4-pro (DeepSeek: DeepSeek V4 Pro 0423): $0.881228 / $1.51 / $0.20, context 1,048,576 [DeepSeek pro]
+- x-ai/grok-4.7 (SpaceXSI: Grok 4.7): $2.00 / $6.00 / $0.50, context 500,000 [xAI]
+- qwen/qwen3-coder (Qwen: Qwen3 Coder 480B A35B): $0.30 / $1.00 / $0.10, context 262,144 [Qwen open-weight]
+- z-ai/glm-5.3 (Z.ai: GLM 5.3): $0.0697 / $1.40 / $0.0689, context 1,048,576 [Z.ai open-weight]
+- mistralai/mistral-5-flash (Mistral: Mistral 5 Flash): $0.084 / $0.24 / $0.01, context 1,048,576 [Mistral]
+- moonshotai/kimi-k3.1-pro (MoonshotAI: Kimi K3.1 Pro): $0.207 / $8.10 / $0.155, context 1,048,576 [Moonshot]
+
+## Usage notes
+- Use exact IDs (e.g. openai/gpt-6.3-astra). ':batch' = batch pricing, ':tee' = TEE pricing, ':free' = free variant.
+- Check pricing.overrides for conditional prices (min_prompt_tokens thresholds, UTC day/time schedules).
+- is_free = id ends with ':free' OR $0 input+output with no per-request fee.
+- Sponsored links (/go/{provider}) are labeled and use rel="sponsored nofollow"; all slots ship inactive with placeholder affiliate IDs.
+
+## Network sites
+- [AI Free Tiers & Limits Index](https://champzzang77.github.io/ai-pricing-network/sites/free-tiers/index.html): Index of AI models that are free to call ($0 input and output per token) with context window, max output tokens, modality, and OpenRouter free-variant rate limits. (data: https://champzzang77.github.io/ai-pricing-network/sites/free-tiers/data.json)
+- [GPU Cloud & Inference Rate Comparison](https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/index.html): Phase 1 layout and schema for GPU cloud / inference rate comparison. No GPU prices have been collected yet; placeholder fields are explicitly marked not_collected. (data: https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/data.json)

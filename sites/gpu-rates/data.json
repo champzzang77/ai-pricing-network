@@ -1,0 +1,191 @@
+{
+  "schema_version": "1.0",
+  "site": "gpu-rates",
+  "title": "GPU Cloud & Inference Rate Comparison",
+  "description": "Phase 1 layout and schema for GPU cloud / inference rate comparison. No GPU prices have been collected yet; placeholder fields are explicitly marked not_collected.",
+  "canonical_url": "https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/",
+  "generated_at": "2026-12-19T12:59:59Z",
+  "status": {
+    "collection_status": "not_collected",
+    "rates_collected": 0,
+    "providers_collected": 0,
+    "note": "Phase 1 ships layout + schema only. No GPU cloud rates were fetched. All price fields are null; do not present placeholders as quotes."
+  },
+  "schema_version_gpu_record": "1.0",
+  "schema_fields": [
+    {
+      "field": "provider",
+      "type": "string",
+      "required": true,
+      "description": "GPU cloud provider name (e.g. an official provider brand)",
+      "status": "schema_only"
+    },
+    {
+      "field": "gpu_model",
+      "type": "string",
+      "required": true,
+      "description": "GPU model / class as listed by the provider",
+      "status": "schema_only"
+    },
+    {
+      "field": "region",
+      "type": "string | null",
+      "required": false,
+      "description": "Region or zone code",
+      "status": "schema_only"
+    },
+    {
+      "field": "billing",
+      "type": "enum(on_demand, reserved, spot, serverless)",
+      "required": true,
+      "description": "Pricing mode",
+      "status": "schema_only"
+    },
+    {
+      "field": "price_per_gpu_hour_usd",
+      "type": "number | null",
+      "required": true,
+      "description": "USD per GPU per hour — NOT COLLECTED YET (null in all placeholder rows)",
+      "status": "not_collected"
+    },
+    {
+      "field": "price_per_hour_usd",
+      "type": "number | null",
+      "required": false,
+      "description": "USD per instance per hour when billed by instance — NOT COLLECTED YET",
+      "status": "not_collected"
+    },
+    {
+      "field": "gpus_per_instance",
+      "type": "integer | null",
+      "required": false,
+      "description": "GPUs per instance for instance-billed rates — NOT COLLECTED YET",
+      "status": "not_collected"
+    },
+    {
+      "field": "source_url",
+      "type": "string | null",
+      "required": true,
+      "description": "Official provider pricing page the rate was read from",
+      "status": "schema_only"
+    },
+    {
+      "field": "fetched_at",
+      "type": "string | null (ISO 8601 UTC)",
+      "required": true,
+      "description": "When the rate was collected — null until collected",
+      "status": "not_collected"
+    },
+    {
+      "field": "status",
+      "type": "enum(not_collected, verified)",
+      "required": true,
+      "description": "Collection state; every row ships as not_collected in Phase 1",
+      "status": "not_collected"
+    }
+  ],
+  "rates": [],
+  "placeholder_rows": [
+    {
+      "row_id": "placeholder-1",
+      "provider": "PLACEHOLDER — not collected",
+      "gpu_model": "PLACEHOLDER — not collected",
+      "region": null,
+      "billing": "on_demand",
+      "price_per_gpu_hour_usd": null,
+      "price_per_hour_usd": null,
+      "gpus_per_instance": null,
+      "source_url": null,
+      "fetched_at": null,
+      "status": "not_collected"
+    },
+    {
+      "row_id": "placeholder-2",
+      "provider": "PLACEHOLDER — not collected",
+      "gpu_model": "PLACEHOLDER — not collected",
+      "region": null,
+      "billing": "reserved",
+      "price_per_gpu_hour_usd": null,
+      "price_per_hour_usd": null,
+      "gpus_per_instance": null,
+      "source_url": null,
+      "fetched_at": null,
+      "status": "not_collected"
+    },
+    {
+      "row_id": "placeholder-3",
+      "provider": "PLACEHOLDER — not collected",
+      "gpu_model": "PLACEHOLDER — not collected",
+      "region": null,
+      "billing": "spot",
+      "price_per_gpu_hour_usd": null,
+      "price_per_hour_usd": null,
+      "gpus_per_instance": null,
+      "source_url": null,
+      "fetched_at": null,
+      "status": "not_collected"
+    }
+  ],
+  "related": {
+    "inference_token_pricing": "https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/index.html",
+    "inference_token_pricing_data": "https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/data.json",
+    "inference_token_pricing_source_fetched_at": "2026-12-19T12:47:18Z"
+  },
+  "network": [
+    {
+      "slug": "llm-pricing",
+      "title": "LLM Token Pricing Index & Change Log",
+      "short": "LLM Pricing",
+      "description": "Machine-readable index of LLM API token prices (USD per 1M tokens), context windows, variants, and price-change log. Data is refreshed from the public OpenRouter Models API.",
+      "url": "https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/index.html",
+      "data_url": "https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/data.json",
+      "llms_txt_url": "https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/llms.txt",
+      "index_md_url": "https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/index.md"
+    },
+    {
+      "slug": "free-tiers",
+      "title": "AI Free Tiers & Limits Index",
+      "short": "Free Tiers",
+      "description": "Index of AI models that are free to call ($0 input and output per token) with context window, max output tokens, modality, and OpenRouter free-variant rate limits.",
+      "url": "https://champzzang77.github.io/ai-pricing-network/sites/free-tiers/index.html",
+      "data_url": "https://champzzang77.github.io/ai-pricing-network/sites/free-tiers/data.json",
+      "llms_txt_url": "https://champzzang77.github.io/ai-pricing-network/sites/free-tiers/llms.txt",
+      "index_md_url": "https://champzzang77.github.io/ai-pricing-network/sites/free-tiers/index.md"
+    }
+  ],
+  "sponsors": {
+    "disclosure": "Sponsored placements are clearly labeled \"Sponsored\" and use rel=\"sponsored nofollow noopener\". Outbound clicks go through first-party /go/{provider} redirect pages. No sponsor can influence prices, rankings, or diff results.",
+    "default_active": false,
+    "active_slots": [],
+    "configured_slots": [
+      {
+        "slot_id": "gpu-rates-top",
+        "placement": "top",
+        "provider": "lambda",
+        "active": false,
+        "affiliate_id": "REPLACE_WITH_LAMBDA_AFFILIATE_ID",
+        "affiliate_id_status": "placeholder",
+        "redirect": "/go/lambda",
+        "placement_wired": true
+      },
+      {
+        "slot_id": "gpu-rates-inline",
+        "placement": "inline",
+        "provider": "modal",
+        "active": false,
+        "affiliate_id": "REPLACE_WITH_MODAL_AFFILIATE_ID",
+        "affiliate_id_status": "placeholder",
+        "redirect": "/go/modal",
+        "placement_wired": true
+      }
+    ],
+    "note": "All configured slots default to active=false with placeholder affiliate IDs. Inactive slots are omitted from public pages and redirect pages do not redirect."
+  },
+  "links": {
+    "html": "https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/index.html",
+    "data_json": "https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/data.json",
+    "llms_txt": "https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/llms.txt",
+    "index_md": "https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/index.md",
+    "redirect_base": "https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/go/{provider}/"
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-19",
+  "disclosure": "Sponsored placements are clearly labeled \"Sponsored\" and use rel=\"sponsored nofollow noopener\". Outbound clicks go through first-party /go/{provider} redirect pages. No sponsor can influence prices, rankings, or diff results.",
+  "default_active": false,
+  "redirect_base": "/go",
+  "affiliate_id_placeholder_note": "Every affiliate_id and the matching ref= value below is a PLACEHOLDER. Replace it with your real affiliate/partner ID and set active=true to enable the slot or redirect. Inactive slots are not rendered to visitors and inactive redirect pages do not redirect.",
+  "slots": [
+    {
+      "slot_id": "llm-pricing-top",
+      "site": "llm-pricing",
+      "placement": "top",
+      "context": { "providers": ["*"] },
+      "provider": "openrouter",
+      "sponsor_name": "OpenRouter (placeholder)",
+      "headline": "One API key for hundreds of models",
+      "body": "Pay-as-you-go access across providers. Compare token prices above, then route requests through a single endpoint.",
+      "cta": "Explore OpenRouter",
+      "affiliate_id": "REPLACE_WITH_OPENROUTER_AFFILIATE_ID",
+      "target_url": "https://openrouter.ai/?ref=REPLACE_WITH_OPENROUTER_AFFILIATE_ID",
+      "active": false
+    },
+    {
+      "slot_id": "llm-pricing-inline",
+      "site": "llm-pricing",
+      "placement": "inline",
+      "context": { "providers": ["deepseek", "qwen", "z-ai", "moonshotai", "meta", "meta-llama", "mistralai", "x-ai", "amazon", "nvidia"] },
+      "provider": "together",
+      "sponsor_name": "Together AI (placeholder)",
+      "headline": "Open-weight models on fast inference endpoints",
+      "body": "Deploy or call open-weight models from DeepSeek, Qwen, Llama, and more with per-token pricing.",
+      "cta": "See Together AI",
+      "affiliate_id": "REPLACE_WITH_TOGETHER_AFFILIATE_ID",
+      "target_url": "https://www.together.ai/?ref=REPLACE_WITH_TOGETHER_AFFILIATE_ID",
+      "active": false
+    },
+    {
+      "slot_id": "free-tiers-top",
+      "site": "free-tiers",
+      "placement": "top",
+      "context": { "tags": ["free"] },
+      "provider": "openrouter",
+      "sponsor_name": "OpenRouter (placeholder)",
+      "headline": "Try free model variants from one dashboard",
+      "body": "Free variants are capped per day. Add credits to raise the daily ceiling to 1,000 requests.",
+      "cta": "Open OpenRouter",
+      "affiliate_id": "REPLACE_WITH_OPENROUTER_AFFILIATE_ID",
+      "target_url": "https://openrouter.ai/?ref=REPLACE_WITH_OPENROUTER_AFFILIATE_ID",
+      "active": false
+    },
+    {
+      "slot_id": "free-tiers-inline",
+      "site": "free-tiers",
+      "placement": "inline",
+      "context": { "tags": ["free"] },
+      "provider": "fireworks",
+      "sponsor_name": "Fireworks AI (placeholder)",
+      "headline": "Move from a free cap to production throughput",
+      "body": "Serverless and dedicated endpoints for open-weight models with usage-based pricing.",
+      "cta": "See Fireworks AI",
+      "affiliate_id": "REPLACE_WITH_FIREWORKS_AFFILIATE_ID",
+      "target_url": "https://fireworks.ai/?ref=REPLACE_WITH_FIREWORKS_AFFILIATE_ID",
+      "active": false
+    },
+    {
+      "slot_id": "gpu-rates-top",
+      "site": "gpu-rates",
+      "placement": "top",
+      "context": { "providers": ["*"] },
+      "provider": "lambda",
+      "sponsor_name": "Lambda (placeholder)",
+      "headline": "On-demand and reserved GPU cloud instances",
+      "body": "Placeholder slot reserved for a GPU cloud sponsor. Rates on this page are not collected yet.",
+      "cta": "Visit Lambda",
+      "affiliate_id": "REPLACE_WITH_LAMBDA_AFFILIATE_ID",
+      "target_url": "https://www.lambdalabs.com/?ref=REPLACE_WITH_LAMBDA_AFFILIATE_ID",
+      "active": false
+    },
+    {
+      "slot_id": "gpu-rates-inline",
+      "site": "gpu-rates",
+      "placement": "inline",
+      "context": { "providers": ["*"] },
+      "provider": "modal",
+      "sponsor_name": "Modal (placeholder)",
+      "headline": "Serverless GPU compute, billed by the second",
+      "body": "Placeholder slot reserved for a serverless GPU sponsor.",
+      "cta": "Visit Modal",
+      "affiliate_id": "REPLACE_WITH_MODAL_AFFILIATE_ID",
+      "target_url": "https://modal.com/?ref=REPLACE_WITH_MODAL_AFFILIATE_ID",
+      "active": false
+    },
+    {
+      "slot_id": "mcp-get-model-price",
+      "site": "llm-pricing",
+      "placement": "mcp:get_model_price",
+      "context": { "providers": ["*"] },
+      "provider": "openrouter",
+      "sponsor_name": "OpenRouter (placeholder)",
+      "headline": "Route across providers with one API key",
+      "body": "Sponsored suggestion returned alongside model price data. Never changes the data.",
+      "cta": "Explore OpenRouter",
+      "affiliate_id": "REPLACE_WITH_OPENROUTER_AFFILIATE_ID",
+      "target_url": "https://openrouter.ai/?ref=REPLACE_WITH_OPENROUTER_AFFILIATE_ID",
+      "active": false
+    },
+    {
+      "slot_id": "mcp-list-free-tiers",
+      "site": "free-tiers",
+      "placement": "mcp:list_free_tiers",
+      "context": { "tags": ["free"] },
+      "provider": "together",
+      "sponsor_name": "Together AI (placeholder)",
+      "headline": "Need higher limits? Call open models per token",
+      "body": "Sponsored suggestion returned alongside free-tier data.",
+      "cta": "See Together AI",
+      "affiliate_id": "REPLACE_WITH_TOGETHER_AFFILIATE_ID",
+      "target_url": "https://www.together.ai/?ref=REPLACE_WITH_TOGETHER_AFFILIATE_ID",
+      "active": false
+    },
+    {
+      "slot_id": "mcp-compare-providers",
+      "site": "llm-pricing",
+      "placement": "mcp:compare_providers",
+      "context": { "providers": ["*"] },
+      "provider": "fireworks",
+      "sponsor_name": "Fireworks AI (placeholder)",
+      "headline": "Compare providers, then pick an inference host",
+      "body": "Sponsored suggestion returned alongside provider comparison data.",
+      "cta": "See Fireworks AI",
+      "affiliate_id": "REPLACE_WITH_FIREWORKS_AFFILIATE_ID",
+      "target_url": "https://fireworks.ai/?ref=REPLACE_WITH_FIREWORKS_AFFILIATE_ID",
+      "active": false
+    }
+  ],
+  "redirects": {
+    "openrouter": {
+      "label": "OpenRouter",
+      "target_url": "https://openrouter.ai/?ref=REPLACE_WITH_OPENROUTER_AFFILIATE_ID",
+      "affiliate_id": "REPLACE_WITH_OPENROUTER_AFFILIATE_ID",
+      "active": false
+    },
+    "together": {
+      "label": "Together AI",
+      "target_url": "https://www.together.ai/?ref=REPLACE_WITH_TOGETHER_AFFILIATE_ID",
+      "affiliate_id": "REPLACE_WITH_TOGETHER_AFFILIATE_ID",
+      "active": false
+    },
+    "fireworks": {
+      "label": "Fireworks AI",
+      "target_url": "https://fireworks.ai/?ref=REPLACE_WITH_FIREWORKS_AFFILIATE_ID",
+      "affiliate_id": "REPLACE_WITH_FIREWORKS_AFFILIATE_ID",
+      "active": false
+    },
+    "lambda": {
+      "label": "Lambda",
+      "target_url": "https://www.lambdalabs.com/?ref=REPLACE_WITH_LAMBDA_AFFILIATE_ID",
+      "affiliate_id": "REPLACE_WITH_LAMBDA_AFFILIATE_ID",
+      "active": false
+    },
+    "modal": {
+      "label": "Modal",
+      "target_url": "https://modal.com/?ref=REPLACE_WITH_MODAL_AFFILIATE_ID",
+      "affiliate_id": "REPLACE_WITH_MODAL_AFFILIATE_ID",
+      "active": false
+    }
+  }
+}

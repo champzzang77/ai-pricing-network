@@ -1,0 +1,414 @@
+#!/usr/bin/env python3
+"""Self-contained checks for the AI Pricing Network MVP (stdlib unittest)."""
+from __future__ import annotations
+
+import copy
+import json
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "mcp"))
+
+import fetch_openrouter as fo  # noqa: E402
+import sponsor_inject as si  # noqa: E402
+import server as mcp_server  # noqa: E402
+
+
+def load(rel: str):
+    return json.loads((ROOT / rel).read_text(encoding="utf-8"))
+
+
+class DataIntegrityTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.models_doc = load("data/models.json")
+        cls.free_doc = load("data/free_tiers.json")
+        cls.diff_log = load("data/diff_log.json")
+        cls.endpoints = load("data/endpoints.json")
+        cls.sponsors_cfg = load("config/sponsors.json")
+
+    def test_counts_are_consistent(self):
+        stats = self.models_doc["stats"]
+        models = self.models_doc["models"]
+        self.assertEqual(stats["entries_total"], len(models))
+        self.assertEqual(stats["canonical_models"], sum(1 for m in models if not m["is_alias"]))
+        self.assertEqual(stats["alias_entries"], sum(1 for m in models if m["is_alias"]))
+        self.assertEqual(stats["free_entries"], sum(1 for m in models if m["is_free"]))
+        self.assertEqual(stats["providers"], len(self.models_doc["providers"]))
+        self.assertGreater(stats["canonical_models"], 100)
+
+    def test_prices_are_live_non_negative_and_converted(self):
+        variable = 0
+        for m in self.models_doc["models"]:
+            p = m["pricing"]
+            raw = p["raw_per_token"]
+            self.assertIn("prompt", raw)
+            raw_prompt = float(raw["prompt"])
+            if m.get("is_variable_priced"):
+                # OpenRouter uses -1 for route-dependent pricing: null per-1M, never negative
+                variable += 1
+                self.assertEqual(raw_prompt, -1.0)
+                self.assertIsNone(p["input_per_1m"])
+                self.assertIsNone(p["output_per_1m"])
+                self.assertFalse(m["is_free"])
+                continue
+            self.assertAlmostEqual(p["input_per_1m"], raw_prompt * 1_000_000, places=5)
+            self.assertAlmostEqual(p["output_per_1m"], float(raw["completion"]) * 1_000_000, places=5)
+            self.assertGreaterEqual(p["input_per_1m"], 0)
+            self.assertGreaterEqual(p["output_per_1m"], 0)
+        self.assertEqual(variable, self.models_doc["stats"]["variable_priced_canonical"] + sum(
+            1 for m in self.models_doc["models"] if m.get("is_variable_priced") and m["is_alias"]
+        ))
+        self.assertGreater(variable, 0)
+
+    def test_free_definition(self):
+        tiers = self.free_doc["free_tiers"]
+        self.assertEqual(len(tiers), self.models_doc["stats"]["free_entries"])
+        for t in tiers:
+            self.assertEqual(t["pricing"]["input_per_1m"], 0)
+            self.assertEqual(t["pricing"]["output_per_1m"], 0)
+        # Per-request media models are zero-priced but NOT free
+        zero_not_free = [m for m in self.models_doc["models"] if m["is_zero_priced"] and not m["is_free"]]
+        self.assertEqual(len(zero_not_free), self.models_doc["stats"]["zero_priced_but_not_free"])
+        for m in zero_not_free:
+            self.assertTrue((m["pricing"].get("per_request_usd") or 0) > 0)
+            self.assertNotIn(m["id"], {t["id"] for t in tiers})
+
+    def test_rate_limit_policy_is_cited(self):
+        policy = self.free_doc["rate_limit_policy"]
+        self.assertIn("openrouter.ai/docs", policy["source"])
+        tiers = {t["credits_purchased_all_time_usd"]: t for t in policy["tiers"]}
+        self.assertEqual(tiers["less than 10"]["requests_per_day"], 50)
+        self.assertEqual(tiers["at least 10"]["requests_per_day"], 1000)
+        for t in policy["tiers"]:
+            self.assertEqual(t["requests_per_minute"], 20)
+
+    def test_diff_log_has_baseline(self):
+        entries = self.diff_log["entries"]
+        self.assertGreaterEqual(len(entries), 1)
+        self.assertEqual(entries[0]["type"], "initial_snapshot")
+        self.assertGreaterEqual(entries[0]["summary"]["models_compared"], 100)
+
+    def test_endpoints_are_real_and_parsed(self):
+        self.assertGreaterEqual(len(self.endpoints["models"]), 5)
+        for mid, ep in self.endpoints["models"].items():
+            self.assertEqual(ep["endpoint_count"], len(ep["endpoints"]))
+            self.assertIn("summary", ep)
+            for e in ep["endpoints"]:
+                self.assertIn("provider_name", e)
+                self.assertGreaterEqual(e["pricing"]["input_per_1m"], 0)
+
+    def test_schema_and_all_json_parse(self):
+        schema = load("api/schema.json")
+        self.assertEqual(schema["$schema"], "https://json-schema.org/draft/2020-12/schema")
+        self.assertIn("ModelPrice", schema["$defs"])
+        self.assertIn("GpuRateRecord", schema["$defs"])
+        self.assertIn("SponsorSlot", schema["$defs"])
+        for rel in [
+            "api/network.json",
+            "mcp/tools.json",
+            "mcp/example_responses.json",
+            "sites/llm-pricing/data.json",
+            "sites/free-tiers/data.json",
+            "sites/gpu-rates/data.json",
+        ]:
+            load(rel)
+
+
+class DiffLogicTests(unittest.TestCase):
+    def _state(self, price=1.0, ctx=1000, free=False):
+        return {
+            "captured_at": "2026-12-19T00:00:00Z",
+            "count": 2,
+            "models": {
+                "a/model": {
+                    "name": "A", "provider": "a", "variant": None, "is_free": free,
+                    "context_length": ctx, "max_completion_tokens": 100,
+                    "price": {
+                        "input_per_1m": price, "output_per_1m": 2.0,
+                        "cache_read_per_1m": None, "cache_write_per_1m": None,
+                    },
+                    "per_request_usd": None,
+                },
+                "b/model": {
+                    "name": "B", "provider": "b", "variant": None, "is_free": False,
+                    "context_length": 500, "max_completion_tokens": 100,
+                    "price": {
+                        "input_per_1m": 3.0, "output_per_1m": 4.0,
+                        "cache_read_per_1m": None, "cache_write_per_1m": None,
+                    },
+                    "per_request_usd": None,
+                },
+            },
+        }
+
+    def test_initial_snapshot(self):
+        d = fo.diff_states(None, self._state())
+        self.assertEqual(d["type"], "initial_snapshot")
+        self.assertFalse(d["changed"])
+
+    def test_no_change(self):
+        d = fo.diff_states(self._state(), self._state())
+        self.assertEqual(d["type"], "no_change")
+        self.assertFalse(d["changed"])
+
+    def test_price_context_and_membership_changes(self):
+        prev = self._state()
+        cur = self._state(price=1.5, ctx=2000, free=True)
+        cur["models"]["c/new"] = copy.deepcopy(cur["models"]["b/model"])
+        del cur["models"]["b/model"]
+        cur["count"] = 2
+        d = fo.diff_states(prev, cur)
+        self.assertTrue(d["changed"])
+        self.assertEqual(d["type"], "price_diff")
+        self.assertEqual(d["summary"]["price_changes"], 1)
+        self.assertEqual(d["changes"]["price"][0]["field"], "input_per_1m")
+        self.assertEqual(d["changes"]["price"][0]["old"], 1.0)
+        self.assertEqual(d["changes"]["price"][0]["new"], 1.5)
+        self.assertEqual(d["summary"]["context_changes"], 1)
+        self.assertEqual(d["summary"]["free_flag_changes"], 1)
+        self.assertEqual(d["changes"]["added"], ["c/new"])
+        self.assertEqual(d["changes"]["removed"], ["b/model"])
+
+    def test_per_1m_conversion(self):
+        self.assertEqual(fo.per_1m("0.000008"), 8.0)
+        self.assertEqual(fo.per_1m("0.00000005"), 0.05)
+        self.assertEqual(fo.per_1m("0"), 0.0)
+        self.assertIsNone(fo.per_1m(None))
+
+
+class SponsorInjectionTests(unittest.TestCase):
+    def setUp(self):
+        self.cfg = load("config/sponsors.json")
+
+    def test_default_all_inactive(self):
+        for slot in self.cfg["slots"]:
+            self.assertFalse(slot["active"])
+            self.assertIn("REPLACE_WITH", slot["affiliate_id"])
+        for provider, red in self.cfg["redirects"].items():
+            self.assertFalse(red["active"])
+            self.assertIn("REPLACE_WITH", red["affiliate_id"])
+
+    def test_inactive_slot_not_rendered(self):
+        self.assertEqual(si.sponsor_block(self.cfg, "llm-pricing", "top", {"providers": ["*"]})["slots"], [])
+        html_out = si.render_slot_area(self.cfg, "llm-pricing", "top", {"providers": ["*"]})
+        self.assertIn("<!-- sponsor-slot:", html_out)
+        self.assertNotIn("sponsor-card", html_out)
+
+    def test_active_slot_rendering_and_context_match(self):
+        cfg = copy.deepcopy(self.cfg)
+        for s in cfg["slots"]:
+            if s["slot_id"] == "llm-pricing-inline":
+                s["active"] = True
+                s["affiliate_id"] = "REAL_TEST_ID"
+                s["target_url"] = "https://example.org/aff?ref=REAL_TEST_ID"
+        # context match: deepseek is in providers list
+        html_match = si.render_slot_area(cfg, "llm-pricing", "inline", {"providers": ["deepseek"]})
+        self.assertIn("sponsor-card", html_match)
+        self.assertIn('rel="sponsored nofollow noopener"', html_match)
+        self.assertIn('href="go/together/"', html_match)
+        # context miss: openai is not in this slot's provider list
+        html_miss = si.render_slot_area(cfg, "llm-pricing", "inline", {"providers": ["openai"]})
+        self.assertNotIn("sponsor-card", html_miss)
+        self.assertIn("inactive placeholder", html_miss)
+        # JSON block carries the /go/{provider} url
+        block = si.sponsor_block(cfg, "llm-pricing", "inline", {"providers": ["deepseek"]})
+        self.assertEqual(block["slots"][0]["url"], "/go/together")
+        self.assertEqual(block["slots"][0]["affiliate_id_status"], "configured")
+        self.assertTrue(block["disclosure"])
+
+    def test_redirect_pages_inactive_and_active(self):
+        inactive = si.redirect_page_html("openrouter", self.cfg["redirects"]["openrouter"], "LLM Pricing")
+        self.assertIn("SPONSOR LINK INACTIVE (PLACEHOLDER)", inactive)
+        self.assertNotIn("http-equiv=\"refresh\"", inactive)
+        active_entry = {"label": "Test", "target_url": "https://example.org/x?ref=REAL", "active": True}
+        active = si.redirect_page_html("x", active_entry, "LLM Pricing")
+        self.assertIn('http-equiv="refresh"', active)
+        self.assertIn("https://example.org/x?ref=REAL", active)
+
+
+class SiteBuildTests(unittest.TestCase):
+    def test_sites_have_required_files(self):
+        for slug in ["llm-pricing", "free-tiers", "gpu-rates"]:
+            for fname in ["index.html", "data.json", "llms.txt", "index.md"]:
+                path = ROOT / "sites" / slug / fname
+                self.assertTrue(path.exists(), f"missing {path}")
+                self.assertGreater(path.stat().st_size, 500)
+
+    def test_interlinks_present(self):
+        for slug in ["llm-pricing", "free-tiers", "gpu-rates"]:
+            html_text = (ROOT / "sites" / slug / "index.html").read_text(encoding="utf-8")
+            for other in ["llm-pricing", "free-tiers", "gpu-rates"]:
+                self.assertIn(f"/sites/{other}/index.html", html_text)
+            data = load(f"sites/{slug}/data.json")
+            self.assertEqual(len(data["network"]), 2)
+            other_slugs = {n["slug"] for n in data["network"]}
+            self.assertNotIn(slug, other_slugs)
+            self.assertEqual(other_slugs | {slug}, {"llm-pricing", "free-tiers", "gpu-rates"})
+            self.assertEqual(data["sponsors"]["active_slots"], [])
+            self.assertGreater(len(data["sponsors"]["configured_slots"]), 0)
+
+    def test_gpu_site_is_honest_placeholder(self):
+        data = load("sites/gpu-rates/data.json")
+        self.assertEqual(data["status"]["collection_status"], "not_collected")
+        self.assertEqual(data["status"]["rates_collected"], 0)
+        self.assertEqual(data["rates"], [])
+        self.assertGreater(len(data["placeholder_rows"]), 0)
+        for row in data["placeholder_rows"]:
+            self.assertIsNone(row["price_per_gpu_hour_usd"])
+            self.assertIsNone(row["price_per_hour_usd"])
+            self.assertEqual(row["status"], "not_collected")
+        html_text = (ROOT / "sites" / "gpu-rates" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("PLACEHOLDER — NOT COLLECTED", html_text.upper())
+        self.assertIn("No GPU rates have been collected yet", html_text)
+
+    def test_redirect_files_inactive(self):
+        for slug in ["llm-pricing", "free-tiers", "gpu-rates"]:
+            for provider in ["openrouter", "together", "fireworks", "lambda", "modal"]:
+                path = ROOT / "sites" / slug / "go" / provider / "index.html"
+                self.assertTrue(path.exists())
+                text = path.read_text(encoding="utf-8")
+                self.assertIn("not enabled", text)
+                self.assertNotIn("http-equiv=\"refresh\"", text)
+            red = load(f"sites/{slug}/go/redirects.json")
+            for provider, state in red["redirects"].items():
+                self.assertFalse(state["will_redirect"])
+            _red = (ROOT / "sites" / slug / "_redirects").read_text(encoding="utf-8")
+            active_lines = [ln for ln in _red.splitlines() if ln and not ln.startswith("#")]
+            self.assertEqual(active_lines, [])
+
+    def test_llm_site_prices_match_data(self):
+        models = {m["id"]: m for m in load("data/models.json")["models"]}
+        html_text = (ROOT / "sites" / "llm-pricing" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("openai/gpt-6.3-astra", html_text)
+        self.assertEqual(html_text.count("<tr data-search="), load("data/models.json")["stats"]["canonical_models"])
+        self.assertIn("$8.00", html_text)  # GPT-6.3 Astra input
+        self.assertIn("$40.00", html_text)
+        self.assertEqual(models["openai/gpt-6.3-astra"]["pricing"]["input_per_1m"], 8.0)
+
+
+class HubAndDeploymentTests(unittest.TestCase):
+    def test_root_hub_links_all_sites_and_machine_files(self):
+        hub = ROOT / "index.html"
+        self.assertTrue(hub.exists())
+        html_text = hub.read_text(encoding="utf-8")
+        for slug in ["llm-pricing", "free-tiers", "gpu-rates"]:
+            self.assertIn(f"sites/{slug}/index.html", html_text)
+            self.assertIn(f"sites/{slug}/data.json", html_text)
+        for rel in ["api/network.json", "api/schema.json", "mcp/tools.json", "mcp/server.py", "llms.txt"]:
+            self.assertIn(rel, html_text)
+        llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
+        self.assertIn("https://champzzang77.github.io/ai-pricing-network/", llms)
+        for slug in ["llm-pricing", "free-tiers", "gpu-rates"]:
+            self.assertIn(f"/sites/{slug}/data.json", llms)
+        self.assertTrue((ROOT / ".nojekyll").exists())
+
+    def test_github_pages_urls_use_project_subpath(self):
+        cfg = load("config/sites.json")
+        self.assertEqual(cfg["site_base_url"], "https://champzzang77.github.io/ai-pricing-network")
+        for slug in ["llm-pricing", "free-tiers", "gpu-rates"]:
+            self.assertEqual(
+                cfg["sites"][slug]["public_url"],
+                f"https://champzzang77.github.io/ai-pricing-network/sites/{slug}/",
+            )
+            data = load(f"sites/{slug}/data.json")
+            self.assertEqual(data["canonical_url"], cfg["sites"][slug]["public_url"])
+        net = load("api/network.json")
+        self.assertEqual(
+            net["api"]["json_schema"],
+            "https://champzzang77.github.io/ai-pricing-network/api/schema.json",
+        )
+        self.assertEqual(
+            net["sites"]["llm-pricing"]["url"],
+            "https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/index.html",
+        )
+
+    def test_workflow_and_bundle_script(self):
+        wf = (ROOT / ".github/workflows/update-and-deploy.yml").read_text(encoding="utf-8")
+        self.assertIn("cron: '0 */6 * * *'", wf)
+        self.assertIn("workflow_dispatch", wf)
+        self.assertIn("actions/deploy-pages", wf)
+        self.assertTrue((ROOT / "scripts/build_pages_bundle.py").exists())
+
+
+class McpServerTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.store = mcp_server.Store(ROOT)
+        cls.models = {m["id"]: m for m in load("data/models.json")["models"]}
+
+    def _call(self, tool, args):
+        env = mcp_server.call_tool(self.store, tool, args)
+        self.assertFalse(env["isError"], env["content"][0]["text"][:500])
+        return env["structuredContent"]
+
+    def test_initialize_and_tools_list(self):
+        r = mcp_server.handle_message(
+            self.store,
+            {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-06-18"}},
+        )
+        self.assertEqual(r["result"]["protocolVersion"], "2025-06-18")
+        r2 = mcp_server.handle_message(self.store, {"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
+        names = [t["name"] for t in r2["result"]["tools"]]
+        self.assertEqual(names, ["get_model_price", "list_free_tiers", "compare_providers"])
+        # notifications get no response
+        self.assertIsNone(mcp_server.handle_message(self.store, {"jsonrpc": "2.0", "method": "notifications/initialized"}))
+
+    def test_get_model_price_exact(self):
+        r = self._call("get_model_price", {"model": "openai/gpt-6.3-astra"})
+        self.assertTrue(r["matched"])
+        self.assertEqual(r["match_type"], "exact")
+        m = self.models["openai/gpt-6.3-astra"]
+        self.assertEqual(r["model"]["pricing"]["input_per_1m"], m["pricing"]["input_per_1m"])
+        self.assertEqual(r["model"]["pricing"]["output_per_1m"], m["pricing"]["output_per_1m"])
+        self.assertEqual(r["sponsors"]["slots"], [])
+        self.assertTrue(r["sponsors"]["disclosure"])
+        self.assertIn("provider_endpoints", r)
+
+    def test_get_model_price_search_and_not_found(self):
+        r = self._call("get_model_price", {"model": "claude sonnet"})
+        self.assertTrue(r["matched"])
+        self.assertEqual(r["match_type"], "search")
+        self.assertTrue(r["matches"])
+        r2 = self._call("get_model_price", {"model": "zzzz-not-a-model"})
+        self.assertFalse(r2["matched"])
+        self.assertEqual(r2["error"]["code"], "model_not_found")
+
+    def test_list_free_tiers(self):
+        r = self._call("list_free_tiers", {"limit": 100})
+        self.assertEqual(r["total_matching"], load("data/free_tiers.json")["stats"]["free_canonical_models"])
+        self.assertTrue(all(t["pricing"]["input_per_1m"] == 0 for t in r["free_tiers"]))
+        self.assertEqual(r["rate_limit_policy"]["tiers"][0]["requests_per_minute"], 20)
+        r2 = self._call("list_free_tiers", {"provider": "google"})
+        self.assertTrue(all("google" in t["id"] for t in r2["free_tiers"]))
+        r3 = self._call("list_free_tiers", {"min_context": 1_000_000})
+        self.assertTrue(all(t["context_length"] >= 1_000_000 for t in r3["free_tiers"]))
+
+    def test_compare_providers_cached(self):
+        r = self._call("compare_providers", {"model": "deepseek/deepseek-v4.1-flash"})
+        self.assertTrue(r["found"])
+        self.assertTrue(r["providers_available"])
+        self.assertEqual(r["data_origin"], "cache")
+        self.assertEqual(r["endpoint_count"], len(r["providers"]))
+        inputs = [p["input_per_1m"] for p in r["providers"]]
+        self.assertEqual(inputs, sorted(inputs))
+        self.assertEqual(r["sponsors"]["slots"], [])
+
+    def test_unknown_tool_is_error(self):
+        env = mcp_server.call_tool(self.store, "does_not_exist", {})
+        self.assertTrue(env["isError"])
+
+    def test_example_responses_marked(self):
+        ex = load("mcp/example_responses.json")
+        self.assertIn("1_get_model_price_response", ex)
+        self.assertEqual(ex["1_get_model_price_response"]["sponsors"]["slots"], [])
+        example_sponsored = ex["2_get_model_price_with_active_placeholder_sponsor_EXAMPLE"]
+        self.assertEqual(example_sponsored["sponsors"]["slots"][0]["url"], "/go/openrouter")
+        self.assertIn("EXAMPLE", example_sponsored["_example_note"].upper())
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

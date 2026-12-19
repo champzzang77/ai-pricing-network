@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Free Tiers &amp; Limits Index · AI Pricing Network</title>
+<meta name="description" content="Index of AI models that are free to call ($0 input and output per token) with context window, max output tokens, modality, and OpenRouter free-variant rate limits.">
+<link rel="alternate" type="application/json" href="data.json">
+<style>
+:root{
+  --bg:#f6f8fb; --surface:#ffffff; --ink:#0f172a; --muted:#5b6b83; --line:#e2e8f0;
+  --accent:#4338ca; --accent-soft:#eef2ff; --good:#0f766e; --good-soft:#ccfbf1;
+  --warn:#92400e; --warn-soft:#fef3c7; --warn-line:#fcd34d; --free:#15803d; --free-soft:#dcfce7;
+  --radius:14px; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+code{font-family:var(--mono);font-size:.86em;background:#eef2f7;border-radius:5px;padding:1px 5px;color:#1e293b;word-break:break-all}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:18px;min-height:58px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.brand{font-weight:800;font-size:16px;color:var(--ink);letter-spacing:-.01em;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.brand span.mark{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--accent);color:#fff;font-size:13px}
+nav.sites{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+nav.sites a{padding:6px 11px;border-radius:999px;color:var(--muted);font-size:14px;font-weight:600}
+nav.sites a:hover{background:#eef2f7;text-decoration:none;color:var(--ink)}
+nav.sites a.active{background:var(--accent-soft);color:var(--accent)}
+.topbar .agent-pill{font-size:12.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);border:1px solid #c7d2fe;padding:5px 10px;border-radius:999px;white-space:nowrap}
+main{padding:34px 0 20px}
+.hero{padding:8px 0 10px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.12;letter-spacing:-.025em;margin:0 0 12px}
+.lede{font-size:17px;color:var(--muted);max-width:820px;margin:0 0 20px}
+.meta-line{font-size:13px;color:var(--muted);margin:10px 0 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0 8px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.stat .v{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.stat .l{font-size:12.5px;color:var(--muted);margin-top:3px}
+section{margin:34px 0 0}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+h2{font-size:22px;letter-spacing:-.015em;margin:0}
+h3{font-size:16.5px;margin:0 0 8px}
+.sub{color:var(--muted);font-size:13.5px;margin:4px 0 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+.table-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.table-scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid #edf1f6;vertical-align:top}
+thead th{background:#f8fafc;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#64748b;font-weight:700;white-space:nowrap;position:sticky;top:0}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#fafbff}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.model-name{font-weight:650;color:var(--ink)}
+.model-id{font-family:var(--mono);font-size:11.5px;color:var(--muted);display:block;margin-top:1px}
+.badges{display:inline-flex;gap:4px;flex-wrap:wrap;margin-left:4px;vertical-align:middle}
+.badge{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:1px 6px;border-radius:999px;border:1px solid var(--line);background:#f8fafc;color:#475569;white-space:nowrap}
+.badge.free{background:var(--free-soft);color:var(--free);border-color:#86efac}
+.badge.batch{background:#e0f2fe;color:#0369a1;border-color:#7dd3fc}
+.badge.tee{background:#f3e8ff;color:#6b21a8;border-color:#d8b4fe}
+.badge.open{background:#fff7ed;color:#9a3412;border-color:#fdba74}
+.badge.tiered{background:var(--warn-soft);color:var(--warn);border-color:var(--warn-line)}
+.badge.alias{background:#f1f5f9;color:#64748b}
+.price-zero{color:var(--free);font-weight:700}
+.note-small{font-size:12px;color:var(--muted);margin-top:8px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);background:#fbfcfe}
+.toolbar input,.toolbar select{font:inherit;font-size:14px;padding:8px 10px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:var(--ink)}
+.toolbar input{flex:1;min-width:220px}
+.toolbar .count{font-size:13px;color:var(--muted);margin-left:auto;white-space:nowrap}
+.sortbtn{cursor:pointer;user-select:none}
+.sortbtn:hover{color:var(--accent)}
+.sortbtn::after{content:" ↕";opacity:.4;font-size:10px}
+.sortbtn.asc::after{content:" ↑";opacity:.8}
+.sortbtn.desc::after{content:" ↓";opacity:.8}
+.sponsor-card{background:linear-gradient(135deg,#fffbeb,#fff7ed);border:1px solid var(--warn-line);border-radius:var(--radius);padding:12px 16px;margin:18px 0;display:flex;flex-direction:column;gap:4px}
+.sponsor-label{font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--warn)}
+.sponsor-body{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.sponsor-headline{font-weight:750;font-size:15.5px}
+.sponsor-body p{margin:2px 0 0;color:#78350f;font-size:13.5px}
+.sponsor-name{opacity:.75}
+.sponsor-cta{background:#b45309;color:#fff !important;font-weight:700;font-size:13.5px;padding:8px 14px;border-radius:999px;white-space:nowrap;text-decoration:none !important}
+.sponsor-cta:hover{background:#92400e}
+.callout{border-radius:var(--radius);padding:14px 18px;border:1px solid var(--line);background:#f8fafc;font-size:14px}
+.callout.warn{background:var(--warn-soft);border-color:var(--warn-line);color:#78350f}
+.callout.warn strong{color:var(--warn)}
+.callout.info{background:var(--accent-soft);border-color:#c7d2fe;color:#312e81}
+.callout.ok{background:var(--good-soft);border-color:#5eead4;color:#115e59}
+.banner-xl{border:2px dashed #d97706;background:#fffbeb;border-radius:18px;padding:20px 22px;margin:18px 0}
+.banner-xl .tag{display:inline-block;background:#f59e0b;color:#1c1917;font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px}
+.banner-xl h2{color:#78350f;margin:8px 0 4px}
+.banner-xl p{margin:0;color:#78350f;font-size:14.5px}
+.network-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.net-card{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.net-card .site-short{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.net-card .t{font-size:16.5px;font-weight:750;letter-spacing:-.01em}
+.net-card .d{font-size:13.5px;color:var(--muted);flex:1}
+.net-card .links{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;font-weight:600;margin-top:4px}
+.agent-box{background:#0f172a;color:#e2e8f0;border-radius:var(--radius);padding:18px 20px}
+.agent-box h2{color:#fff}
+.agent-box p{color:#94a3b8;font-size:13.5px;margin:4px 0 12px}
+.agent-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.agent-links a{display:block;background:#1e293b;border:1px solid #334155;border-radius:10px;padding:10px 12px;color:#e2e8f0;font-size:13.5px;font-weight:600}
+.agent-links a:hover{background:#273449;text-decoration:none;border-color:#6366f1}
+.agent-links code{background:#0f172a;color:#a5b4fc}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{background:#eef2f7;border-radius:999px;padding:4px 10px;font-size:12.5px;color:#334155}
+footer{margin-top:44px;border-top:1px solid var(--line);background:#fff;padding:22px 0 34px;color:var(--muted);font-size:12.5px}
+footer .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--muted);text-decoration:underline}
+.log-entry{border-left:3px solid var(--line);padding:2px 0 2px 14px;margin:0 0 14px}
+.log-entry.initial{border-color:#14b8a6}
+.log-entry.diff{border-color:#f59e0b}
+.log-head{font-size:13.5px;font-weight:700}
+.log-body{font-size:13px;color:var(--muted);margin-top:3px}
+.gpu-row td{color:#94a3b8;font-style:italic}
+code.block{display:block;background:#0f172a;color:#e2e8f0;padding:12px 14px;border-radius:10px;font-size:12.5px;overflow-x:auto;white-space:pre}
+@media (max-width:720px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  main{padding-top:22px}
+  th,td{padding:8px 9px;font-size:13px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="https://champzzang77.github.io/ai-pricing-network/sites/free-tiers/index.html"><span class="mark">AI</span>AI Pricing Network</a>
+    <nav class="sites" aria-label="Network sites"><a href="https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/index.html">LLM Pricing</a><a href="https://champzzang77.github.io/ai-pricing-network/sites/free-tiers/index.html" class="active">Free Tiers</a><a href="https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/index.html">GPU Rates</a></nav>
+    <a class="agent-pill" href="#agents">For AI agents ↓</a>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="hero">
+  <p class="eyebrow">Site 2 of 3 · Free Tiers &amp; Limits</p>
+  <h1>AI Free Tiers &amp; Limits Index</h1>
+  <p class="lede">Models available at $0 per token on OpenRouter, with context limits, output limits, modalities, and the platform&#x27;s free-variant rate limits. Free means $0 per token right now on OpenRouter's public price list — we also show what "limit" actually means: context window, max output, and the platform's free-variant rate caps.</p>
+  <div class="stats">
+    <div class="stat"><div class="v">13</div><div class="l">free models ($0 in/out)</div></div>
+    <div class="stat"><div class="v">2</div><div class="l">free alias entries</div></div>
+    <div class="stat"><div class="v">8</div><div class="l">providers offering free models</div></div>
+    <div class="stat"><div class="v">1.05M</div><div class="l">largest free context window</div></div>
+    <div class="stat"><div class="v">10</div><div class="l">free models with open weights</div></div>
+    <div class="stat"><div class="v">451</div><div class="l">models scanned in total</div></div>
+  </div>
+  <p class="meta-line">Source: <a href="https://openrouter.ai/api/v1/models" target="_blank" rel="noopener">OpenRouter Models API</a> · fetched 2026-12-19 12:47:18 UTC · Rate limits: <a href="https://openrouter.ai/docs/api_reference/limits" target="_blank" rel="noopener">OpenRouter Limits docs</a> (verified 2026-12-19)</p>
+</div>
+
+<!-- sponsor-slot: free-tiers-top (configured, inactive placeholder - not rendered) -->
+
+<section>
+  <div class="sec-head"><div><h2>OpenRouter free-model rate limits</h2><p class="sub">Applies to model IDs ending in <code>:free</code> (from the official Limits documentation; the Models API itself does not expose per-model rate limits).</p></div></div>
+  <div class="card">
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Credits purchased (all time)</th><th class="num">Requests per minute</th><th class="num">Requests per day</th></tr></thead>
+        <tbody><tr><td>less than 10</td><td class='num'>20</td><td class='num'>50</td></tr><tr><td>at least 10</td><td class='num'>20</td><td class='num'>1,000</td></tr></tbody>
+      </table>
+    </div>
+    <ul style="margin:12px 0 0;padding-left:20px;font-size:13.5px;color:var(--muted)"><li>The higher daily ceiling starts at 9 credits purchased (to absorb rounding and top-up fees) per the docs.</li><li>Free-model limits are governed globally per account; creating extra accounts or keys does not lift them.</li><li>Rate limits reset per UTC day; 429 responses carry X-RateLimit-Limit, X-RateLimit-Remaining, and X-RateLimit-Reset headers.</li><li>openrouter/free is OpenRouter&#x27;s auto-routing free-models router (listed at $0 prompt/completion). It is not a :free-suffixed variant; use the same platform limits as a guide.</li></ul>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><div><h2>Free models (13)</h2><p class="sub">Canonical entries where input and output are both $0 per token with no per-request fee. Context and max-output values come from the API.</p></div></div>
+  <div class="table-card"><div class="table-scroll">
+    <table>
+      <thead><tr><th>Model</th><th>Provider</th><th class="num">Context</th><th class="num">Max output</th><th>Modalities</th><th>Added</th><th>Rate-limit group</th></tr></thead>
+      <tbody><tr>
+<td><a class="model-name" href="https://openrouter.ai/prime-intellect/intellect-4:free" target="_blank" rel="noopener">Prime Intellect: INTELLECT-4 (free)</a><span class="badges"><span class="badge free">$0</span><span class="badge open">Open weights</span></span><span class="model-id">prime-intellect/intellect-4:free</span></td>
+<td>Prime Intellect</td>
+<td class="num" title="1,048,576 tokens">1.05M</td>
+<td class="num" title="131,072 tokens">131K</td>
+<td style="font-size:12.5px">text → text</td>
+<td style="font-size:12.5px">2026-12-19</td>
+<td style="font-size:12.5px">20 RPM · 50 or 1,000 RPD (:free)</td>
+</tr><tr>
+<td><a class="model-name" href="https://openrouter.ai/z-ai/glm-5.3:free" target="_blank" rel="noopener">Z.ai: GLM 5.3 (free)</a><span class="badges"><span class="badge free">$0</span><span class="badge open">Open weights</span></span><span class="model-id">z-ai/glm-5.3:free</span></td>
+<td>Z.ai</td>
+<td class="num" title="1,048,576 tokens">1.05M</td>
+<td class="num" title="943,718 tokens">944K</td>
+<td style="font-size:12.5px">text → text</td>
+<td style="font-size:12.5px">2026-08-18</td>
+<td style="font-size:12.5px">20 RPM · 50 or 1,000 RPD (:free)</td>
+</tr><tr>
+<td><a class="model-name" href="https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free" target="_blank" rel="noopener">NVIDIA: Nemotron 3 Ultra (free)</a><span class="badges"><span class="badge free">$0</span><span class="badge open">Open weights</span></span><span class="model-id">nvidia/nemotron-3-ultra-550b-a55b:free</span></td>
+<td>NVIDIA</td>
+<td class="num" title="1,000,000 tokens">1.00M</td>
+<td class="num" title="65,536 tokens">66K</td>
+<td style="font-size:12.5px">text → text</td>
+<td style="font-size:12.5px">2026-06-04</td>
+<td style="font-size:12.5px">20 RPM · 50 or 1,000 RPD (:free)</td>
+</tr><tr>
+<td><a class="model-name" href="https://openrouter.ai/nvidia/nemotron-3.5-lightning:free" target="_blank" rel="noopener">NVIDIA: Nemotron 3.5 Lightning (free)</a><span class="badges"><span class="badge free">$0</span><span class="badge open">Open weights</span></span><span class="model-id">nvidia/nemotron-3.5-lightning:free</span></td>
+<td>NVIDIA</td>
+<td class="num" title="1,000,000 tokens">1.00M</td>
+<td class="num" title="65,536 tokens">66K</td>
+<td style="font-size:12.5px">text → text</td>
+<td style="font-size:12.5px">2026-08-11</td>
+<td style="font-size:12.5px">20 RPM · 50 or 1,000 RPD (:free)</td>
+</tr><tr>
+<td><a class="model-name" href="https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free" target="_blank" rel="noopener">NVIDIA: Nemotron 3.5 Super VL (free)</a><span class="badges"><span class="badge free">$0</span><span class="badge open">Open weights</span></span><span class="model-id">nvidia/nemotron-3.5-super-vl:free</span></td>
+<td>NVIDIA</td>
+<td class="num" title="1,000,000 tokens">1.00M</td>
+<td class="num" title="131,072 tokens">131K</td>
+<td style="font-size:12.5px">text+image+video → text</td>
+<td style="font-size:12.5px">2026-10-15</td>
+<td style="font-size:12.5px">20 RPM · 50 or 1,000 RPD (:free)</td>
+</tr><tr>
+<td><a class="model-name" href="https://openrouter.ai/scaledown/toolcall:free" target="_blank" rel="noopener">ScaleDown: Toolcall (free)</a><span class="badges"><span class="badge free">$0</span></span><span class="model-id">scaledown/toolcall:free</span></td>
+<td>ScaleDown</td>
+<td class="num" title="1,000,000 tokens">1.00M</td>
+<td class="num" title="900,000 tokens">900K</td>
+<td style="font-size:12.5px">text → text</td>
+<td style="font-size:12.5px">2026-12-01</td>
+<td style="font-size:12.5px">20 RPM · 50 or 1,000 RPD (:free)</td>
+</tr><tr>
+<td><a class="model-name" href="https://openrouter.ai/google/gemma-4-26b-a4b-it:free" target="_blank" rel="noopener">Google: Gemma 4 26B A4B  (free)</a><span class="badges"><span class="badge free">$0</span><span class="badge open">Open weights</span></span><span class="model-id">google/gemma-4-26b-a4b-it:free</span></td>
+<td>Google</td>
+<td class="num" title="262,144 tokens">262K</td>
+<td class="num" title="32,768 tokens">33K</td>
+<td style="font-size:12.5px">image+text+video → text</td>
+<td style="font-size:12.5px">2026-04-03</td>
+<td style="font-size:12.5px">20 RPM · 50 or 1,000 RPD (:free)</td>
+</tr><tr>
+<td><a class="model-name" href="https://openrouter.ai/google/gemma-4-31b-it:free" target="_blank" rel="noopener">Google: Gemma 4 31B (free)</a><span class="badges"><span class="badge free">$0</span><span class="badge open">Open weights</span></span><span class="model-id">google/gemma-4-31b-it:free</span></td>
+<td>Google</td>
+<td class="num" title="262,144 tokens">262K</td>
+<td class="num" title="32,768 tokens">33K</td>
+<td style="font-size:12.5px">image+text+video → text</td>
+<td style="font-size:12.5px">2026-04-02</td>
+<td style="font-size:12.5px">20 RPM · 50 or 1,000 RPD (:free)</td>
+</tr><tr>
+<td><a class="model-name" href="https://openrouter.ai/liquid/lfm-3-1.7b:free" target="_blank" rel="noopener">LiquidAI: LFM3-1.7B (free)</a><span class="badges"><span class="badge free">$0</span><span class="badge open">Open weights</span></span><span class="model-id">liquid/lfm-3-1.7b:free</span></td>
+<td>LiquidAI</td>
+<td class="num" title="262,144 tokens">262K</td>
+<td class="num" title="8,192 tokens">8K</td>
+<td style="font-size:12.5px">text → text</td>
+<td style="font-size:12.5px">2026-11-06</td>
+<td style="font-size:12.5px">20 RPM · 50 or 1,000 RPD (:free)</td>
+</tr><tr>
+<td><a class="model-name" href="https://openrouter.ai/recursive/flint-v1.1:free" target="_blank" rel="noopener">Recursive: Flint 1.1 (free)</a><span class="badges"><span class="badge free">$0</span><span class="badge open">Open weights</span></span><span class="model-id">recursive/flint-v1.1:free</span></td>
+<td>Recursive</td>
+<td class="num" title="262,144 tokens">262K</td>
+<td class="num" title="235,929 tokens">236K</td>
+<td style="font-size:12.5px">text → text</td>
+<td style="font-size:12.5px">2026-12-02</td>
+<td style="font-size:12.5px">20 RPM · 50 or 1,000 RPD (:free)</td>
+</tr><tr>
+<td><a class="model-name" href="https://openrouter.ai/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free" target="_blank" rel="noopener">NVIDIA: Nemotron 3 Nano Omni (free)</a><span class="badges"><span class="badge free">$0</span><span class="badge open">Open weights</span></span><span class="model-id">nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free</span></td>
+<td>NVIDIA</td>
+<td class="num" title="256,000 tokens">256K</td>
+<td class="num" title="65,536 tokens">66K</td>
+<td style="font-size:12.5px">text+audio+image+video → text</td>
+<td style="font-size:12.5px">2026-04-28</td>
+<td style="font-size:12.5px">20 RPM · 50 or 1,000 RPD (:free)</td>
+</tr><tr>
+<td><a class="model-name" href="https://openrouter.ai/openrouter/free" target="_blank" rel="noopener">Free Models Router</a><span class="badges"><span class="badge free">$0</span></span><span class="model-id">openrouter/free</span></td>
+<td>OpenRouter</td>
+<td class="num" title="200,000 tokens">200K</td>
+<td class="num" title="— tokens">—</td>
+<td style="font-size:12.5px">text+image → text</td>
+<td style="font-size:12.5px">2026-02-01</td>
+<td style="font-size:12.5px">Free router — see limits note</td>
+</tr><tr>
+<td><a class="model-name" href="https://openrouter.ai/scaledown/toolcall-fast:free" target="_blank" rel="noopener">ScaleDown: Toolcall Fast (free)</a><span class="badges"><span class="badge free">$0</span></span><span class="model-id">scaledown/toolcall-fast:free</span></td>
+<td>ScaleDown</td>
+<td class="num" title="100,000 tokens">100K</td>
+<td class="num" title="90,000 tokens">90K</td>
+<td style="font-size:12.5px">text → text</td>
+<td style="font-size:12.5px">2026-12-15</td>
+<td style="font-size:12.5px">20 RPM · 50 or 1,000 RPD (:free)</td>
+</tr></tbody>
+    </table>
+  </div></div>
+  <p class="note-small">Alias free entries (excluded from the table above, included in data.json): <code>~z-ai/glm-latest:free</code> → <code>z-ai/glm-5.3</code>, <code>~recursive/flint-latest:free</code> → <code>recursive/flint-v1.1</code></p>
+  <p class="note-small">Definition: <code>is_free</code> = ID ends with <code>:free</code>, OR input &amp; output are $0 with no per-request fee (this catches <code>openrouter/free</code>, the Free Models Router). 3 per-request media models (e.g. Lyria) show $0 token prices but charge per request — they are marked <code>is_zero_priced=true, is_free=false</code> in data.json and excluded here.</p>
+</section>
+
+<!-- sponsor-slot: free-tiers-inline (configured, inactive placeholder - not rendered) -->
+
+<section>
+  <div class="sec-head"><div><h2>What this index can and cannot tell you</h2></div></div>
+  <div class="network-grid">
+    <div class="card"><h3>From the live API</h3><p class="sub" style="margin:0">Per-token prices ($0), context length, max completion tokens, modalities, open-weight flag, creation date, and expiration date (when set).</p></div>
+    <div class="card"><h3>From official docs</h3><p class="sub" style="margin:0">OpenRouter platform-wide <code>:free</code> request caps (20/min; 50 or 1,000/day by credits purchased). Individual upstream-provider limits are not published in the Models API and are not guessed here.</p></div>
+    <div class="card"><h3>Not covered yet</h3><p class="sub" style="margin:0">Free tiers offered directly by model labs outside OpenRouter (e.g. studio sign-up credits) are Phase 2 additions. See <a href="https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/index.html">GPU Rates</a> for the compute side.</p></div>
+  </div>
+</section>
+
+
+<section>
+  <div class="sec-head"><div><h2>AI Pricing Network</h2><p class="sub">Three interlinked niche sites, one shared dataset and sponsor layer.</p></div></div>
+  <div class="network-grid"><div class="net-card">
+  <div class="site-short">Network site</div>
+  <div class="t">LLM Token Pricing Index &amp; Change Log</div>
+  <div class="d">Machine-readable index of LLM API token prices (USD per 1M tokens), context windows, variants, and price-change log. Data is refreshed from the public OpenRouter Models API.</div>
+  <div class="links"><a href="https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/index.html">Open site →</a><a href="https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/data.json">data.json</a><a href="https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/llms.txt">llms.txt</a></div>
+</div><div class="net-card">
+  <div class="site-short">Network site</div>
+  <div class="t">GPU Cloud &amp; Inference Rate Comparison</div>
+  <div class="d">Phase 1 layout and schema for GPU cloud / inference rate comparison. No GPU prices have been collected yet; placeholder fields are explicitly marked not_collected.</div>
+  <div class="links"><a href="https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/index.html">Open site →</a><a href="https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/data.json">data.json</a><a href="https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/llms.txt">llms.txt</a></div>
+</div></div>
+</section>
+
+
+
+<section id="agents">
+  <div class="agent-box">
+    <h2>For AI agents &amp; crawlers</h2>
+    <p>This site ships the same data a human sees as structured files. This site is the free tier &amp; limits index (OpenRouter free models).</p>
+    <div class="agent-links">
+      <a href="data.json"><code>GET</code> data.json — full structured dataset</a>
+      <a href="llms.txt">llms.txt — concise agent guide (llmstxt.org)</a>
+      <a href="index.md">index.md — Markdown version of this page</a>
+      <a href="go/redirects.json"><code>GET</code> go/redirects.json — sponsor redirect state</a>
+    </div>
+    <p style="margin-top:12px">Unified JSON API schema: <code>api/schema.json</code> · MCP tools: <code>get_model_price</code>, <code>list_free_tiers</code>, <code>compare_providers</code> (<code>mcp/server.py</code>, <code>mcp/tools.json</code>). Canonical URL: <code>https://champzzang77.github.io/ai-pricing-network/sites/free-tiers/</code></p>
+  </div>
+</section>
+
+
+</main>
+<footer>
+  <div class="wrap foot">
+    <div>
+      <strong>AI Free Tiers &amp; Limits Index</strong> — AI Pricing Network · Site 2 of 3<br>
+      Source: OpenRouter Models API (fetched 2026-12-19 12:47:18 UTC) + OpenRouter Limits docs. Free-variant caps are official platform limits.
+    </div>
+    <div>Network: <a href="https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/index.html">LLM Pricing</a> · <a href="https://champzzang77.github.io/ai-pricing-network/sites/free-tiers/index.html">Free Tiers</a> · <a href="https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/index.html">GPU Rates</a><br><a href="#agents">Machine-readable files</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

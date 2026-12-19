@@ -1,0 +1,39 @@
+{
+  "network_name": "AI Pricing Network",
+  "network_tagline": "Open, machine-readable pricing data for AI models, free tiers, and compute.",
+  "site_base_url": "https://champzzang77.github.io/ai-pricing-network",
+  "root_url": "https://champzzang77.github.io/ai-pricing-network/sites",
+  "root_url_note": "GitHub Pages project site base (https://champzzang77.github.io/ai-pricing-network/). Each site's public_url is an absolute URL under this base; rebuild with scripts/build_sites.py after changing.",
+  "sites": {
+    "llm-pricing": {
+      "slug": "llm-pricing",
+      "order": 1,
+      "short": "LLM Pricing",
+      "title": "LLM Token Pricing Index & Change Log",
+      "tagline": "Input, output, and cache token prices per 1M tokens for every model listed on OpenRouter — with a baseline snapshot for future price-change diffs.",
+      "description": "Machine-readable index of LLM API token prices (USD per 1M tokens), context windows, variants, and price-change log. Data is refreshed from the public OpenRouter Models API.",
+      "public_url": "https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/",
+      "sponsor_disclosure": "Sponsored"
+    },
+    "free-tiers": {
+      "slug": "free-tiers",
+      "order": 2,
+      "short": "Free Tiers",
+      "title": "AI Free Tiers & Limits Index",
+      "tagline": "Models available at $0 per token on OpenRouter, with context limits, output limits, modalities, and the platform's free-variant rate limits.",
+      "description": "Index of AI models that are free to call ($0 input and output per token) with context window, max output tokens, modality, and OpenRouter free-variant rate limits.",
+      "public_url": "https://champzzang77.github.io/ai-pricing-network/sites/free-tiers/",
+      "sponsor_disclosure": "Sponsored"
+    },
+    "gpu-rates": {
+      "slug": "gpu-rates",
+      "order": 3,
+      "short": "GPU Rates",
+      "title": "GPU Cloud & Inference Rate Comparison",
+      "tagline": "Schema and layout for GPU cloud pricing comparison. Phase 1: GPU rates are NOT collected yet — every rate field is a labeled placeholder.",
+      "description": "Phase 1 layout and schema for GPU cloud / inference rate comparison. No GPU prices have been collected yet; placeholder fields are explicitly marked not_collected.",
+      "public_url": "https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/",
+      "sponsor_disclosure": "Sponsored"
+    }
+  }
+}

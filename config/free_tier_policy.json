@@ -1,0 +1,25 @@
+{
+  "source": "https://openrouter.ai/docs/api_reference/limits",
+  "source_markdown": "https://openrouter.ai/docs/api_reference/limits.md",
+  "verified_at": "2026-12-19",
+  "note": "Curated from OpenRouter's official Limits documentation. The Models API does not expose per-model rate limits; these platform-wide caps apply to model IDs ending in :free.",
+  "applies_to": "Model IDs ending in :free",
+  "tiers": [
+    {
+      "credits_purchased_all_time_usd": "less than 10",
+      "requests_per_minute": 20,
+      "requests_per_day": 50
+    },
+    {
+      "credits_purchased_all_time_usd": "at least 10",
+      "requests_per_minute": 20,
+      "requests_per_day": 1000
+    }
+  ],
+  "extra_notes": [
+    "The higher daily ceiling starts at 9 credits purchased (to absorb rounding and top-up fees) per the docs.",
+    "Free-model limits are governed globally per account; creating extra accounts or keys does not lift them.",
+    "Rate limits reset per UTC day; 429 responses carry X-RateLimit-Limit, X-RateLimit-Remaining, and X-RateLimit-Reset headers.",
+    "openrouter/free is OpenRouter's auto-routing free-models router (listed at $0 prompt/completion). It is not a :free-suffixed variant; use the same platform limits as a guide."
+  ]
+}

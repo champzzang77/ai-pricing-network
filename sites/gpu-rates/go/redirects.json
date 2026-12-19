@@ -1,0 +1,53 @@
+{
+  "site": "gpu-rates",
+  "generated_at": "2026-12-19T12:59:59Z",
+  "disclosure": "Sponsored placements are clearly labeled \"Sponsored\" and use rel=\"sponsored nofollow noopener\". Outbound clicks go through first-party /go/{provider} redirect pages. No sponsor can influence prices, rankings, or diff results.",
+  "redirects": {
+    "openrouter": {
+      "label": "OpenRouter",
+      "target_url": "https://openrouter.ai/?ref=REPLACE_WITH_OPENROUTER_AFFILIATE_ID",
+      "affiliate_id": "REPLACE_WITH_OPENROUTER_AFFILIATE_ID",
+      "affiliate_id_status": "placeholder",
+      "active": false,
+      "will_redirect": false,
+      "rel": "sponsored nofollow noopener"
+    },
+    "together": {
+      "label": "Together AI",
+      "target_url": "https://www.together.ai/?ref=REPLACE_WITH_TOGETHER_AFFILIATE_ID",
+      "affiliate_id": "REPLACE_WITH_TOGETHER_AFFILIATE_ID",
+      "affiliate_id_status": "placeholder",
+      "active": false,
+      "will_redirect": false,
+      "rel": "sponsored nofollow noopener"
+    },
+    "fireworks": {
+      "label": "Fireworks AI",
+      "target_url": "https://fireworks.ai/?ref=REPLACE_WITH_FIREWORKS_AFFILIATE_ID",
+      "affiliate_id": "REPLACE_WITH_FIREWORKS_AFFILIATE_ID",
+      "affiliate_id_status": "placeholder",
+      "active": false,
+      "will_redirect": false,
+      "rel": "sponsored nofollow noopener"
+    },
+    "lambda": {
+      "label": "Lambda",
+      "target_url": "https://www.lambdalabs.com/?ref=REPLACE_WITH_LAMBDA_AFFILIATE_ID",
+      "affiliate_id": "REPLACE_WITH_LAMBDA_AFFILIATE_ID",
+      "affiliate_id_status": "placeholder",
+      "active": false,
+      "will_redirect": false,
+      "rel": "sponsored nofollow noopener"
+    },
+    "modal": {
+      "label": "Modal",
+      "target_url": "https://modal.com/?ref=REPLACE_WITH_MODAL_AFFILIATE_ID",
+      "affiliate_id": "REPLACE_WITH_MODAL_AFFILIATE_ID",
+      "affiliate_id_status": "placeholder",
+      "active": false,
+      "will_redirect": false,
+      "rel": "sponsored nofollow noopener"
+    }
+  },
+  "note": "Inactive providers serve a clearly-labeled 'SPONSOR LINK INACTIVE (PLACEHOLDER)' page at /go/{provider}/ and do not redirect."
+}

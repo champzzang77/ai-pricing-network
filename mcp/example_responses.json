@@ -1,0 +1,716 @@
+{
+  "_meta": {
+    "schema_version": "1.0",
+    "generated_at": "2026-12-19T12:47:35Z",
+    "data_fetched_at": "2026-12-19T12:47:18Z",
+    "note": "Examples of MCP tools/call payloads from mcp/server.py using the live OpenRouter data in data/. Default responses carry an empty sponsors.slots array because every configured sponsor slot in config/sponsors.json is active=false with a placeholder affiliate ID. The '*_with_active_placeholder_sponsor_EXAMPLE' block is illustrative only.",
+    "sponsor_disclosure": "Sponsored placements are clearly labeled \"Sponsored\" and use rel=\"sponsored nofollow noopener\". Outbound clicks go through first-party /go/{provider} redirect pages. No sponsor can influence prices, rankings, or diff results."
+  },
+  "tool_definitions": [
+    "get_model_price",
+    "list_free_tiers",
+    "compare_providers"
+  ],
+  "1_get_model_price_request": {
+    "name": "get_model_price",
+    "arguments": {
+      "model": "openai/gpt-6.3-astra"
+    }
+  },
+  "1_get_model_price_response": {
+    "tool": "get_model_price",
+    "generated_at": "2026-12-19T12:47:35Z",
+    "query": "openai/gpt-6.3-astra",
+    "matched": true,
+    "match_type": "exact",
+    "model": {
+      "id": "openai/gpt-6.3-astra",
+      "name": "OpenAI: GPT-6.3 Astra",
+      "provider": "openai",
+      "provider_name": "OpenAI",
+      "variant": null,
+      "is_alias": false,
+      "alias_of": null,
+      "is_free": false,
+      "is_zero_priced": false,
+      "is_variable_priced": false,
+      "is_open_weight": false,
+      "context_length": 1050000,
+      "max_completion_tokens": 128000,
+      "modality": "text+image+file+audio->text",
+      "input_modalities": [
+        "file",
+        "image",
+        "text",
+        "audio"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "input_per_1m": 8.0,
+        "output_per_1m": 40.0,
+        "cache_read_per_1m": 0.4,
+        "cache_write_per_1m": 10.0,
+        "cache_write_1h_per_1m": null,
+        "per_request_usd": null,
+        "web_search_per_request_usd": 0.01,
+        "extras_per_1m": null,
+        "overrides": [
+          {
+            "condition": {
+              "min_prompt_tokens": 272000
+            },
+            "pricing": {
+              "input_per_1m": 16.0,
+              "output_per_1m": 60.0,
+              "cache_read_per_1m": 0.8,
+              "cache_write_per_1m": 20.0
+            }
+          }
+        ],
+        "raw_per_token": {
+          "prompt": "0.000008",
+          "completion": "0.00004",
+          "web_search": "0.01",
+          "input_cache_read": "0.0000004",
+          "input_cache_write": "0.00001"
+        }
+      },
+      "price_overrides_count": 1,
+      "supports_tools": true,
+      "supports_structured_outputs": true,
+      "supports_reasoning": true,
+      "created": "2026-12-11T13:42:30Z",
+      "expiration_date": null,
+      "openrouter_url": "https://openrouter.ai/openai/gpt-6.3-astra",
+      "description": "GPT-6.3 Astra is the flagship model in the GPT-6.3 series from OpenAI, built for the hardest work. It is suited for agentic coding, frontend and physical engineering, and professional work,...",
+      "fetched_at": "2026-12-19T12:47:18Z"
+    },
+    "matches": [],
+    "source": {
+      "name": "OpenRouter Models API",
+      "url": "https://openrouter.ai/api/v1/models",
+      "fetched_at": "2026-12-19T12:47:18Z"
+    },
+    "sponsors": {
+      "disclosure": "Sponsored placements are clearly labeled \"Sponsored\" and use rel=\"sponsored nofollow noopener\". Outbound clicks go through first-party /go/{provider} redirect pages. No sponsor can influence prices, rankings, or diff results.",
+      "slots": []
+    },
+    "disclaimer": "List prices from the OpenRouter public Models API, in USD per 1M tokens unless a field says per_request. Prices can change; verify at the linked OpenRouter model page before purchasing.",
+    "provider_endpoints": {
+      "available_in_cache": true,
+      "endpoint_count": 5,
+      "provider_count": 4,
+      "cheapest_endpoint": {
+        "provider_name": "Google",
+        "service_tier": null,
+        "input_per_1m": 8.0,
+        "output_per_1m": 40.0
+      },
+      "min_input_per_1m": 8.0,
+      "max_input_per_1m": 16.0,
+      "hint": "Call compare_providers with model='openai/gpt-6.3-astra' for every provider endpoint."
+    }
+  },
+  "2_get_model_price_with_active_placeholder_sponsor_EXAMPLE": {
+    "tool": "get_model_price",
+    "generated_at": "2026-12-19T12:47:35Z",
+    "query": "openai/gpt-6.3-astra",
+    "matched": true,
+    "match_type": "exact",
+    "model": {
+      "id": "openai/gpt-6.3-astra",
+      "name": "OpenAI: GPT-6.3 Astra",
+      "provider": "openai",
+      "provider_name": "OpenAI",
+      "variant": null,
+      "is_alias": false,
+      "alias_of": null,
+      "is_free": false,
+      "is_zero_priced": false,
+      "is_variable_priced": false,
+      "is_open_weight": false,
+      "context_length": 1050000,
+      "max_completion_tokens": 128000,
+      "modality": "text+image+file+audio->text",
+      "input_modalities": [
+        "file",
+        "image",
+        "text",
+        "audio"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "input_per_1m": 8.0,
+        "output_per_1m": 40.0,
+        "cache_read_per_1m": 0.4,
+        "cache_write_per_1m": 10.0,
+        "cache_write_1h_per_1m": null,
+        "per_request_usd": null,
+        "web_search_per_request_usd": 0.01,
+        "extras_per_1m": null,
+        "overrides": [
+          {
+            "condition": {
+              "min_prompt_tokens": 272000
+            },
+            "pricing": {
+              "input_per_1m": 16.0,
+              "output_per_1m": 60.0,
+              "cache_read_per_1m": 0.8,
+              "cache_write_per_1m": 20.0
+            }
+          }
+        ],
+        "raw_per_token": {
+          "prompt": "0.000008",
+          "completion": "0.00004",
+          "web_search": "0.01",
+          "input_cache_read": "0.0000004",
+          "input_cache_write": "0.00001"
+        }
+      },
+      "price_overrides_count": 1,
+      "supports_tools": true,
+      "supports_structured_outputs": true,
+      "supports_reasoning": true,
+      "created": "2026-12-11T13:42:30Z",
+      "expiration_date": null,
+      "openrouter_url": "https://openrouter.ai/openai/gpt-6.3-astra",
+      "description": "GPT-6.3 Astra is the flagship model in the GPT-6.3 series from OpenAI, built for the hardest work. It is suited for agentic coding, frontend and physical engineering, and professional work,...",
+      "fetched_at": "2026-12-19T12:47:18Z"
+    },
+    "matches": [],
+    "source": {
+      "name": "OpenRouter Models API",
+      "url": "https://openrouter.ai/api/v1/models",
+      "fetched_at": "2026-12-19T12:47:18Z"
+    },
+    "sponsors": {
+      "disclosure": "Sponsored placements are clearly labeled \"Sponsored\" and use rel=\"sponsored nofollow noopener\". Outbound clicks go through first-party /go/{provider} redirect pages. No sponsor can influence prices, rankings, or diff results.",
+      "slots": [
+        {
+          "slot_id": "mcp-get-model-price",
+          "provider": "openrouter",
+          "sponsor_name": "OpenRouter (placeholder)",
+          "headline": "Route across providers with one API key",
+          "body": "Sponsored suggestion returned alongside model price data. Never changes the data.",
+          "cta": "Explore OpenRouter",
+          "url": "/go/openrouter",
+          "active": true,
+          "affiliate_id_status": "placeholder",
+          "rel": "sponsored nofollow noopener"
+        }
+      ]
+    },
+    "disclaimer": "List prices from the OpenRouter public Models API, in USD per 1M tokens unless a field says per_request. Prices can change; verify at the linked OpenRouter model page before purchasing.",
+    "provider_endpoints": {
+      "available_in_cache": true,
+      "endpoint_count": 5,
+      "provider_count": 4,
+      "cheapest_endpoint": {
+        "provider_name": "Google",
+        "service_tier": null,
+        "input_per_1m": 8.0,
+        "output_per_1m": 40.0
+      },
+      "min_input_per_1m": 8.0,
+      "max_input_per_1m": 16.0,
+      "hint": "Call compare_providers with model='openai/gpt-6.3-astra' for every provider endpoint."
+    },
+    "_example_note": "EXAMPLE ONLY (ILLUSTRATIVE): config/sponsors.json ships this slot with active:false and a placeholder affiliate ID. This shows the response shape when a sponsor slot is enabled."
+  },
+  "3_list_free_tiers_request": {
+    "name": "list_free_tiers",
+    "arguments": {
+      "limit": 3
+    }
+  },
+  "3_list_free_tiers_response": {
+    "tool": "list_free_tiers",
+    "generated_at": "2026-12-19T12:47:35Z",
+    "filters": {
+      "provider": null,
+      "min_context": null,
+      "include_aliases": false,
+      "limit": 3
+    },
+    "total_matching": 13,
+    "shown": 3,
+    "total_in_dataset": 15,
+    "free_tiers": [
+      {
+        "id": "prime-intellect/intellect-4:free",
+        "name": "Prime Intellect: INTELLECT-4 (free)",
+        "provider": "prime-intellect",
+        "provider_name": "Prime Intellect",
+        "is_alias": false,
+        "alias_of": null,
+        "context_length": 1048576,
+        "max_completion_tokens": 131072,
+        "modality": "text->text",
+        "input_modalities": [
+          "text"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "is_open_weight": true,
+        "pricing": {
+          "input_per_1m": 0.0,
+          "output_per_1m": 0.0,
+          "cache_read_per_1m": null
+        },
+        "rate_limit_group": "openrouter_free_variant",
+        "rate_limit_note": "OpenRouter free-model limits apply to :free variant IDs: 20 req/min; 50 req/day (<10 credits purchased) or 1,000 req/day (>=10 credits).",
+        "created": "2026-12-19T02:07:52Z",
+        "openrouter_url": "https://openrouter.ai/prime-intellect/intellect-4:free"
+      },
+      {
+        "id": "z-ai/glm-5.3:free",
+        "name": "Z.ai: GLM 5.3 (free)",
+        "provider": "z-ai",
+        "provider_name": "Z.ai",
+        "is_alias": false,
+        "alias_of": null,
+        "context_length": 1048576,
+        "max_completion_tokens": 943718,
+        "modality": "text->text",
+        "input_modalities": [
+          "text"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "is_open_weight": true,
+        "pricing": {
+          "input_per_1m": 0.0,
+          "output_per_1m": 0.0,
+          "cache_read_per_1m": null
+        },
+        "rate_limit_group": "openrouter_free_variant",
+        "rate_limit_note": "OpenRouter free-model limits apply to :free variant IDs: 20 req/min; 50 req/day (<10 credits purchased) or 1,000 req/day (>=10 credits).",
+        "created": "2026-08-18T20:57:35Z",
+        "openrouter_url": "https://openrouter.ai/z-ai/glm-5.3:free"
+      },
+      {
+        "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "name": "NVIDIA: Nemotron 3 Ultra (free)",
+        "provider": "nvidia",
+        "provider_name": "NVIDIA",
+        "is_alias": false,
+        "alias_of": null,
+        "context_length": 1000000,
+        "max_completion_tokens": 65536,
+        "modality": "text->text",
+        "input_modalities": [
+          "text"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "is_open_weight": true,
+        "pricing": {
+          "input_per_1m": 0.0,
+          "output_per_1m": 0.0,
+          "cache_read_per_1m": null
+        },
+        "rate_limit_group": "openrouter_free_variant",
+        "rate_limit_note": "OpenRouter free-model limits apply to :free variant IDs: 20 req/min; 50 req/day (<10 credits purchased) or 1,000 req/day (>=10 credits).",
+        "created": "2026-06-04T05:33:28Z",
+        "openrouter_url": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free"
+      }
+    ],
+    "rate_limit_policy": {
+      "source": "https://openrouter.ai/docs/api_reference/limits",
+      "source_markdown": "https://openrouter.ai/docs/api_reference/limits.md",
+      "verified_at": "2026-12-19",
+      "note": "Curated from OpenRouter's official Limits documentation. The Models API does not expose per-model rate limits; these platform-wide caps apply to model IDs ending in :free.",
+      "applies_to": "Model IDs ending in :free",
+      "tiers": [
+        {
+          "credits_purchased_all_time_usd": "less than 10",
+          "requests_per_minute": 20,
+          "requests_per_day": 50
+        },
+        {
+          "credits_purchased_all_time_usd": "at least 10",
+          "requests_per_minute": 20,
+          "requests_per_day": 1000
+        }
+      ],
+      "extra_notes": [
+        "The higher daily ceiling starts at 9 credits purchased (to absorb rounding and top-up fees) per the docs.",
+        "Free-model limits are governed globally per account; creating extra accounts or keys does not lift them.",
+        "Rate limits reset per UTC day; 429 responses carry X-RateLimit-Limit, X-RateLimit-Remaining, and X-RateLimit-Reset headers.",
+        "openrouter/free is OpenRouter's auto-routing free-models router (listed at $0 prompt/completion). It is not a :free-suffixed variant; use the same platform limits as a guide."
+      ]
+    },
+    "notes": [
+      "Free = id ends with ':free', OR input and output are $0 per token with no per-request fee (catches openrouter/free).",
+      "Rate limits above apply to OpenRouter :free variant IDs (20 req/min; 50 or 1,000 req/day by credits purchased). The Models API itself does not expose per-model rate limits.",
+      "Per-request media models priced $0 per token (e.g. Lyria) are NOT included (is_zero_priced=true, is_free=false in data/models.json)."
+    ],
+    "source": {
+      "name": "OpenRouter Models API",
+      "url": "https://openrouter.ai/api/v1/models",
+      "fetched_at": "2026-12-19T12:47:18Z"
+    },
+    "sponsors": {
+      "disclosure": "Sponsored placements are clearly labeled \"Sponsored\" and use rel=\"sponsored nofollow noopener\". Outbound clicks go through first-party /go/{provider} redirect pages. No sponsor can influence prices, rankings, or diff results.",
+      "slots": []
+    },
+    "disclaimer": "List prices from the OpenRouter public Models API, in USD per 1M tokens unless a field says per_request. Prices can change; verify at the linked OpenRouter model page before purchasing."
+  },
+  "4_compare_providers_request": {
+    "name": "compare_providers",
+    "arguments": {
+      "model": "deepseek/deepseek-v4.1-flash"
+    }
+  },
+  "4_compare_providers_response": {
+    "tool": "compare_providers",
+    "generated_at": "2026-12-19T12:47:35Z",
+    "query": "deepseek/deepseek-v4.1-flash",
+    "source": {
+      "name": "OpenRouter Models API",
+      "url": "https://openrouter.ai/api/v1/models",
+      "fetched_at": "2026-12-19T12:47:18Z"
+    },
+    "found": true,
+    "match_type": "exact",
+    "matched_via": "exact",
+    "matches": [],
+    "model": {
+      "id": "deepseek/deepseek-v4.1-flash",
+      "name": "DeepSeek: DeepSeek V4.1 Flash",
+      "provider_name": "DeepSeek",
+      "variant": null,
+      "is_free": false,
+      "input_per_1m": 0.05,
+      "output_per_1m": 0.48,
+      "context_length": 1048576,
+      "openrouter_url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash"
+    },
+    "endpoint_model_id": "deepseek/deepseek-v4.1-flash",
+    "providers_available": true,
+    "data_origin": "cache",
+    "endpoints_fetched_at": "2026-12-19T12:47:18Z",
+    "source_url": "https://openrouter.ai/api/v1/models/deepseek/deepseek-v4.1-flash/endpoints",
+    "endpoint_count": 31,
+    "provider_count": 19,
+    "summary": {
+      "min_input_per_1m": 0.02,
+      "max_input_per_1m": 0.58,
+      "median_input_per_1m": 0.21,
+      "min_output_per_1m": 0.2,
+      "max_output_per_1m": 2.4,
+      "cheapest_endpoint": {
+        "provider_name": "Relace",
+        "service_tier": "priority",
+        "input_per_1m": 0.02,
+        "output_per_1m": 0.84
+      },
+      "note": "cheapest_endpoint is the lowest listed input price per 1M tokens (ties broken by output price). Check service_tier — the cheapest option may be a flex or priority tier."
+    },
+    "sort_by": "input_price",
+    "providers": [
+      {
+        "provider_name": "Relace",
+        "tag": "relace/prime",
+        "service_tier": "priority",
+        "quantization": "unknown",
+        "status": 0,
+        "context_length": 1048576,
+        "max_completion_tokens": 943718,
+        "input_per_1m": 0.02,
+        "output_per_1m": 0.84,
+        "cache_read_per_1m": 0.019,
+        "cache_write_per_1m": null,
+        "web_search_per_request_usd": null,
+        "overrides": [],
+        "uptime_last_30m": 100,
+        "uptime_last_5m": 100,
+        "uptime_last_1d": 100,
+        "latency_last_30m": null,
+        "throughput_last_30m": null,
+        "supports_implicit_caching": true
+      },
+      {
+        "provider_name": "Wafer",
+        "tag": "wafer/us",
+        "service_tier": null,
+        "quantization": "mxfp4",
+        "status": 0,
+        "context_length": 1048576,
+        "max_completion_tokens": 943718,
+        "input_per_1m": 0.05,
+        "output_per_1m": 0.48,
+        "cache_read_per_1m": 0.018,
+        "cache_write_per_1m": null,
+        "web_search_per_request_usd": null,
+        "overrides": [],
+        "uptime_last_30m": 100,
+        "uptime_last_5m": 100,
+        "uptime_last_1d": 100,
+        "latency_last_30m": null,
+        "throughput_last_30m": null,
+        "supports_implicit_caching": true
+      },
+      {
+        "provider_name": "InferenceNet",
+        "tag": "inference-net/us",
+        "service_tier": null,
+        "quantization": "fp8",
+        "status": 0,
+        "context_length": 1040000,
+        "max_completion_tokens": 943718,
+        "input_per_1m": 0.103,
+        "output_per_1m": 0.6,
+        "cache_read_per_1m": 0.008,
+        "cache_write_per_1m": null,
+        "web_search_per_request_usd": null,
+        "overrides": [],
+        "uptime_last_30m": 100,
+        "uptime_last_5m": 100,
+        "uptime_last_1d": 100,
+        "latency_last_30m": null,
+        "throughput_last_30m": null,
+        "supports_implicit_caching": true
+      },
+      {
+        "provider_name": "InferenceNet",
+        "tag": "inference-net/fp8",
+        "service_tier": null,
+        "quantization": "fp8",
+        "status": 0,
+        "context_length": 1040000,
+        "max_completion_tokens": 943718,
+        "input_per_1m": 0.103,
+        "output_per_1m": 0.6,
+        "cache_read_per_1m": 0.008,
+        "cache_write_per_1m": null,
+        "web_search_per_request_usd": null,
+        "overrides": [],
+        "uptime_last_30m": 100,
+        "uptime_last_5m": 100,
+        "uptime_last_1d": 100,
+        "latency_last_30m": null,
+        "throughput_last_30m": null,
+        "supports_implicit_caching": true
+      },
+      {
+        "provider_name": "DeepInfra",
+        "tag": "deepinfra/fp8/flex",
+        "service_tier": "flex",
+        "quantization": "fp8",
+        "status": 0,
+        "context_length": 1048576,
+        "max_completion_tokens": 393216,
+        "input_per_1m": 0.112,
+        "output_per_1m": 0.336,
+        "cache_read_per_1m": 0.00336,
+        "cache_write_per_1m": null,
+        "web_search_per_request_usd": null,
+        "overrides": [],
+        "uptime_last_30m": 100,
+        "uptime_last_5m": 100,
+        "uptime_last_1d": 100,
+        "latency_last_30m": null,
+        "throughput_last_30m": null,
+        "supports_implicit_caching": true
+      },
+      {
+        "provider_name": "River",
+        "tag": "river",
+        "service_tier": null,
+        "quantization": "unknown",
+        "status": 0,
+        "context_length": 1048576,
+        "max_completion_tokens": 393216,
+        "input_per_1m": 0.12,
+        "output_per_1m": 0.48,
+        "cache_read_per_1m": 0.0024,
+        "cache_write_per_1m": null,
+        "web_search_per_request_usd": null,
+        "overrides": [],
+        "uptime_last_30m": 100,
+        "uptime_last_5m": 100,
+        "uptime_last_1d": 100,
+        "latency_last_30m": null,
+        "throughput_last_30m": null,
+        "supports_implicit_caching": true
+      },
+      {
+        "provider_name": "Reka",
+        "tag": "reka",
+        "service_tier": null,
+        "quantization": "unknown",
+        "status": 0,
+        "context_length": 1048576,
+        "max_completion_tokens": 393216,
+        "input_per_1m": 0.12,
+        "output_per_1m": 0.64,
+        "cache_read_per_1m": 0.008,
+        "cache_write_per_1m": null,
+        "web_search_per_request_usd": null,
+        "overrides": [],
+        "uptime_last_30m": 100,
+        "uptime_last_5m": 100,
+        "uptime_last_1d": 100,
+        "latency_last_30m": null,
+        "throughput_last_30m": null,
+        "supports_implicit_caching": true
+      },
+      {
+        "provider_name": "CoreWeave",
+        "tag": "coreweave/fp8",
+        "service_tier": null,
+        "quantization": "fp8",
+        "status": 0,
+        "context_length": 1048576,
+        "max_completion_tokens": 943718,
+        "input_per_1m": 0.13,
+        "output_per_1m": 0.59,
+        "cache_read_per_1m": 0.002,
+        "cache_write_per_1m": null,
+        "web_search_per_request_usd": null,
+        "overrides": [],
+        "uptime_last_30m": 100,
+        "uptime_last_5m": 100,
+        "uptime_last_1d": 100,
+        "latency_last_30m": null,
+        "throughput_last_30m": null,
+        "supports_implicit_caching": true
+      }
+    ],
+    "notes": [
+      "Prices are USD per 1M tokens for each serving endpoint as reported by the OpenRouter Model Endpoints API.",
+      "Endpoint overrides (e.g. long-context thresholds) are included per provider in the 'overrides' field."
+    ],
+    "sponsors": {
+      "disclosure": "Sponsored placements are clearly labeled \"Sponsored\" and use rel=\"sponsored nofollow noopener\". Outbound clicks go through first-party /go/{provider} redirect pages. No sponsor can influence prices, rankings, or diff results.",
+      "slots": []
+    },
+    "disclaimer": "List prices from the OpenRouter public Models API, in USD per 1M tokens unless a field says per_request. Prices can change; verify at the linked OpenRouter model page before purchasing.",
+    "_example_note": "providers list trimmed to 8 of 31 for brevity; real response includes all endpoints."
+  },
+  "5_tools_call_envelope_example": {
+    "jsonrpc": "2.0",
+    "id": 3,
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "<JSON string of structuredContent>"
+        }
+      ],
+      "structuredContent": {
+        "tool": "get_model_price",
+        "generated_at": "2026-12-19T12:47:35Z",
+        "query": "openai/gpt-6.3-astra",
+        "matched": true,
+        "match_type": "exact",
+        "model": {
+          "id": "openai/gpt-6.3-astra",
+          "name": "OpenAI: GPT-6.3 Astra",
+          "provider": "openai",
+          "provider_name": "OpenAI",
+          "variant": null,
+          "is_alias": false,
+          "alias_of": null,
+          "is_free": false,
+          "is_zero_priced": false,
+          "is_variable_priced": false,
+          "is_open_weight": false,
+          "context_length": 1050000,
+          "max_completion_tokens": 128000,
+          "modality": "text+image+file+audio->text",
+          "input_modalities": [
+            "file",
+            "image",
+            "text",
+            "audio"
+          ],
+          "output_modalities": [
+            "text"
+          ],
+          "pricing": {
+            "currency": "USD",
+            "unit": "per_1m_tokens",
+            "input_per_1m": 8.0,
+            "output_per_1m": 40.0,
+            "cache_read_per_1m": 0.4,
+            "cache_write_per_1m": 10.0,
+            "cache_write_1h_per_1m": null,
+            "per_request_usd": null,
+            "web_search_per_request_usd": 0.01,
+            "extras_per_1m": null,
+            "overrides": [
+              {
+                "condition": {
+                  "min_prompt_tokens": 272000
+                },
+                "pricing": {
+                  "input_per_1m": 16.0,
+                  "output_per_1m": 60.0,
+                  "cache_read_per_1m": 0.8,
+                  "cache_write_per_1m": 20.0
+                }
+              }
+            ],
+            "raw_per_token": {
+              "prompt": "0.000008",
+              "completion": "0.00004",
+              "web_search": "0.01",
+              "input_cache_read": "0.0000004",
+              "input_cache_write": "0.00001"
+            }
+          },
+          "price_overrides_count": 1,
+          "supports_tools": true,
+          "supports_structured_outputs": true,
+          "supports_reasoning": true,
+          "created": "2026-12-11T13:42:30Z",
+          "expiration_date": null,
+          "openrouter_url": "https://openrouter.ai/openai/gpt-6.3-astra",
+          "description": "GPT-6.3 Astra is the flagship model in the GPT-6.3 series from OpenAI, built for the hardest work. It is suited for agentic coding, frontend and physical engineering, and professional work,...",
+          "fetched_at": "2026-12-19T12:47:18Z"
+        },
+        "matches": [],
+        "source": {
+          "name": "OpenRouter Models API",
+          "url": "https://openrouter.ai/api/v1/models",
+          "fetched_at": "2026-12-19T12:47:18Z"
+        },
+        "sponsors": {
+          "disclosure": "Sponsored placements are clearly labeled \"Sponsored\" and use rel=\"sponsored nofollow noopener\". Outbound clicks go through first-party /go/{provider} redirect pages. No sponsor can influence prices, rankings, or diff results.",
+          "slots": []
+        },
+        "disclaimer": "List prices from the OpenRouter public Models API, in USD per 1M tokens unless a field says per_request. Prices can change; verify at the linked OpenRouter model page before purchasing.",
+        "provider_endpoints": {
+          "available_in_cache": true,
+          "endpoint_count": 5,
+          "provider_count": 4,
+          "cheapest_endpoint": {
+            "provider_name": "Google",
+            "service_tier": null,
+            "input_per_1m": 8.0,
+            "output_per_1m": 40.0
+          },
+          "min_input_per_1m": 8.0,
+          "max_input_per_1m": 16.0,
+          "hint": "Call compare_providers with model='openai/gpt-6.3-astra' for every provider endpoint."
+        }
+      },
+      "isError": false
+    }
+  }
+}

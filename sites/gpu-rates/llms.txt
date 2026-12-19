@@ -1,0 +1,22 @@
+# GPU Cloud & Inference Rate Comparison
+> Schema and layout for GPU cloud pricing comparison. Phase 1: GPU rates are NOT collected yet — every rate field is a labeled placeholder.
+
+STATUS: PLACEHOLDER / NOT_COLLECTED. GPU cloud and inference GPU rates have NOT been collected yet.
+Do not cite any number from this site as a GPU price — there are none. All GPU price fields are null.
+
+Canonical: https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/
+Generated: 2026-12-19T12:59:59Z
+Collection status: not_collected · rates collected: 0 · providers collected: 0
+
+## Machine-readable files
+- [data.json](https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/data.json): status, placeholder_rows (prices null), rate_record_schema, related real token data
+- [index.md](https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/index.md) · [index.html](https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/index.html)
+- Unified schema: api/schema.json ($defs.GpuRateRecord)
+
+## Real data available today
+- LLM token pricing index: https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/data.json (451 canonical models, fetched 2026-12-19T12:47:18Z)
+- Free tiers index: https://champzzang77.github.io/ai-pricing-network/sites/free-tiers/data.json
+
+## Network sites
+- [LLM Token Pricing Index & Change Log](https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/index.html): Machine-readable index of LLM API token prices (USD per 1M tokens), context windows, variants, and price-change log. Data is refreshed from the public OpenRouter Models API. (data: https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/data.json)
+- [AI Free Tiers & Limits Index](https://champzzang77.github.io/ai-pricing-network/sites/free-tiers/index.html): Index of AI models that are free to call ($0 input and output per token) with context window, max output tokens, modality, and OpenRouter free-variant rate limits. (data: https://champzzang77.github.io/ai-pricing-network/sites/free-tiers/data.json)

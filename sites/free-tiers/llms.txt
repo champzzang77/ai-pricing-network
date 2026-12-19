@@ -1,0 +1,38 @@
+# AI Free Tiers & Limits Index
+> Models available at $0 per token on OpenRouter, with context limits, output limits, modalities, and the platform's free-variant rate limits.
+
+Canonical: https://champzzang77.github.io/ai-pricing-network/sites/free-tiers/
+Source: OpenRouter Models API (https://openrouter.ai/api/v1/models) — fetched 2026-12-19T12:47:18Z
+Rate-limit source: https://openrouter.ai/docs/api_reference/limits (verified 2026-12-19)
+Definition: is_free = id ends with ':free' OR $0 input+output with no per-request fee.
+
+## Key facts
+- Free canonical models: 13 (aliases: 2; total free entries: 15)
+- Providers with free models: 8
+- Largest free context: 1,048,576 tokens
+- OpenRouter :free limits: 20 requests/min; 50 requests/day with <10 credits purchased; 1,000 requests/day with >=10 credits.
+- Per-request media models priced $0 per token but charging per request (e.g. Lyria) are excluded (is_zero_priced=true, is_free=false).
+
+## Machine-readable files
+- [data.json](https://champzzang77.github.io/ai-pricing-network/sites/free-tiers/data.json): free_tiers list, rate_limit_policy, stats, network, sponsor state
+- [index.md](https://champzzang77.github.io/ai-pricing-network/sites/free-tiers/index.md) · [index.html](https://champzzang77.github.io/ai-pricing-network/sites/free-tiers/index.html)
+- Global dataset: data/free_tiers.json; unified schema: api/schema.json; MCP tool: list_free_tiers
+
+## Free models (context / max output in tokens)
+- prime-intellect/intellect-4:free (Prime Intellect: INTELLECT-4 (free)): context 1,048,576, max_out 131,072, open_weight=true
+- z-ai/glm-5.3:free (Z.ai: GLM 5.3 (free)): context 1,048,576, max_out 943,718, open_weight=true
+- nvidia/nemotron-3-ultra-550b-a55b:free (NVIDIA: Nemotron 3 Ultra (free)): context 1,000,000, max_out 65,536, open_weight=true
+- nvidia/nemotron-3.5-lightning:free (NVIDIA: Nemotron 3.5 Lightning (free)): context 1,000,000, max_out 65,536, open_weight=true
+- nvidia/nemotron-3.5-super-vl:free (NVIDIA: Nemotron 3.5 Super VL (free)): context 1,000,000, max_out 131,072, open_weight=true
+- scaledown/toolcall:free (ScaleDown: Toolcall (free)): context 1,000,000, max_out 900,000, open_weight=false
+- google/gemma-4-26b-a4b-it:free (Google: Gemma 4 26B A4B  (free)): context 262,144, max_out 32,768, open_weight=true
+- google/gemma-4-31b-it:free (Google: Gemma 4 31B (free)): context 262,144, max_out 32,768, open_weight=true
+- liquid/lfm-3-1.7b:free (LiquidAI: LFM3-1.7B (free)): context 262,144, max_out 8,192, open_weight=true
+- recursive/flint-v1.1:free (Recursive: Flint 1.1 (free)): context 262,144, max_out 235,929, open_weight=true
+- nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free (NVIDIA: Nemotron 3 Nano Omni (free)): context 256,000, max_out 65,536, open_weight=true
+- openrouter/free (Free Models Router): context 200,000, max_out —, open_weight=false
+- scaledown/toolcall-fast:free (ScaleDown: Toolcall Fast (free)): context 100,000, max_out 90,000, open_weight=false
+
+## Network sites
+- [LLM Token Pricing Index & Change Log](https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/index.html): Machine-readable index of LLM API token prices (USD per 1M tokens), context windows, variants, and price-change log. Data is refreshed from the public OpenRouter Models API. (data: https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/data.json)
+- [GPU Cloud & Inference Rate Comparison](https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/index.html): Phase 1 layout and schema for GPU cloud / inference rate comparison. No GPU prices have been collected yet; placeholder fields are explicitly marked not_collected. (data: https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/data.json)

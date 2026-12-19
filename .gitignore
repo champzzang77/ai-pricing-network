@@ -1,0 +1,17 @@
+# Python caches
+__pycache__/
+*.pyc
+*.pyo
+
+# Local build output (generated in CI for GitHub Pages)
+_site/
+.pytest_cache/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+
+# Never commit local env/secrets
+.env
+.env.*

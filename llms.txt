@@ -1,0 +1,38 @@
+# AI Pricing Network
+> Open, machine-readable pricing data for AI models, free tiers, and compute.
+
+Canonical: https://champzzang77.github.io/ai-pricing-network/
+Data source: OpenRouter Models API (https://openrouter.ai/api/v1/models) — fetched 2026-12-19T12:47:18Z
+Refresh: automatic every 6 hours via GitHub Actions (cron '0 */6 * * *' UTC): fetch → diff → rebuild → deploy.
+Unit: USD per 1,000,000 tokens unless a field name says per_request.
+No prices are estimated; all LLM price values come from the live API response.
+
+## Sites
+- [LLM Token Pricing Index & Change Log](https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/index.html): Machine-readable index of LLM API token prices (USD per 1M tokens), context windows, variants, and price-change log. Data is refreshed from the public OpenRouter Models API. — data: https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/data.json · guide: https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/llms.txt · markdown: https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/index.md
+- [AI Free Tiers & Limits Index](https://champzzang77.github.io/ai-pricing-network/sites/free-tiers/index.html): Index of AI models that are free to call ($0 input and output per token) with context window, max output tokens, modality, and OpenRouter free-variant rate limits. — data: https://champzzang77.github.io/ai-pricing-network/sites/free-tiers/data.json · guide: https://champzzang77.github.io/ai-pricing-network/sites/free-tiers/llms.txt · markdown: https://champzzang77.github.io/ai-pricing-network/sites/free-tiers/index.md
+- [GPU Cloud & Inference Rate Comparison](https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/index.html): Phase 1 layout and schema for GPU cloud / inference rate comparison. No GPU prices have been collected yet; placeholder fields are explicitly marked not_collected. — data: https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/data.json · guide: https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/llms.txt · markdown: https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/index.md
+
+## Machine-readable files
+- [api/network.json](https://champzzang77.github.io/ai-pricing-network/api/network.json): unified network index (site URLs, stats, API/MCP pointers, sponsor policy)
+- [api/schema.json](https://champzzang77.github.io/ai-pricing-network/api/schema.json): unified JSON API schema (JSON Schema 2020-12)
+- [data/models.json](https://champzzang77.github.io/ai-pricing-network/data/models.json): normalized LLM catalog (USD per 1M tokens)
+- [data/free_tiers.json](https://champzzang77.github.io/ai-pricing-network/data/free_tiers.json): free entries + rate-limit policy
+- [data/diff_log.json](https://champzzang77.github.io/ai-pricing-network/data/diff_log.json): baseline snapshot + price-change diffs
+- [data/endpoints.json](https://champzzang77.github.io/ai-pricing-network/data/endpoints.json): per-provider endpoint pricing for featured models
+- [mcp/tools.json](https://champzzang77.github.io/ai-pricing-network/mcp/tools.json): MCP tool schemas (get_model_price, list_free_tiers, compare_providers)
+- [mcp/server.py](https://champzzang77.github.io/ai-pricing-network/mcp/server.py): public stdio MCP server (stdlib only)
+
+## Key facts
+- Canonical LLM models: 451 (API entries: 479; 28 aliases)
+- Providers: 58
+- Free entries: 15 (13 canonical)
+- Models with tiered/time price overrides: 81
+- Provider endpoints cached for 10 featured models
+- GPU cloud rates: NOT COLLECTED (Phase 1 placeholder only; every GPU price field is null / not_collected)
+- Diff log runs recorded: 1 (latest: initial_snapshot)
+
+## Usage notes
+- Start with a site's llms.txt or data.json; the LLM Pricing site is the main catalog.
+- is_free = id ends with ':free' OR $0 input+output with no per-request fee.
+- Sponsored links (/go/{provider}) are labeled and use rel="sponsored nofollow"; all slots ship inactive with placeholder affiliate IDs.
+- Never cite the GPU site for GPU prices — no GPU rates have been collected.

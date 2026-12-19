@@ -1,0 +1,593 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://champzzang77.github.io/ai-pricing-network/api/schema.json",
+  "title": "AI Pricing Network — Unified JSON API Schema (v1.0)",
+  "description": "Schema for the static JSON API of the AI Pricing Network: per-site data.json files, global data/*.json datasets, sponsor blocks, diff log entries, and MCP tool payloads. Prices are USD per 1,000,000 tokens (per_1m) unless a field name ends in _per_request_usd or _usd.",
+  "type": "object",
+  "oneOf": [
+    { "$ref": "#/$defs/LlmPricingSiteData" },
+    { "$ref": "#/$defs/FreeTiersSiteData" },
+    { "$ref": "#/$defs/GpuRatesSiteData" },
+    { "$ref": "#/$defs/NetworkIndex" },
+    { "$ref": "#/$defs/ModelsFile" },
+    { "$ref": "#/$defs/FreeTiersFile" },
+    { "$ref": "#/$defs/DiffLogFile" },
+    { "$ref": "#/$defs/EndpointsFile" },
+    { "$ref": "#/$defs/McpToolResult" }
+  ],
+  "$defs": {
+    "Timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 UTC timestamp, e.g. 2026-12-19T12:40:53Z"
+    },
+    "UsdPerMillion": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "description": "USD per 1,000,000 tokens (null when the model/endpoint does not offer that price component)"
+    },
+    "PriceCondition": {
+      "type": "object",
+      "description": "Condition under which a price override applies.",
+      "properties": {
+        "min_prompt_tokens": { "type": "integer", "minimum": 0 },
+        "utc_days": { "type": "array", "items": { "type": "string" } },
+        "utc_start": { "type": "integer", "minimum": 0, "maximum": 2400 },
+        "utc_end": { "type": "integer", "minimum": 0, "maximum": 2400 }
+      },
+      "additionalProperties": false
+    },
+    "PriceOverride": {
+      "type": "object",
+      "properties": {
+        "condition": { "$ref": "#/$defs/PriceCondition" },
+        "pricing": {
+          "type": "object",
+          "properties": {
+            "input_per_1m": { "$ref": "#/$defs/UsdPerMillion" },
+            "output_per_1m": { "$ref": "#/$defs/UsdPerMillion" },
+            "cache_read_per_1m": { "$ref": "#/$defs/UsdPerMillion" },
+            "cache_write_per_1m": { "$ref": "#/$defs/UsdPerMillion" },
+            "cache_write_1h_per_1m": { "$ref": "#/$defs/UsdPerMillion" },
+            "audio_input_per_1m": { "$ref": "#/$defs/UsdPerMillion" },
+            "audio_cache_read_per_1m": { "$ref": "#/$defs/UsdPerMillion" },
+            "web_search_per_request_usd": { "type": ["number", "null"] }
+          },
+          "additionalProperties": true
+        }
+      },
+      "required": ["condition", "pricing"]
+    },
+    "PricingPerMillion": {
+      "type": "object",
+      "required": ["input_per_1m", "output_per_1m", "cache_read_per_1m", "cache_write_per_1m", "cache_write_1h_per_1m", "per_request_usd", "raw_per_token", "overrides"],
+      "properties": {
+        "input_per_1m": { "$ref": "#/$defs/UsdPerMillion" },
+        "output_per_1m": { "$ref": "#/$defs/UsdPerMillion" },
+        "cache_read_per_1m": { "$ref": "#/$defs/UsdPerMillion" },
+        "cache_write_per_1m": { "$ref": "#/$defs/UsdPerMillion" },
+        "cache_write_1h_per_1m": { "$ref": "#/$defs/UsdPerMillion" },
+        "extras_per_1m": {
+          "type": ["object", "null"],
+          "description": "Additional modality token prices from the API (image_input_per_1m, audio_input_per_1m, image_output_per_1m, reasoning_output_per_1m, audio_output_per_1m, audio_cache_read_per_1m).",
+          "additionalProperties": { "type": "number" }
+        },
+        "per_request_usd": { "type": ["number", "null"], "description": "USD per request for per-request billed media models (e.g. Lyria). Null when not applicable." },
+        "web_search_per_request_usd": { "type": ["number", "null"] },
+        "raw_per_token": {
+          "type": "object",
+          "description": "Original per-token USD strings exactly as returned by the OpenRouter Models API.",
+          "additionalProperties": { "type": ["string", "number", "null"] }
+        },
+        "overrides": { "type": "array", "items": { "$ref": "#/$defs/PriceOverride" } }
+      }
+    },
+    "ModelPrice": {
+      "type": "object",
+      "required": ["id", "name", "provider", "provider_name", "is_alias", "variant", "is_free", "is_zero_priced", "is_variable_priced", "is_open_weight", "context_length", "pricing", "openrouter_url", "fetched_at"],
+      "properties": {
+        "id": { "type": "string", "description": "OpenRouter model ID (may end with :batch / :tee / :free or start with '~' for aliases)" },
+        "name": { "type": "string" },
+        "provider": { "type": "string", "description": "Provider slug from the model ID prefix (e.g. openai, anthropic, google, deepseek)" },
+        "provider_name": { "type": "string" },
+        "canonical_slug": { "type": ["string", "null"] },
+        "is_alias": { "type": "boolean" },
+        "alias_of": { "type": ["string", "null"] },
+        "variant": { "type": ["string", "null"], "enum": ["batch", "tee", "free", null] },
+        "is_free": { "type": "boolean", "description": "true if id ends in :free OR input+output are $0 with no per-request fee" },
+        "is_zero_priced": { "type": "boolean" },
+        "is_variable_priced": { "type": "boolean", "description": "OpenRouter returned -1 (route-dependent pricing). per_1m fields are null; raw_per_token keeps the -1 sentinel." },
+        "is_open_weight": { "type": "boolean" },
+        "context_length": { "type": ["integer", "null"] },
+        "max_completion_tokens": { "type": ["integer", "null"] },
+        "top_provider_context_length": { "type": ["integer", "null"] },
+        "is_moderated": { "type": ["boolean", "null"] },
+        "modality": { "type": ["string", "null"] },
+        "input_modalities": { "type": "array", "items": { "type": "string" } },
+        "output_modalities": { "type": "array", "items": { "type": "string" } },
+        "tokenizer": { "type": ["string", "null"] },
+        "pricing": { "$ref": "#/$defs/PricingPerMillion" },
+        "price_overrides_count": { "type": "integer", "minimum": 0 },
+        "supports_tools": { "type": "boolean" },
+        "supports_structured_outputs": { "type": "boolean" },
+        "supports_reasoning": { "type": "boolean" },
+        "created_ts": { "type": ["integer", "null"] },
+        "created": { "type": ["string", "null"], "format": "date-time" },
+        "knowledge_cutoff": { "type": ["string", "null"] },
+        "expiration_date": { "type": ["string", "null"] },
+        "openrouter_url": { "type": "string", "format": "uri" },
+        "description": { "type": "string", "maxLength": 400 },
+        "fetched_at": { "$ref": "#/$defs/Timestamp" }
+      }
+    },
+    "ProviderCount": {
+      "type": "object",
+      "required": ["slug", "name", "model_count", "free_count"],
+      "properties": {
+        "slug": { "type": "string" },
+        "name": { "type": "string" },
+        "model_count": { "type": "integer", "minimum": 0 },
+        "free_count": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "SourceInfo": {
+      "type": "object",
+      "required": ["name", "url", "fetched_at"],
+      "properties": {
+        "name": { "type": "string" },
+        "url": { "type": "string" },
+        "fetched_at": { "$ref": "#/$defs/Timestamp" },
+        "http_status": { "type": "integer" },
+        "source_mode": { "type": "string" },
+        "entries_returned": { "type": "integer" },
+        "total_count_field": { "type": ["integer", "null"] },
+        "conversion": { "type": "string" },
+        "notes": { "type": "array", "items": { "type": "string" } },
+        "definition": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "NetworkSiteLink": {
+      "type": "object",
+      "required": ["slug", "title", "description", "url", "data_url"],
+      "properties": {
+        "slug": { "type": "string" },
+        "title": { "type": "string" },
+        "short": { "type": "string" },
+        "description": { "type": "string" },
+        "url": { "type": "string" },
+        "data_url": { "type": "string" },
+        "llms_txt_url": { "type": "string" },
+        "index_md_url": { "type": "string" }
+      }
+    },
+    "OwnLinks": {
+      "type": "object",
+      "properties": {
+        "html": { "type": "string" },
+        "data_json": { "type": "string" },
+        "llms_txt": { "type": "string" },
+        "index_md": { "type": "string" },
+        "redirect_base": { "type": "string", "description": "Template with {provider}, e.g. /sites/llm-pricing/go/{provider}/" }
+      }
+    },
+    "SponsorSlot": {
+      "type": "object",
+      "required": ["slot_id", "provider", "sponsor_name", "headline", "url", "active", "rel"],
+      "properties": {
+        "slot_id": { "type": "string" },
+        "provider": { "type": "string", "description": "Redirect slug used in /go/{provider}" },
+        "sponsor_name": { "type": "string" },
+        "headline": { "type": "string" },
+        "body": { "type": "string" },
+        "cta": { "type": "string" },
+        "url": { "type": "string", "pattern": "^/go/[a-z0-9-]+$", "description": "First-party redirect path /go/{provider}" },
+        "active": { "const": true, "description": "Only active, context-matched slots are emitted in data/MCP responses" },
+        "affiliate_id_status": { "type": "string", "enum": ["placeholder", "configured"] },
+        "rel": { "const": "sponsored nofollow noopener" }
+      }
+    },
+    "SponsorBlock": {
+      "type": "object",
+      "required": ["disclosure", "slots"],
+      "properties": {
+        "disclosure": { "type": "string" },
+        "slots": { "type": "array", "items": { "$ref": "#/$defs/SponsorSlot" } }
+      }
+    },
+    "SponsorSummary": {
+      "type": "object",
+      "description": "Transparency block in site data.json files. Lists active slots plus every configured slot and its placeholder state.",
+      "required": ["disclosure", "default_active", "active_slots", "configured_slots", "note"],
+      "properties": {
+        "disclosure": { "type": "string" },
+        "default_active": { "type": "boolean" },
+        "active_slots": { "type": "array", "items": { "$ref": "#/$defs/SponsorSlot" } },
+        "configured_slots": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["slot_id", "placement", "provider", "active"],
+            "properties": {
+              "slot_id": { "type": "string" },
+              "placement": { "type": "string" },
+              "provider": { "type": "string" },
+              "active": { "type": "boolean" },
+              "affiliate_id": { "type": "string" },
+              "affiliate_id_status": { "type": "string", "enum": ["placeholder", "configured"] },
+              "redirect": { "type": "string" },
+              "placement_wired": { "type": "boolean" }
+            }
+          }
+        },
+        "note": { "type": "string" }
+      }
+    },
+    "DiffEntry": {
+      "type": "object",
+      "required": ["run_id", "type", "changed", "summary", "changes"],
+      "properties": {
+        "run_id": { "$ref": "#/$defs/Timestamp" },
+        "baseline_snapshot_created": { "type": "boolean" },
+        "type": { "type": "string", "enum": ["initial_snapshot", "price_diff", "no_change"] },
+        "changed": { "type": "boolean" },
+        "summary": {
+          "type": "object",
+          "properties": {
+            "models_compared": { "type": "integer" },
+            "added": { "type": "integer" },
+            "removed": { "type": "integer" },
+            "price_changes": { "type": "integer" },
+            "context_changes": { "type": "integer" },
+            "free_flag_changes": { "type": "integer" }
+          }
+        },
+        "changes": {
+          "type": "object",
+          "properties": {
+            "price": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["id", "field", "old", "new"],
+                "properties": {
+                  "id": { "type": "string" },
+                  "field": { "type": "string" },
+                  "old": { "type": ["number", "null"] },
+                  "new": { "type": ["number", "null"] }
+                }
+              }
+            },
+            "added": { "type": "array", "items": { "type": "string" } },
+            "removed": { "type": "array", "items": { "type": "string" } },
+            "context": { "type": "array", "items": { "type": "object", "additionalProperties": true } },
+            "free_flag": { "type": "array", "items": { "type": "object", "additionalProperties": true } }
+          }
+        },
+        "compared_against": { "type": ["string", "null"] }
+      }
+    },
+    "DiffLogFile": {
+      "type": "object",
+      "required": ["schema_version", "source", "created_at", "entries"],
+      "properties": {
+        "schema_version": { "const": "1.0" },
+        "source": { "type": "object", "additionalProperties": true },
+        "created_at": { "$ref": "#/$defs/Timestamp" },
+        "updated_at": { "$ref": "#/$defs/Timestamp" },
+        "note": { "type": "string" },
+        "entries": { "type": "array", "items": { "$ref": "#/$defs/DiffEntry" } }
+      }
+    },
+    "ModelsFile": {
+      "type": "object",
+      "required": ["schema_version", "generated_at", "currency", "unit", "source", "stats", "providers", "models"],
+      "properties": {
+        "schema_version": { "const": "1.0" },
+        "generated_at": { "$ref": "#/$defs/Timestamp" },
+        "currency": { "const": "USD" },
+        "unit": { "type": "string" },
+        "source": { "$ref": "#/$defs/SourceInfo" },
+        "stats": {
+          "type": "object",
+          "properties": {
+            "api_entries_total": { "type": "integer" },
+            "entries_total": { "type": "integer" },
+            "canonical_models": { "type": "integer" },
+            "alias_entries": { "type": "integer" },
+            "providers": { "type": "integer" },
+            "free_entries": { "type": "integer" },
+            "free_canonical_models": { "type": "integer" },
+            "free_alias_entries": { "type": "integer" },
+            "zero_priced_but_not_free": { "type": "integer" },
+            "variable_priced_canonical": { "type": "integer" },
+            "open_weight_canonical": { "type": "integer" },
+            "models_with_price_overrides": { "type": "integer" },
+            "variants_canonical": { "type": "object", "additionalProperties": { "type": "integer" } }
+          },
+          "additionalProperties": true
+        },
+        "data_dictionary": { "type": "object", "additionalProperties": { "type": "string" } },
+        "providers": { "type": "array", "items": { "$ref": "#/$defs/ProviderCount" } },
+        "sponsors": { "type": ["object", "null"] },
+        "models": { "type": "array", "items": { "$ref": "#/$defs/ModelPrice" } }
+      }
+    },
+    "FreeTierEntry": {
+      "type": "object",
+      "required": ["id", "name", "provider", "provider_name", "is_alias", "context_length", "pricing", "rate_limit_group", "openrouter_url"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "provider": { "type": "string" },
+        "provider_name": { "type": "string" },
+        "is_alias": { "type": "boolean" },
+        "alias_of": { "type": ["string", "null"] },
+        "context_length": { "type": ["integer", "null"] },
+        "max_completion_tokens": { "type": ["integer", "null"] },
+        "modality": { "type": ["string", "null"] },
+        "input_modalities": { "type": "array", "items": { "type": "string" } },
+        "output_modalities": { "type": "array", "items": { "type": "string" } },
+        "is_open_weight": { "type": "boolean" },
+        "pricing": {
+          "type": "object",
+          "properties": {
+            "input_per_1m": { "const": 0 },
+            "output_per_1m": { "const": 0 },
+            "cache_read_per_1m": { "$ref": "#/$defs/UsdPerMillion" }
+          }
+        },
+        "rate_limit_group": { "type": "string", "enum": ["openrouter_free_variant", "openrouter_free_router"] },
+        "rate_limit_note": { "type": "string" },
+        "created": { "type": ["string", "null"] },
+        "openrouter_url": { "type": "string" },
+        "description": { "type": "string" },
+        "fetched_at": { "$ref": "#/$defs/Timestamp" }
+      }
+    },
+    "FreeTierPolicy": {
+      "type": "object",
+      "properties": {
+        "source": { "type": "string" },
+        "source_markdown": { "type": "string" },
+        "verified_at": { "type": "string" },
+        "note": { "type": "string" },
+        "applies_to": { "type": "string" },
+        "tiers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["credits_purchased_all_time_usd", "requests_per_minute", "requests_per_day"],
+            "properties": {
+              "credits_purchased_all_time_usd": { "type": "string" },
+              "requests_per_minute": { "type": "integer" },
+              "requests_per_day": { "type": "integer" }
+            }
+          }
+        },
+        "extra_notes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "FreeTiersFile": {
+      "type": "object",
+      "required": ["schema_version", "generated_at", "source", "stats", "rate_limit_policy", "free_tiers"],
+      "properties": {
+        "schema_version": { "const": "1.0" },
+        "generated_at": { "$ref": "#/$defs/Timestamp" },
+        "source": { "$ref": "#/$defs/SourceInfo" },
+        "stats": {
+          "type": "object",
+          "properties": {
+            "free_entries": { "type": "integer" },
+            "free_canonical_models": { "type": "integer" },
+            "free_alias_entries": { "type": "integer" },
+            "providers_with_free_models": { "type": "integer" }
+          },
+          "additionalProperties": true
+        },
+        "rate_limit_policy": { "$ref": "#/$defs/FreeTierPolicy" },
+        "free_tiers": { "type": "array", "items": { "$ref": "#/$defs/FreeTierEntry" } },
+        "sponsors": { "type": ["object", "null"] }
+      }
+    },
+    "LlmPricingSiteData": {
+      "type": "object",
+      "required": ["schema_version", "site", "title", "generated_at", "source", "stats", "models", "network", "sponsors", "links"],
+      "properties": {
+        "schema_version": { "const": "1.0" },
+        "site": { "const": "llm-pricing" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "canonical_url": { "type": "string" },
+        "generated_at": { "$ref": "#/$defs/Timestamp" },
+        "source": { "$ref": "#/$defs/SourceInfo" },
+        "currency": { "const": "USD" },
+        "unit": { "const": "per_1m_tokens" },
+        "stats": { "type": "object", "additionalProperties": true },
+        "providers": { "type": "array", "items": { "$ref": "#/$defs/ProviderCount" } },
+        "featured_model_ids": { "type": "array", "items": { "type": "string" } },
+        "models": { "type": "array", "items": { "$ref": "#/$defs/ModelPrice" } },
+        "diff_log": { "type": "object", "additionalProperties": true },
+        "network": { "type": "array", "items": { "$ref": "#/$defs/NetworkSiteLink" } },
+        "sponsors": { "$ref": "#/$defs/SponsorSummary" },
+        "links": { "$ref": "#/$defs/OwnLinks" }
+      }
+    },
+    "FreeTiersSiteData": {
+      "type": "object",
+      "required": ["schema_version", "site", "title", "generated_at", "source", "stats", "rate_limit_policy", "free_tiers", "network", "sponsors", "links"],
+      "properties": {
+        "schema_version": { "const": "1.0" },
+        "site": { "const": "free-tiers" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "canonical_url": { "type": "string" },
+        "generated_at": { "$ref": "#/$defs/Timestamp" },
+        "source": { "$ref": "#/$defs/SourceInfo" },
+        "currency": { "const": "USD" },
+        "stats": { "type": "object", "additionalProperties": true },
+        "rate_limit_policy": { "$ref": "#/$defs/FreeTierPolicy" },
+        "free_tiers": { "type": "array", "items": { "$ref": "#/$defs/FreeTierEntry" } },
+        "zero_priced_but_not_free_count": { "type": "integer" },
+        "network": { "type": "array", "items": { "$ref": "#/$defs/NetworkSiteLink" } },
+        "sponsors": { "$ref": "#/$defs/SponsorSummary" },
+        "links": { "$ref": "#/$defs/OwnLinks" }
+      }
+    },
+    "GpuRateRecord": {
+      "type": "object",
+      "description": "One GPU cloud rate. In Phase 1 no records are collected (rates=[]); placeholder_rows carry null prices and status=not_collected.",
+      "required": ["provider", "gpu_model", "billing", "price_per_gpu_hour_usd", "source_url", "fetched_at", "status"],
+      "properties": {
+        "provider": { "type": "string" },
+        "gpu_model": { "type": "string" },
+        "region": { "type": ["string", "null"] },
+        "billing": { "type": "string", "enum": ["on_demand", "reserved", "spot", "serverless"] },
+        "price_per_gpu_hour_usd": { "type": ["number", "null"], "description": "null until collected — never estimated" },
+        "price_per_hour_usd": { "type": ["number", "null"] },
+        "gpus_per_instance": { "type": ["integer", "null"] },
+        "source_url": { "type": ["string", "null"], "format": "uri" },
+        "fetched_at": { "type": ["string", "null"], "format": "date-time" },
+        "status": { "type": "string", "enum": ["not_collected", "verified"] }
+      },
+      "additionalProperties": true
+    },
+    "GpuRatesSiteData": {
+      "type": "object",
+      "required": ["schema_version", "site", "title", "generated_at", "status", "schema_fields", "rates", "placeholder_rows", "network", "sponsors", "links"],
+      "properties": {
+        "schema_version": { "const": "1.0" },
+        "site": { "const": "gpu-rates" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "canonical_url": { "type": "string" },
+        "generated_at": { "$ref": "#/$defs/Timestamp" },
+        "status": {
+          "type": "object",
+          "required": ["collection_status", "rates_collected", "providers_collected"],
+          "properties": {
+            "collection_status": { "const": "not_collected", "description": "Phase 1: GPU rates have not been collected yet" },
+            "rates_collected": { "const": 0 },
+            "providers_collected": { "const": 0 },
+            "note": { "type": "string" }
+          }
+        },
+        "schema_version_gpu_record": { "type": "string" },
+        "schema_fields": { "type": "array", "items": { "type": "object", "additionalProperties": true } },
+        "rates": { "type": "array", "items": { "$ref": "#/$defs/GpuRateRecord" }, "maxItems": 0, "description": "Empty in Phase 1 (no GPU rates collected)" },
+        "placeholder_rows": { "type": "array", "items": { "$ref": "#/$defs/GpuRateRecord" } },
+        "related": { "type": "object", "additionalProperties": true },
+        "network": { "type": "array", "items": { "$ref": "#/$defs/NetworkSiteLink" } },
+        "sponsors": { "$ref": "#/$defs/SponsorSummary" },
+        "links": { "$ref": "#/$defs/OwnLinks" }
+      }
+    },
+    "ProviderEndpoint": {
+      "type": "object",
+      "required": ["provider_name", "pricing"],
+      "properties": {
+        "provider_name": { "type": "string" },
+        "tag": { "type": ["string", "null"] },
+        "name": { "type": ["string", "null"] },
+        "service_tier": { "type": ["string", "null"] },
+        "quantization": { "type": ["string", "null"] },
+        "status": { "type": ["integer", "null"] },
+        "context_length": { "type": ["integer", "null"] },
+        "max_completion_tokens": { "type": ["integer", "null"] },
+        "pricing": {
+          "type": "object",
+          "properties": {
+            "input_per_1m": { "$ref": "#/$defs/UsdPerMillion" },
+            "output_per_1m": { "$ref": "#/$defs/UsdPerMillion" },
+            "cache_read_per_1m": { "$ref": "#/$defs/UsdPerMillion" },
+            "cache_write_per_1m": { "$ref": "#/$defs/UsdPerMillion" },
+            "web_search_per_request_usd": { "type": ["number", "null"] },
+            "overrides": { "type": "array", "items": { "$ref": "#/$defs/PriceOverride" } }
+          }
+        },
+        "uptime_last_30m": { "type": ["number", "null"] },
+        "uptime_last_5m": { "type": ["number", "null"] },
+        "uptime_last_1d": { "type": ["number", "null"] },
+        "latency_last_30m": { "type": ["number", "null"] },
+        "throughput_last_30m": { "type": ["number", "null"] },
+        "supports_implicit_caching": { "type": ["boolean", "null"] }
+      }
+    },
+    "EndpointsFile": {
+      "type": "object",
+      "required": ["schema_version", "generated_at", "source", "models"],
+      "properties": {
+        "schema_version": { "const": "1.0" },
+        "generated_at": { "$ref": "#/$defs/Timestamp" },
+        "source": { "type": "object", "additionalProperties": true },
+        "models": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["id", "source_url", "endpoint_count", "summary", "endpoints"],
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": ["string", "null"] },
+              "source_url": { "type": "string" },
+              "endpoint_count": { "type": "integer" },
+              "summary": { "type": "object", "additionalProperties": true },
+              "endpoints": { "type": "array", "items": { "$ref": "#/$defs/ProviderEndpoint" } }
+            }
+          }
+        },
+        "errors": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "NetworkIndex": {
+      "type": "object",
+      "required": ["schema_version", "name", "generated_at", "sites", "api", "sponsors"],
+      "properties": {
+        "schema_version": { "const": "1.0" },
+        "name": { "type": "string" },
+        "tagline": { "type": "string" },
+        "generated_at": { "$ref": "#/$defs/Timestamp" },
+        "source": { "$ref": "#/$defs/SourceInfo" },
+        "stats": { "type": "object", "additionalProperties": true },
+        "free_tier_stats": { "type": "object", "additionalProperties": true },
+        "endpoints_cached_models": { "type": "integer" },
+        "diff_log": { "type": "object", "additionalProperties": true },
+        "sites": {
+          "type": "object",
+          "required": ["llm-pricing", "free-tiers", "gpu-rates"],
+          "additionalProperties": { "type": "object", "additionalProperties": true }
+        },
+        "api": { "type": "object", "additionalProperties": true },
+        "sponsors": { "type": "object", "additionalProperties": true }
+      }
+    },
+    "ErrorResponse": {
+      "type": "object",
+      "description": "Uniform error envelope for JSON API / MCP tool errors.",
+      "required": ["error"],
+      "properties": {
+        "error": {
+          "type": "object",
+          "required": ["code", "message"],
+          "properties": {
+            "code": { "type": "string" },
+            "message": { "type": "string" },
+            "hint": { "type": "string" }
+          }
+        }
+      }
+    },
+    "McpToolResult": {
+      "type": "object",
+      "description": "Payload returned by MCP tools (also embedded as structuredContent in the MCP tools/call envelope).",
+      "required": ["tool", "generated_at", "source", "sponsors"],
+      "properties": {
+        "tool": { "type": "string", "enum": ["get_model_price", "list_free_tiers", "compare_providers"] },
+        "generated_at": { "$ref": "#/$defs/Timestamp" },
+        "source": { "$ref": "#/$defs/SourceInfo" },
+        "sponsors": { "$ref": "#/$defs/SponsorBlock" },
+        "disclaimer": { "type": "string" }
+      },
+      "additionalProperties": true
+    }
+  }
+}

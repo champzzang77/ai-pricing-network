@@ -1,0 +1,154 @@
+{
+  "schema_version": "1.0",
+  "name": "AI Pricing Network",
+  "tagline": "Open, machine-readable pricing data for AI models, free tiers, and compute.",
+  "generated_at": "2026-12-19T12:59:59Z",
+  "source": {
+    "name": "OpenRouter Models API",
+    "url": "https://openrouter.ai/api/v1/models",
+    "fetched_at": "2026-12-19T12:47:18Z",
+    "http_status": 200,
+    "source_mode": "live network fetch",
+    "entries_returned": 479,
+    "total_count_field": 479,
+    "conversion": "OpenRouter pricing values are USD per token; multiplied by 1,000,000 and rounded to 6 decimals. raw_per_token keeps the original strings.",
+    "notes": [
+      "No prices are synthesized or estimated. Every number comes from the API response or official OpenRouter docs.",
+      "'~' prefixed IDs are OpenRouter aliases (e.g. -latest) and are flagged is_alias=true; stats count canonical IDs separately.",
+      "Suffix variants: ':batch' (batch pricing), ':tee' (TEE pricing), ':free' (free variant).",
+      "price_overrides lists tiered conditions from the API (long-context thresholds, UTC time-of-day/day pricing).",
+      "OpenRouter reports -1 for route-dependent pricing (auto/Pareto routers). Those are NOT prices: per_1m values are null, raw_per_token keeps '-1', and is_variable_priced=true."
+    ]
+  },
+  "stats": {
+    "api_entries_total": 479,
+    "entries_total": 479,
+    "canonical_models": 451,
+    "alias_entries": 28,
+    "providers": 58,
+    "free_entries": 15,
+    "free_canonical_models": 13,
+    "free_alias_entries": 2,
+    "zero_priced_but_not_free": 3,
+    "variable_priced_canonical": 8,
+    "variants_canonical": {
+      "standard": 335,
+      "free": 12,
+      "batch": 91,
+      "tee": 13
+    },
+    "open_weight_canonical": 193,
+    "models_with_price_overrides": 81
+  },
+  "free_tier_stats": {
+    "free_entries": 15,
+    "free_canonical_models": 13,
+    "free_alias_entries": 2,
+    "providers_with_free_models": 8
+  },
+  "endpoints_cached_models": 10,
+  "diff_log": {
+    "created_at": "2026-12-19T12:47:18Z",
+    "updated_at": "2026-12-19T12:47:18Z",
+    "entries": 1,
+    "latest_type": "initial_snapshot"
+  },
+  "sites": {
+    "llm-pricing": {
+      "title": "LLM Token Pricing Index & Change Log",
+      "description": "Machine-readable index of LLM API token prices (USD per 1M tokens), context windows, variants, and price-change log. Data is refreshed from the public OpenRouter Models API.",
+      "url": "https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/index.html",
+      "data_url": "https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/data.json",
+      "llms_txt_url": "https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/llms.txt",
+      "index_md_url": "https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/index.md",
+      "stats": {
+        "api_entries_total": 479,
+        "entries_total": 479,
+        "canonical_models": 451,
+        "alias_entries": 28,
+        "providers": 58,
+        "free_entries": 15,
+        "free_canonical_models": 13,
+        "free_alias_entries": 2,
+        "zero_priced_but_not_free": 3,
+        "variable_priced_canonical": 8,
+        "variants_canonical": {
+          "standard": 335,
+          "free": 12,
+          "batch": 91,
+          "tee": 13
+        },
+        "open_weight_canonical": 193,
+        "models_with_price_overrides": 81
+      },
+      "featured_model_ids": [
+        "mistralai/mistral-5-flash",
+        "openai/gpt-6.3-astra",
+        "google/gemini-4-neon",
+        "openai/gpt-6.2-sol",
+        "anthropic/claude-fable-5.2",
+        "moonshotai/kimi-k3.1-pro",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-sonnet-5.5",
+        "openai/gpt-6-luna",
+        "x-ai/grok-4.7",
+        "deepseek/deepseek-v4.1-flash",
+        "google/gemini-3.8-flash",
+        "z-ai/glm-5.3",
+        "google/gemini-3.5-flash-lite",
+        "deepseek/deepseek-v4-pro",
+        "qwen/qwen3-coder"
+      ]
+    },
+    "free-tiers": {
+      "title": "AI Free Tiers & Limits Index",
+      "description": "Index of AI models that are free to call ($0 input and output per token) with context window, max output tokens, modality, and OpenRouter free-variant rate limits.",
+      "url": "https://champzzang77.github.io/ai-pricing-network/sites/free-tiers/index.html",
+      "data_url": "https://champzzang77.github.io/ai-pricing-network/sites/free-tiers/data.json",
+      "llms_txt_url": "https://champzzang77.github.io/ai-pricing-network/sites/free-tiers/llms.txt",
+      "index_md_url": "https://champzzang77.github.io/ai-pricing-network/sites/free-tiers/index.md",
+      "stats": {
+        "free_entries": 15,
+        "free_canonical_models": 13,
+        "free_alias_entries": 2,
+        "providers_with_free_models": 8
+      }
+    },
+    "gpu-rates": {
+      "title": "GPU Cloud & Inference Rate Comparison",
+      "description": "Phase 1 layout and schema for GPU cloud / inference rate comparison. No GPU prices have been collected yet; placeholder fields are explicitly marked not_collected.",
+      "url": "https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/index.html",
+      "data_url": "https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/data.json",
+      "llms_txt_url": "https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/llms.txt",
+      "index_md_url": "https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/index.md",
+      "stats": {
+        "rates_collected": 0,
+        "collection_status": "not_collected"
+      }
+    }
+  },
+  "api": {
+    "json_schema": "https://champzzang77.github.io/ai-pricing-network/api/schema.json",
+    "mcp_tools": "https://champzzang77.github.io/ai-pricing-network/mcp/tools.json",
+    "mcp_server": "https://champzzang77.github.io/ai-pricing-network/mcp/server.py",
+    "mcp_examples": "https://champzzang77.github.io/ai-pricing-network/mcp/example_responses.json",
+    "mcp_tools_list": [
+      "get_model_price",
+      "list_free_tiers",
+      "compare_providers"
+    ],
+    "data_files": {
+      "models": "https://champzzang77.github.io/ai-pricing-network/data/models.json",
+      "free_tiers": "https://champzzang77.github.io/ai-pricing-network/data/free_tiers.json",
+      "diff_log": "https://champzzang77.github.io/ai-pricing-network/data/diff_log.json",
+      "endpoints": "https://champzzang77.github.io/ai-pricing-network/data/endpoints.json"
+    }
+  },
+  "sponsors": {
+    "policy": "Sponsored placements are clearly labeled \"Sponsored\" and use rel=\"sponsored nofollow noopener\". Outbound clicks go through first-party /go/{provider} redirect pages. No sponsor can influence prices, rankings, or diff results.",
+    "redirect_base": "/go",
+    "active_slots": 0,
+    "configured_slots": 9,
+    "default_active": false
+  }
+}

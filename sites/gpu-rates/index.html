@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPU Cloud &amp; Inference Rate Comparison · AI Pricing Network</title>
+<meta name="description" content="Phase 1 layout and schema for GPU cloud / inference rate comparison. No GPU prices have been collected yet; placeholder fields are explicitly marked not_collected.">
+<link rel="alternate" type="application/json" href="data.json">
+<style>
+:root{
+  --bg:#f6f8fb; --surface:#ffffff; --ink:#0f172a; --muted:#5b6b83; --line:#e2e8f0;
+  --accent:#4338ca; --accent-soft:#eef2ff; --good:#0f766e; --good-soft:#ccfbf1;
+  --warn:#92400e; --warn-soft:#fef3c7; --warn-line:#fcd34d; --free:#15803d; --free-soft:#dcfce7;
+  --radius:14px; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+code{font-family:var(--mono);font-size:.86em;background:#eef2f7;border-radius:5px;padding:1px 5px;color:#1e293b;word-break:break-all}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:18px;min-height:58px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.brand{font-weight:800;font-size:16px;color:var(--ink);letter-spacing:-.01em;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.brand span.mark{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--accent);color:#fff;font-size:13px}
+nav.sites{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+nav.sites a{padding:6px 11px;border-radius:999px;color:var(--muted);font-size:14px;font-weight:600}
+nav.sites a:hover{background:#eef2f7;text-decoration:none;color:var(--ink)}
+nav.sites a.active{background:var(--accent-soft);color:var(--accent)}
+.topbar .agent-pill{font-size:12.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);border:1px solid #c7d2fe;padding:5px 10px;border-radius:999px;white-space:nowrap}
+main{padding:34px 0 20px}
+.hero{padding:8px 0 10px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.12;letter-spacing:-.025em;margin:0 0 12px}
+.lede{font-size:17px;color:var(--muted);max-width:820px;margin:0 0 20px}
+.meta-line{font-size:13px;color:var(--muted);margin:10px 0 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0 8px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.stat .v{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.stat .l{font-size:12.5px;color:var(--muted);margin-top:3px}
+section{margin:34px 0 0}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+h2{font-size:22px;letter-spacing:-.015em;margin:0}
+h3{font-size:16.5px;margin:0 0 8px}
+.sub{color:var(--muted);font-size:13.5px;margin:4px 0 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+.table-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.table-scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid #edf1f6;vertical-align:top}
+thead th{background:#f8fafc;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#64748b;font-weight:700;white-space:nowrap;position:sticky;top:0}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#fafbff}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.model-name{font-weight:650;color:var(--ink)}
+.model-id{font-family:var(--mono);font-size:11.5px;color:var(--muted);display:block;margin-top:1px}
+.badges{display:inline-flex;gap:4px;flex-wrap:wrap;margin-left:4px;vertical-align:middle}
+.badge{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:1px 6px;border-radius:999px;border:1px solid var(--line);background:#f8fafc;color:#475569;white-space:nowrap}
+.badge.free{background:var(--free-soft);color:var(--free);border-color:#86efac}
+.badge.batch{background:#e0f2fe;color:#0369a1;border-color:#7dd3fc}
+.badge.tee{background:#f3e8ff;color:#6b21a8;border-color:#d8b4fe}
+.badge.open{background:#fff7ed;color:#9a3412;border-color:#fdba74}
+.badge.tiered{background:var(--warn-soft);color:var(--warn);border-color:var(--warn-line)}
+.badge.alias{background:#f1f5f9;color:#64748b}
+.price-zero{color:var(--free);font-weight:700}
+.note-small{font-size:12px;color:var(--muted);margin-top:8px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);background:#fbfcfe}
+.toolbar input,.toolbar select{font:inherit;font-size:14px;padding:8px 10px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:var(--ink)}
+.toolbar input{flex:1;min-width:220px}
+.toolbar .count{font-size:13px;color:var(--muted);margin-left:auto;white-space:nowrap}
+.sortbtn{cursor:pointer;user-select:none}
+.sortbtn:hover{color:var(--accent)}
+.sortbtn::after{content:" ↕";opacity:.4;font-size:10px}
+.sortbtn.asc::after{content:" ↑";opacity:.8}
+.sortbtn.desc::after{content:" ↓";opacity:.8}
+.sponsor-card{background:linear-gradient(135deg,#fffbeb,#fff7ed);border:1px solid var(--warn-line);border-radius:var(--radius);padding:12px 16px;margin:18px 0;display:flex;flex-direction:column;gap:4px}
+.sponsor-label{font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--warn)}
+.sponsor-body{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.sponsor-headline{font-weight:750;font-size:15.5px}
+.sponsor-body p{margin:2px 0 0;color:#78350f;font-size:13.5px}
+.sponsor-name{opacity:.75}
+.sponsor-cta{background:#b45309;color:#fff !important;font-weight:700;font-size:13.5px;padding:8px 14px;border-radius:999px;white-space:nowrap;text-decoration:none !important}
+.sponsor-cta:hover{background:#92400e}
+.callout{border-radius:var(--radius);padding:14px 18px;border:1px solid var(--line);background:#f8fafc;font-size:14px}
+.callout.warn{background:var(--warn-soft);border-color:var(--warn-line);color:#78350f}
+.callout.warn strong{color:var(--warn)}
+.callout.info{background:var(--accent-soft);border-color:#c7d2fe;color:#312e81}
+.callout.ok{background:var(--good-soft);border-color:#5eead4;color:#115e59}
+.banner-xl{border:2px dashed #d97706;background:#fffbeb;border-radius:18px;padding:20px 22px;margin:18px 0}
+.banner-xl .tag{display:inline-block;background:#f59e0b;color:#1c1917;font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px}
+.banner-xl h2{color:#78350f;margin:8px 0 4px}
+.banner-xl p{margin:0;color:#78350f;font-size:14.5px}
+.network-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.net-card{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.net-card .site-short{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.net-card .t{font-size:16.5px;font-weight:750;letter-spacing:-.01em}
+.net-card .d{font-size:13.5px;color:var(--muted);flex:1}
+.net-card .links{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;font-weight:600;margin-top:4px}
+.agent-box{background:#0f172a;color:#e2e8f0;border-radius:var(--radius);padding:18px 20px}
+.agent-box h2{color:#fff}
+.agent-box p{color:#94a3b8;font-size:13.5px;margin:4px 0 12px}
+.agent-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.agent-links a{display:block;background:#1e293b;border:1px solid #334155;border-radius:10px;padding:10px 12px;color:#e2e8f0;font-size:13.5px;font-weight:600}
+.agent-links a:hover{background:#273449;text-decoration:none;border-color:#6366f1}
+.agent-links code{background:#0f172a;color:#a5b4fc}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{background:#eef2f7;border-radius:999px;padding:4px 10px;font-size:12.5px;color:#334155}
+footer{margin-top:44px;border-top:1px solid var(--line);background:#fff;padding:22px 0 34px;color:var(--muted);font-size:12.5px}
+footer .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--muted);text-decoration:underline}
+.log-entry{border-left:3px solid var(--line);padding:2px 0 2px 14px;margin:0 0 14px}
+.log-entry.initial{border-color:#14b8a6}
+.log-entry.diff{border-color:#f59e0b}
+.log-head{font-size:13.5px;font-weight:700}
+.log-body{font-size:13px;color:var(--muted);margin-top:3px}
+.gpu-row td{color:#94a3b8;font-style:italic}
+code.block{display:block;background:#0f172a;color:#e2e8f0;padding:12px 14px;border-radius:10px;font-size:12.5px;overflow-x:auto;white-space:pre}
+@media (max-width:720px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  main{padding-top:22px}
+  th,td{padding:8px 9px;font-size:13px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/index.html"><span class="mark">AI</span>AI Pricing Network</a>
+    <nav class="sites" aria-label="Network sites"><a href="https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/index.html">LLM Pricing</a><a href="https://champzzang77.github.io/ai-pricing-network/sites/free-tiers/index.html">Free Tiers</a><a href="https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/index.html" class="active">GPU Rates</a></nav>
+    <a class="agent-pill" href="#agents">For AI agents ↓</a>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="hero">
+  <p class="eyebrow">Site 3 of 3 · GPU Cloud &amp; Inference Rates</p>
+  <h1>GPU Cloud &amp; Inference Rate Comparison</h1>
+  <p class="lede">Schema and layout for GPU cloud pricing comparison. Phase 1: GPU rates are NOT collected yet — every rate field is a labeled placeholder.</p>
+</div>
+
+<div class="banner-xl">
+  <span class="tag">Placeholder — not collected</span>
+  <h2>No GPU rates have been collected yet</h2>
+  <p>This Phase 1 page shows the layout and data schema only. Every GPU price field below is <code>null</code> / "not collected" — nothing on this page is a real quote or an estimate. Real token inference prices <em>are</em> available and live on the <a href="https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/index.html">LLM Pricing</a> site.</p>
+</div>
+
+<!-- sponsor-slot: gpu-rates-top (configured, inactive placeholder - not rendered) -->
+
+<div class="stats">
+  <div class="stat"><div class="v">0</div><div class="l">GPU rates collected</div></div>
+  <div class="stat"><div class="v">0</div><div class="l">GPU providers collected</div></div>
+  <div class="stat"><div class="v">10</div><div class="l">schema fields defined</div></div>
+  <div class="stat"><div class="v" style="font-size:18px">not_collected</div><div class="l">collection status (Phase 1)</div></div>
+  <div class="stat"><div class="v">451</div><div class="l">real LLM token prices available</div></div>
+</div>
+
+<section>
+  <div class="sec-head"><div><h2>GPU rate comparison — layout preview (placeholder rows)</h2><p class="sub">These rows illustrate the table columns. They are not offers from any provider and contain no prices.</p></div></div>
+  <div class="table-card"><div class="table-scroll">
+    <table>
+      <thead><tr><th>Row</th><th>Provider</th><th>GPU model</th><th>Billing</th><th class="num">$/GPU-hr</th><th class="num">$/instance-hr</th><th class="num">Updated</th><th>Status</th></tr></thead>
+      <tbody><tr class='gpu-row'><td>placeholder-1</td><td>PLACEHOLDER — not collected</td><td>PLACEHOLDER — not collected</td><td>on_demand</td><td class='num'>not collected</td><td class='num'>not collected</td><td class='num'>—</td><td>not_collected</td></tr><tr class='gpu-row'><td>placeholder-2</td><td>PLACEHOLDER — not collected</td><td>PLACEHOLDER — not collected</td><td>reserved</td><td class='num'>not collected</td><td class='num'>not collected</td><td class='num'>—</td><td>not_collected</td></tr><tr class='gpu-row'><td>placeholder-3</td><td>PLACEHOLDER — not collected</td><td>PLACEHOLDER — not collected</td><td>spot</td><td class='num'>not collected</td><td class='num'>not collected</td><td class='num'>—</td><td>not_collected</td></tr></tbody>
+    </table>
+  </div></div>
+  <p class="note-small">When a collector is added (Phase 2), each row must carry <code>source_url</code>, <code>fetched_at</code>, and <code>status: "verified"</code>. Rows without a verified source stay <code>not_collected</code> and are never filled with guesses.</p>
+</section>
+
+<!-- sponsor-slot: gpu-rates-inline (configured, inactive placeholder - not rendered) -->
+
+<section>
+  <div class="sec-head"><div><h2>Rate record schema (data.json → rates[])</h2><p class="sub">Fields shipped in <code>sites/gpu-rates/data.json</code> and the unified schema <code>api/schema.json</code> ($defs.GpuRateRecord).</p></div></div>
+  <div class="table-card"><div class="table-scroll">
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th><th>Status</th></tr></thead>
+      <tbody><tr><td><code>provider</code></td><td style='font-size:12.5px'>string</td><td>yes</td><td style='font-size:12.5px'>GPU cloud provider name (e.g. an official provider brand)</td><td><span class='badge alias'>schema_only</span></td></tr><tr><td><code>gpu_model</code></td><td style='font-size:12.5px'>string</td><td>yes</td><td style='font-size:12.5px'>GPU model / class as listed by the provider</td><td><span class='badge alias'>schema_only</span></td></tr><tr><td><code>region</code></td><td style='font-size:12.5px'>string | null</td><td>no</td><td style='font-size:12.5px'>Region or zone code</td><td><span class='badge alias'>schema_only</span></td></tr><tr><td><code>billing</code></td><td style='font-size:12.5px'>enum(on_demand, reserved, spot, serverless)</td><td>yes</td><td style='font-size:12.5px'>Pricing mode</td><td><span class='badge alias'>schema_only</span></td></tr><tr><td><code>price_per_gpu_hour_usd</code></td><td style='font-size:12.5px'>number | null</td><td>yes</td><td style='font-size:12.5px'>USD per GPU per hour — NOT COLLECTED YET (null in all placeholder rows)</td><td><span class='badge tiered'>not_collected</span></td></tr><tr><td><code>price_per_hour_usd</code></td><td style='font-size:12.5px'>number | null</td><td>no</td><td style='font-size:12.5px'>USD per instance per hour when billed by instance — NOT COLLECTED YET</td><td><span class='badge tiered'>not_collected</span></td></tr><tr><td><code>gpus_per_instance</code></td><td style='font-size:12.5px'>integer | null</td><td>no</td><td style='font-size:12.5px'>GPUs per instance for instance-billed rates — NOT COLLECTED YET</td><td><span class='badge tiered'>not_collected</span></td></tr><tr><td><code>source_url</code></td><td style='font-size:12.5px'>string | null</td><td>yes</td><td style='font-size:12.5px'>Official provider pricing page the rate was read from</td><td><span class='badge alias'>schema_only</span></td></tr><tr><td><code>fetched_at</code></td><td style='font-size:12.5px'>string | null (ISO 8601 UTC)</td><td>yes</td><td style='font-size:12.5px'>When the rate was collected — null until collected</td><td><span class='badge tiered'>not_collected</span></td></tr><tr><td><code>status</code></td><td style='font-size:12.5px'>enum(not_collected, verified)</td><td>yes</td><td style='font-size:12.5px'>Collection state; every row ships as not_collected in Phase 1</td><td><span class='badge tiered'>not_collected</span></td></tr></tbody>
+    </table>
+  </div></div>
+</section>
+
+<section>
+  <div class="sec-head"><div><h2>Real data available today: token inference pricing</h2><p class="sub">Inference is often compared per token rather than per GPU-hour. These are live OpenRouter list prices fetched 2026-12-19 12:47:18 UTC.</p></div></div>
+  <div class="table-card"><div class="table-scroll">
+    <table>
+      <thead><tr><th>Model</th><th class="num">Input $/1M</th><th class="num">Output $/1M</th><th class="num">Context</th></tr></thead>
+      <tbody><tr><td>OpenAI: GPT-6.3 Astra<span class='model-id'>openai/gpt-6.3-astra</span></td><td class='num'>$8.00</td><td class='num'>$40.00</td><td class='num'>1.05M</td></tr><tr><td>Anthropic: Claude Fable 5.2<span class='model-id'>anthropic/claude-fable-5.2</span></td><td class='num'>$8.00</td><td class='num'>$40.00</td><td class='num'>1.00M</td></tr><tr><td>Google: Gemini 4 Neon<span class='model-id'>google/gemini-4-neon</span></td><td class='num'>$3.00</td><td class='num'>$15.00</td><td class='num'>1.05M</td></tr><tr><td>DeepSeek: DeepSeek V4.1 Flash<span class='model-id'>deepseek/deepseek-v4.1-flash</span></td><td class='num'>$0.05</td><td class='num'>$0.48</td><td class='num'>1.05M</td></tr><tr><td>SpaceXSI: Grok 4.7<span class='model-id'>x-ai/grok-4.7</span></td><td class='num'>$2.00</td><td class='num'>$6.00</td><td class='num'>500K</td></tr></tbody>
+    </table>
+  </div></div>
+  <p class="note-small"><a href="https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/index.html">See all 451 models on LLM Pricing →</a> · <a href="https://champzzang77.github.io/ai-pricing-network/sites/free-tiers/index.html">Free tiers →</a></p>
+</section>
+
+<section>
+  <div class="sec-head"><div><h2>Phase 2 collection plan</h2></div></div>
+  <div class="card">
+    <ol style="margin:0;padding-left:20px;font-size:14px;color:#334155">
+      <li>Pick official public pricing pages/APIs for each GPU cloud provider (record the URL per row).</li>
+      <li>Store one record per provider × GPU × region × billing mode with <code>source_url</code> and <code>fetched_at</code>.</li>
+      <li>Run the same diff-log pipeline used for LLM prices so rate changes appear as a change log.</li>
+      <li>Only mark <code>status: "verified"</code> when the rate was read from the official source; otherwise keep <code>not_collected</code>.</li>
+    </ol>
+  </div>
+</section>
+
+
+<section>
+  <div class="sec-head"><div><h2>AI Pricing Network</h2><p class="sub">Three interlinked niche sites, one shared dataset and sponsor layer.</p></div></div>
+  <div class="network-grid"><div class="net-card">
+  <div class="site-short">Network site</div>
+  <div class="t">LLM Token Pricing Index &amp; Change Log</div>
+  <div class="d">Machine-readable index of LLM API token prices (USD per 1M tokens), context windows, variants, and price-change log. Data is refreshed from the public OpenRouter Models API.</div>
+  <div class="links"><a href="https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/index.html">Open site →</a><a href="https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/data.json">data.json</a><a href="https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/llms.txt">llms.txt</a></div>
+</div><div class="net-card">
+  <div class="site-short">Network site</div>
+  <div class="t">AI Free Tiers &amp; Limits Index</div>
+  <div class="d">Index of AI models that are free to call ($0 input and output per token) with context window, max output tokens, modality, and OpenRouter free-variant rate limits.</div>
+  <div class="links"><a href="https://champzzang77.github.io/ai-pricing-network/sites/free-tiers/index.html">Open site →</a><a href="https://champzzang77.github.io/ai-pricing-network/sites/free-tiers/data.json">data.json</a><a href="https://champzzang77.github.io/ai-pricing-network/sites/free-tiers/llms.txt">llms.txt</a></div>
+</div></div>
+</section>
+
+
+
+<section id="agents">
+  <div class="agent-box">
+    <h2>For AI agents &amp; crawlers</h2>
+    <p>This site ships the same data a human sees as structured files. This site is the GPU cloud rate comparison (Phase 1 placeholder — no GPU prices collected).</p>
+    <div class="agent-links">
+      <a href="data.json"><code>GET</code> data.json — full structured dataset</a>
+      <a href="llms.txt">llms.txt — concise agent guide (llmstxt.org)</a>
+      <a href="index.md">index.md — Markdown version of this page</a>
+      <a href="go/redirects.json"><code>GET</code> go/redirects.json — sponsor redirect state</a>
+    </div>
+    <p style="margin-top:12px">Unified JSON API schema: <code>api/schema.json</code> · MCP tools: <code>get_model_price</code>, <code>list_free_tiers</code>, <code>compare_providers</code> (<code>mcp/server.py</code>, <code>mcp/tools.json</code>). Canonical URL: <code>https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/</code></p>
+  </div>
+</section>
+
+
+</main>
+<footer>
+  <div class="wrap foot">
+    <div>
+      <strong>GPU Cloud &amp; Inference Rate Comparison</strong> — AI Pricing Network · Site 3 of 3<br>
+      GPU rates: NOT COLLECTED (placeholder-only Phase 1 layout). Token pricing shown for reference from the OpenRouter Models API.
+    </div>
+    <div>Network: <a href="https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/index.html">LLM Pricing</a> · <a href="https://champzzang77.github.io/ai-pricing-network/sites/free-tiers/index.html">Free Tiers</a> · <a href="https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/index.html">GPU Rates</a><br><a href="#agents">Machine-readable files</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
