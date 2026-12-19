@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "name": "AI Pricing Network",
   "tagline": "Open, machine-readable pricing data for AI models, free tiers, and compute.",
-  "generated_at": "2026-12-19T12:59:59Z",
+  "generated_at": "2026-12-19T19:22:32Z",
   "source": {
     "name": "OpenRouter Models API",
     "url": "https://openrouter.ai/api/v1/models",
-    "fetched_at": "2026-12-19T12:47:18Z",
+    "fetched_at": "2026-12-19T19:22:20Z",
     "http_status": 200,
     "source_mode": "live network fetch",
     "entries_returned": 479,
@@ -38,7 +38,7 @@
       "tee": 13
     },
     "open_weight_canonical": 193,
-    "models_with_price_overrides": 81
+    "models_with_price_overrides": 80
   },
   "free_tier_stats": {
     "free_entries": 15,
@@ -49,9 +49,9 @@
   "endpoints_cached_models": 10,
   "diff_log": {
     "created_at": "2026-12-19T12:47:18Z",
-    "updated_at": "2026-12-19T12:47:18Z",
-    "entries": 1,
-    "latest_type": "initial_snapshot"
+    "updated_at": "2026-12-19T19:22:20Z",
+    "entries": 2,
+    "latest_type": "price_diff"
   },
   "sites": {
     "llm-pricing": {
@@ -79,7 +79,7 @@
           "tee": 13
         },
         "open_weight_canonical": 193,
-        "models_with_price_overrides": 81
+        "models_with_price_overrides": 80
       },
       "featured_model_ids": [
         "mistralai/mistral-5-flash",

@@ -1,5 +1,5 @@
 {
-  "captured_at": "2026-12-19T12:47:18Z",
+  "captured_at": "2026-12-19T19:22:20Z",
   "count": 451,
   "models": {
     "prime-intellect/intellect-4": {
@@ -185,11 +185,11 @@
       "is_free": false,
       "is_variable_priced": false,
       "context_length": 1048576,
-      "max_completion_tokens": 393216,
+      "max_completion_tokens": 943718,
       "price": {
-        "input_per_1m": 0.15,
-        "output_per_1m": 0.6,
-        "cache_read_per_1m": 0.003,
+        "input_per_1m": 0.019,
+        "output_per_1m": 0.095,
+        "cache_read_per_1m": 0.0006,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -1307,9 +1307,9 @@
       "context_length": 1048576,
       "max_completion_tokens": 524288,
       "price": {
-        "input_per_1m": 0.15,
-        "output_per_1m": 0.6,
-        "cache_read_per_1m": 0.015,
+        "input_per_1m": 0.075,
+        "output_per_1m": 0.3,
+        "cache_read_per_1m": 0.0075,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -4539,9 +4539,9 @@
       "context_length": 262144,
       "max_completion_tokens": 40960,
       "price": {
-        "input_per_1m": 0.037,
-        "output_per_1m": 0.055,
-        "cache_read_per_1m": 0.034,
+        "input_per_1m": 0.085,
+        "output_per_1m": 0.125,
+        "cache_read_per_1m": 0.0765,
         "cache_write_per_1m": null
       },
       "per_request_usd": null

@@ -4,7 +4,7 @@
   "title": "GPU Cloud & Inference Rate Comparison",
   "description": "Phase 1 layout and schema for GPU cloud / inference rate comparison. No GPU prices have been collected yet; placeholder fields are explicitly marked not_collected.",
   "canonical_url": "https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/",
-  "generated_at": "2026-12-19T12:59:59Z",
+  "generated_at": "2026-12-19T19:22:32Z",
   "status": {
     "collection_status": "not_collected",
     "rates_collected": 0,
@@ -129,7 +129,7 @@
   "related": {
     "inference_token_pricing": "https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/index.html",
     "inference_token_pricing_data": "https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/data.json",
-    "inference_token_pricing_source_fetched_at": "2026-12-19T12:47:18Z"
+    "inference_token_pricing_source_fetched_at": "2026-12-19T19:22:20Z"
   },
   "network": [
     {

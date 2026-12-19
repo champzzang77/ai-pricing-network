@@ -25,7 +25,7 @@
 | `status` | enum(not_collected, verified) | yes | not_collected |
 
 ## Real data available today
-- LLM token pricing (live): https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/index.html — 451 canonical models, fetched 2026-12-19T12:47:18Z
+- LLM token pricing (live): https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/index.html — 451 canonical models, fetched 2026-12-19T19:22:20Z
 - Free tiers: https://champzzang77.github.io/ai-pricing-network/sites/free-tiers/index.html
 
 ## Files
