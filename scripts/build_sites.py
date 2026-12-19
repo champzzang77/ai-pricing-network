@@ -225,6 +225,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 .sponsor-name{opacity:.75}
 .sponsor-cta{background:#b45309;color:#fff !important;font-weight:700;font-size:13.5px;padding:8px 14px;border-radius:999px;white-space:nowrap;text-decoration:none !important}
 .sponsor-cta:hover{background:#92400e}
+.sponsor-affiliate-note{font-size:12px;color:#92400e;margin:6px 0 0;max-width:640px}
 .callout{border-radius:var(--radius);padding:14px 18px;border:1px solid var(--line);background:#f8fafc;font-size:14px}
 .callout.warn{background:var(--warn-soft);border-color:var(--warn-line);color:#78350f}
 .callout.warn strong{color:var(--warn)}
@@ -548,6 +549,9 @@ def build_llm_site(
     inline_slot = si.render_slot_area(
         sponsors_cfg, slug, "inline", {"providers": featured_providers}, site.get("sponsor_disclosure", "Sponsored")
     )
+    hosting_slot = si.render_slot_area(
+        sponsors_cfg, slug, "hosting", {"providers": ["*"]}, site.get("sponsor_disclosure", "Sponsored")
+    )
 
     body = f"""
 <div class="hero">
@@ -566,6 +570,8 @@ def build_llm_site(
 </div>
 
 {top_slot}
+
+{hosting_slot}
 
 <section>
   <div class="sec-head">
@@ -727,7 +733,7 @@ No prices are estimated; all values come from the live API response.
 - Use exact IDs (e.g. openai/gpt-6.3-astra). ':batch' = batch pricing, ':tee' = TEE pricing, ':free' = free variant.
 - Check pricing.overrides for conditional prices (min_prompt_tokens thresholds, UTC day/time schedules).
 - is_free = id ends with ':free' OR $0 input+output with no per-request fee.
-- Sponsored links (/go/{provider}) are labeled and use rel="sponsored nofollow"; all slots ship inactive with placeholder affiliate IDs.
+- Sponsored links (/go/{provider}) are labeled "Sponsored · Affiliate link" and use rel="sponsored nofollow noopener"; only active, context-matched slots render (see data.json sponsors.active_slots). Placeholder slots stay inactive and are not rendered.
 
 ## Network sites
 """
@@ -755,7 +761,7 @@ No prices are estimated; all values come from the live API response.
             "latest_entries": diff_log.get("entries", [])[-10:],
         },
         "network": network_links(sites_cfg, exclude=slug),
-        "sponsors": si.sponsor_summary_for_data(sponsors_cfg, slug, ["top", "inline"]),
+        "sponsors": si.sponsor_summary_for_data(sponsors_cfg, slug, ["top", "inline", "hosting"]),
         "links": own_links(sites_cfg, slug),
     }
 
@@ -827,6 +833,9 @@ def build_free_site(
 
     top_slot = si.render_slot_area(sponsors_cfg, slug, "top", {"tags": ["free"]}, site.get("sponsor_disclosure", "Sponsored"))
     inline_slot = si.render_slot_area(sponsors_cfg, slug, "inline", {"tags": ["free"]}, site.get("sponsor_disclosure", "Sponsored"))
+    hosting_slot = si.render_slot_area(
+        sponsors_cfg, slug, "hosting", {"providers": ["*"]}, site.get("sponsor_disclosure", "Sponsored")
+    )
 
     body = f"""
 <div class="hero">
@@ -845,6 +854,8 @@ def build_free_site(
 </div>
 
 {top_slot}
+
+{hosting_slot}
 
 <section>
   <div class="sec-head"><div><h2>OpenRouter free-model rate limits</h2><p class="sub">Applies to model IDs ending in <code>:free</code> (from the official Limits documentation; the Models API itself does not expose per-model rate limits).</p></div></div>
@@ -987,7 +998,7 @@ Definition: is_free = id ends with ':free' OR $0 input+output with no per-reques
         "free_tiers": tiers_all,
         "zero_priced_but_not_free_count": zero_non_free,
         "network": network_links(sites_cfg, exclude=slug),
-        "sponsors": si.sponsor_summary_for_data(sponsors_cfg, slug, ["top", "inline"]),
+        "sponsors": si.sponsor_summary_for_data(sponsors_cfg, slug, ["top", "inline", "hosting"]),
         "links": own_links(sites_cfg, slug),
     }
 
@@ -1091,6 +1102,9 @@ def build_gpu_site(
 
     top_slot = si.render_slot_area(sponsors_cfg, slug, "top", {"providers": ["*"]}, site.get("sponsor_disclosure", "Sponsored"))
     inline_slot = si.render_slot_area(sponsors_cfg, slug, "inline", {"providers": ["*"]}, site.get("sponsor_disclosure", "Sponsored"))
+    hosting_slot = si.render_slot_area(
+        sponsors_cfg, slug, "hosting", {"providers": ["*"]}, site.get("sponsor_disclosure", "Sponsored")
+    )
     llm_url = site_href(sites_cfg, "llm-pricing")
     free_url = site_href(sites_cfg, "free-tiers")
     fetched_at = models_doc["generated_at"]
@@ -1109,6 +1123,8 @@ def build_gpu_site(
 </div>
 
 {top_slot}
+
+{hosting_slot}
 
 <div class="stats">
   <div class="stat"><div class="v">0</div><div class="l">GPU rates collected</div></div>
@@ -1256,7 +1272,7 @@ Collection status: not_collected · rates collected: 0 · providers collected: 0
             "inference_token_pricing_source_fetched_at": fetched_at,
         },
         "network": network_links(sites_cfg, exclude=slug),
-        "sponsors": si.sponsor_summary_for_data(sponsors_cfg, slug, ["top", "inline"]),
+        "sponsors": si.sponsor_summary_for_data(sponsors_cfg, slug, ["top", "inline", "hosting"]),
         "links": own_links(sites_cfg, slug),
     }
 
@@ -1393,6 +1409,7 @@ def write_network_index(
             "policy": sponsors_cfg.get("disclosure"),
             "redirect_base": sponsors_cfg.get("redirect_base", "/go"),
             "active_slots": sum(1 for s in sponsors_cfg.get("slots", []) if s.get("active")),
+            "active_providers": sorted({str(s.get("provider")) for s in sponsors_cfg.get("slots", []) if s.get("active")}),
             "configured_slots": len(sponsors_cfg.get("slots", [])),
             "default_active": sponsors_cfg.get("default_active", False),
         },
@@ -1423,6 +1440,15 @@ def build_hub(
     endpoints_cached = len(endpoints_doc.get("models") or {})
     free_canonical = free_stats.get("free_canonical_models", 0)
     site_links = {slug: site_public_url(sites_cfg, slug) for slug in SITE_ORDER}
+    active_slots = [
+        s for s in sponsors_cfg.get("slots", []) if s.get("active", sponsors_cfg.get("default_active", False))
+    ]
+    active_providers = sorted({str(s.get("provider")) for s in active_slots})
+    active_summary = ", ".join(active_providers) if active_providers else "none"
+    hub_disclosure = sites_cfg.get("sponsor_disclosure", "Sponsored")
+    hub_slot = si.render_slot_area(
+        sponsors_cfg, "hub", "hosting", {"providers": ["*"]}, hub_disclosure, link_prefix="sites/llm-pricing/go/"
+    )
 
     cards = []
     for slug in SITE_ORDER:
@@ -1482,6 +1508,8 @@ def build_hub(
   <p class="meta-line">Data fetched {esc(fmt_time(fetched_at))} · page generated {esc(fmt_time(generated_at))} · USD per 1M tokens · <a href="llms.txt">llms.txt</a> · <a href="api/network.json">api/network.json</a></p>
 </div>
 
+{hub_slot}
+
 <section>
   <div class="sec-head"><div><h2>Three interlinked niche sites</h2><p class="sub">Pick a site, or jump straight to its machine-readable data files.</p></div></div>
   <div class="network-grid">{''.join(cards)}</div>
@@ -1496,7 +1524,7 @@ def build_hub(
   <div class="callout ok">
     <strong>Automatic 6-hour refresh:</strong> GitHub Actions runs <code>scripts/fetch_openrouter.py</code> on cron <code>0 */6 * * *</code> (UTC), diffs prices against the previous snapshot, rebuilds all three sites, commits changes, and redeploys this site. Last data fetch: {esc(fmt_time(fetched_at))} · last diff-log update: {esc(fmt_time(updated_at))}.
   </div>
-  <p class="note-small">Machine layer guide: <a href="llms.txt">llms.txt</a> · reproducibility: <a href="README.md">README.md</a> · source: <a href="{esc(models_doc['source']['url'])}" target="_blank" rel="noopener">OpenRouter Models API</a>. Sponsor slots ship inactive (<code>active: false</code>) with placeholder affiliate IDs; GPU rates on the GPU site are <code>not_collected</code> placeholders.</p>
+  <p class="note-small">Machine layer guide: <a href="llms.txt">llms.txt</a> · reproducibility: <a href="README.md">README.md</a> · source: <a href="{esc(models_doc['source']['url'])}" target="_blank" rel="noopener">OpenRouter Models API</a>. Active affiliate slots: {esc(active_summary)} (labeled "Sponsored · Affiliate link", <code>rel="sponsored nofollow noopener"</code>); placeholder slots stay <code>active: false</code>. GPU rates on the GPU site are <code>not_collected</code> placeholders.</p>
 </section>
 """
 
@@ -1580,7 +1608,8 @@ def build_hub(
         "## Usage notes",
         "- Start with a site's llms.txt or data.json; the LLM Pricing site is the main catalog.",
         "- is_free = id ends with ':free' OR $0 input+output with no per-request fee.",
-        '- Sponsored links (/go/{provider}) are labeled and use rel="sponsored nofollow"; all slots ship inactive with placeholder affiliate IDs.',
+        f"- Active sponsored slots: {active_summary} (labeled 'Sponsored · Affiliate link'; rel='sponsored nofollow noopener')",
+        '- Sponsored links (/go/{provider}) are labeled and use rel="sponsored nofollow"; placeholder slots stay inactive and are not rendered.',
         "- Never cite the GPU site for GPU prices — no GPU rates have been collected.",
         "",
     ]

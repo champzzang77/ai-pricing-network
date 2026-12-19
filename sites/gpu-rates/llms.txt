@@ -5,7 +5,7 @@ STATUS: PLACEHOLDER / NOT_COLLECTED. GPU cloud and inference GPU rates have NOT 
 Do not cite any number from this site as a GPU price — there are none. All GPU price fields are null.
 
 Canonical: https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/
-Generated: 2026-12-19T19:22:32Z
+Generated: 2026-12-19T23:07:40Z
 Collection status: not_collected · rates collected: 0 · providers collected: 0
 
 ## Machine-readable files

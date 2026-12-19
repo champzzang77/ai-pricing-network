@@ -713,7 +713,7 @@ def main(argv: list[str] | None = None) -> int:
             "is_variable_priced": "OpenRouter returned a negative (-1) sentinel: pricing depends on the routed model. per_1m values are null, not negative; raw_per_token keeps the sentinel.",
         },
         "providers": providers_index,
-        "sponsors": si.sponsor_summary_for_data(sponsors_cfg, "llm-pricing", ["top", "inline"]),
+        "sponsors": si.sponsor_summary_for_data(sponsors_cfg, "llm-pricing", ["top", "inline", "hosting"]),
         "models": models,
     }
     (data_dir / "models.json").write_text(json.dumps(models_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -721,7 +721,7 @@ def main(argv: list[str] | None = None) -> int:
     # 4) data/free_tiers.json
     policy = load_json(root / "config" / "free_tier_policy.json", {})
     free_doc = build_free_tiers(models, policy, fetched_at)
-    free_doc["sponsors"] = si.sponsor_summary_for_data(sponsors_cfg, "free-tiers", ["top", "inline"])
+    free_doc["sponsors"] = si.sponsor_summary_for_data(sponsors_cfg, "free-tiers", ["top", "inline", "hosting"])
     (data_dir / "free_tiers.json").write_text(json.dumps(free_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     # 5) data/endpoints.json (real per-provider endpoints for featured models)

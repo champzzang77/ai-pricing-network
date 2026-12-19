@@ -42,7 +42,7 @@ No prices are estimated; all values come from the live API response.
 - Use exact IDs (e.g. openai/gpt-6.3-astra). ':batch' = batch pricing, ':tee' = TEE pricing, ':free' = free variant.
 - Check pricing.overrides for conditional prices (min_prompt_tokens thresholds, UTC day/time schedules).
 - is_free = id ends with ':free' OR $0 input+output with no per-request fee.
-- Sponsored links (/go/{provider}) are labeled and use rel="sponsored nofollow"; all slots ship inactive with placeholder affiliate IDs.
+- Sponsored links (/go/{provider}) are labeled "Sponsored · Affiliate link" and use rel="sponsored nofollow noopener"; only active, context-matched slots render (see data.json sponsors.active_slots). Placeholder slots stay inactive and are not rendered.
 
 ## Network sites
 - [AI Free Tiers & Limits Index](https://champzzang77.github.io/ai-pricing-network/sites/free-tiers/index.html): Index of AI models that are free to call ($0 input and output per token) with context window, max output tokens, modality, and OpenRouter free-variant rate limits. (data: https://champzzang77.github.io/ai-pricing-network/sites/free-tiers/data.json)

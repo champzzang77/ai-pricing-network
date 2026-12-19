@@ -4,7 +4,7 @@
   "title": "LLM Token Pricing Index & Change Log",
   "description": "Machine-readable index of LLM API token prices (USD per 1M tokens), context windows, variants, and price-change log. Data is refreshed from the public OpenRouter Models API.",
   "canonical_url": "https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/",
-  "generated_at": "2026-12-19T19:22:32Z",
+  "generated_at": "2026-12-19T23:07:40Z",
   "source": {
     "name": "OpenRouter Models API",
     "url": "https://openrouter.ai/api/v1/models",
@@ -28497,9 +28497,34 @@
     }
   ],
   "sponsors": {
-    "disclosure": "Sponsored placements are clearly labeled \"Sponsored\" and use rel=\"sponsored nofollow noopener\". Outbound clicks go through first-party /go/{provider} redirect pages. No sponsor can influence prices, rankings, or diff results.",
+    "disclosure": "Sponsored placements are clearly labeled \"Sponsored · Affiliate link\" and use rel=\"sponsored nofollow noopener\". Outbound clicks go through first-party /go/{provider} redirect pages. Affiliate links: we may earn a commission if you sign up through them, at no extra cost to you. No sponsor can influence prices, rankings, or diff results.",
     "default_active": false,
-    "active_slots": [],
+    "active_slots": [
+      {
+        "slot_id": "llm-pricing-railway-hosting",
+        "provider": "railway",
+        "sponsor_name": "Railway",
+        "headline": "Deploy LLM-powered apps and APIs on Railway",
+        "body": "Host APIs, workers, and databases with usage-based billing. Referral signups get $20 in Railway credit.",
+        "cta": "Try Railway",
+        "url": "/go/railway",
+        "active": true,
+        "affiliate_id_status": "configured",
+        "rel": "sponsored nofollow noopener"
+      },
+      {
+        "slot_id": "llm-pricing-novita-api",
+        "provider": "novita",
+        "sponsor_name": "Novita AI",
+        "headline": "Call 200+ models through the Novita AI API",
+        "body": "A single API for 200+ models plus Agent Sandbox. Compare token prices above, then check Novita AI's catalog.",
+        "cta": "Explore Novita AI",
+        "url": "/go/novita",
+        "active": true,
+        "affiliate_id_status": "configured",
+        "rel": "sponsored nofollow noopener"
+      }
+    ],
     "configured_slots": [
       {
         "slot_id": "llm-pricing-top",
@@ -28540,9 +28565,29 @@
         "affiliate_id_status": "placeholder",
         "redirect": "/go/fireworks",
         "placement_wired": true
+      },
+      {
+        "slot_id": "llm-pricing-railway-hosting",
+        "placement": "hosting",
+        "provider": "railway",
+        "active": true,
+        "affiliate_id": "u9sSx4",
+        "affiliate_id_status": "configured",
+        "redirect": "/go/railway",
+        "placement_wired": true
+      },
+      {
+        "slot_id": "llm-pricing-novita-api",
+        "placement": "hosting",
+        "provider": "novita",
+        "active": true,
+        "affiliate_id": "zji5mmm",
+        "affiliate_id_status": "configured",
+        "redirect": "/go/novita",
+        "placement_wired": true
       }
     ],
-    "note": "All configured slots default to active=false with placeholder affiliate IDs. Inactive slots are omitted from public pages and redirect pages do not redirect."
+    "note": "Slots default to active=false with placeholder affiliate IDs. Only active, context-matched slots render publicly (labeled 'Sponsored · Affiliate link'); inactive slots are omitted and their redirect pages do not redirect."
   },
   "links": {
     "html": "https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/index.html",

@@ -83,6 +83,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 .sponsor-name{opacity:.75}
 .sponsor-cta{background:#b45309;color:#fff !important;font-weight:700;font-size:13.5px;padding:8px 14px;border-radius:999px;white-space:nowrap;text-decoration:none !important}
 .sponsor-cta:hover{background:#92400e}
+.sponsor-affiliate-note{font-size:12px;color:#92400e;margin:6px 0 0;max-width:640px}
 .callout{border-radius:var(--radius);padding:14px 18px;border:1px solid var(--line);background:#f8fafc;font-size:14px}
 .callout.warn{background:var(--warn-soft);border-color:var(--warn-line);color:#78350f}
 .callout.warn strong{color:var(--warn)}
@@ -146,8 +147,11 @@ code.block{display:block;background:#0f172a;color:#e2e8f0;padding:12px 14px;bord
     <div class="stat"><div class="v">2</div><div class="l">diff-log runs recorded</div></div>
     <div class="stat"><div class="v">6h</div><div class="l">automatic refresh cadence (GitHub Actions)</div></div>
   </div>
-  <p class="meta-line">Data fetched 2026-12-19 19:22:20 UTC · page generated 2026-12-19 19:22:32 UTC · USD per 1M tokens · <a href="llms.txt">llms.txt</a> · <a href="api/network.json">api/network.json</a></p>
+  <p class="meta-line">Data fetched 2026-12-19 19:22:20 UTC · page generated 2026-12-19 23:07:40 UTC · USD per 1M tokens · <a href="llms.txt">llms.txt</a> · <a href="api/network.json">api/network.json</a></p>
 </div>
+
+<aside class="sponsor-card" data-slot-id="hub-railway-hosting" data-affiliate="true" aria-label="Sponsored · Affiliate link"><div class="sponsor-label">Sponsored · Affiliate link</div><div class="sponsor-body"><div><div class="sponsor-headline">Deploy AI apps, APIs, and databases on Railway</div><p>Host apps, databases, and scheduled jobs from one platform with usage-based billing. Referral signups get $20 in Railway credit. <span class="sponsor-name">via Railway</span></p><p class="sponsor-affiliate-note">Affiliate link — we may earn a commission if you sign up through this link, at no extra cost to you.</p></div><a class="sponsor-cta" href="sites/llm-pricing/go/railway/" rel="sponsored nofollow noopener" target="_blank">Try Railway &rarr;</a></div></aside>
+<aside class="sponsor-card" data-slot-id="hub-novita-api" data-affiliate="true" aria-label="Sponsored · Affiliate link"><div class="sponsor-label">Sponsored · Affiliate link</div><div class="sponsor-body"><div><div class="sponsor-headline">200+ models and Agent Sandbox from one API</div><p>Novita AI offers an API for 200+ models plus Agent Sandbox. Compare LLM prices across the network, then pick the endpoint that fits. <span class="sponsor-name">via Novita AI</span></p><p class="sponsor-affiliate-note">Affiliate link — we may earn a commission if you sign up through this link, at no extra cost to you.</p></div><a class="sponsor-cta" href="sites/llm-pricing/go/novita/" rel="sponsored nofollow noopener" target="_blank">Explore Novita AI &rarr;</a></div></aside>
 
 <section>
   <div class="sec-head"><div><h2>Three interlinked niche sites</h2><p class="sub">Pick a site, or jump straight to its machine-readable data files.</p></div></div>
@@ -181,7 +185,7 @@ code.block{display:block;background:#0f172a;color:#e2e8f0;padding:12px 14px;bord
   <div class="callout ok">
     <strong>Automatic 6-hour refresh:</strong> GitHub Actions runs <code>scripts/fetch_openrouter.py</code> on cron <code>0 */6 * * *</code> (UTC), diffs prices against the previous snapshot, rebuilds all three sites, commits changes, and redeploys this site. Last data fetch: 2026-12-19 19:22:20 UTC · last diff-log update: 2026-12-19 19:22:20 UTC.
   </div>
-  <p class="note-small">Machine layer guide: <a href="llms.txt">llms.txt</a> · reproducibility: <a href="README.md">README.md</a> · source: <a href="https://openrouter.ai/api/v1/models" target="_blank" rel="noopener">OpenRouter Models API</a>. Sponsor slots ship inactive (<code>active: false</code>) with placeholder affiliate IDs; GPU rates on the GPU site are <code>not_collected</code> placeholders.</p>
+  <p class="note-small">Machine layer guide: <a href="llms.txt">llms.txt</a> · reproducibility: <a href="README.md">README.md</a> · source: <a href="https://openrouter.ai/api/v1/models" target="_blank" rel="noopener">OpenRouter Models API</a>. Active affiliate slots: novita, railway (labeled "Sponsored · Affiliate link", <code>rel="sponsored nofollow noopener"</code>); placeholder slots stay <code>active: false</code>. GPU rates on the GPU site are <code>not_collected</code> placeholders.</p>
 </section>
 
 </main>

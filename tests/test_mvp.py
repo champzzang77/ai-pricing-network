@@ -181,22 +181,65 @@ class DiffLogicTests(unittest.TestCase):
 
 
 class SponsorInjectionTests(unittest.TestCase):
+    ACTIVE_AFFILIATES = {
+        "railway": ("u9sSx4", "https://railway.com?referralCode=u9sSx4"),
+        "novita": ("zji5mmm", "https://novita.ai/?ref=zji5mmm&utm_source=affiliate"),
+    }
+
     def setUp(self):
         self.cfg = load("config/sponsors.json")
 
-    def test_default_all_inactive(self):
+    def test_only_issued_affiliates_active_others_placeholder(self):
+        active = [s for s in self.cfg["slots"] if s["active"]]
+        self.assertTrue(active)
+        for slot in active:
+            self.assertIn(slot["provider"], self.ACTIVE_AFFILIATES)
+            aff_id, target = self.ACTIVE_AFFILIATES[slot["provider"]]
+            self.assertEqual(slot["affiliate_id"], aff_id)
+            self.assertEqual(slot["target_url"], target)
+            self.assertNotIn("REPLACE_WITH", slot["affiliate_id"])
+        for provider in self.ACTIVE_AFFILIATES:
+            sites = {s["site"] for s in active if s["provider"] == provider}
+            self.assertEqual(sites, {"hub", "llm-pricing", "free-tiers", "gpu-rates"})
         for slot in self.cfg["slots"]:
-            self.assertFalse(slot["active"])
-            self.assertIn("REPLACE_WITH", slot["affiliate_id"])
+            if not slot["active"]:
+                self.assertIn("REPLACE_WITH", slot["affiliate_id"])
+                self.assertNotIn(slot["provider"], self.ACTIVE_AFFILIATES)
         for provider, red in self.cfg["redirects"].items():
-            self.assertFalse(red["active"])
-            self.assertIn("REPLACE_WITH", red["affiliate_id"])
+            if provider in self.ACTIVE_AFFILIATES:
+                aff_id, target = self.ACTIVE_AFFILIATES[provider]
+                self.assertTrue(red["active"])
+                self.assertEqual(red["affiliate_id"], aff_id)
+                self.assertEqual(red["target_url"], target)
+            else:
+                self.assertFalse(red["active"])
+                self.assertIn("REPLACE_WITH", red["affiliate_id"])
 
     def test_inactive_slot_not_rendered(self):
         self.assertEqual(si.sponsor_block(self.cfg, "llm-pricing", "top", {"providers": ["*"]})["slots"], [])
         html_out = si.render_slot_area(self.cfg, "llm-pricing", "top", {"providers": ["*"]})
         self.assertIn("<!-- sponsor-slot:", html_out)
         self.assertNotIn("sponsor-card", html_out)
+
+    def test_active_affiliate_slots_rendered_with_label(self):
+        block = si.sponsor_block(self.cfg, "llm-pricing", "hosting", {"providers": ["*"]})
+        self.assertEqual({s["provider"] for s in block["slots"]}, {"railway", "novita"})
+        for slot in block["slots"]:
+            self.assertEqual(slot["url"], f"/go/{slot['provider']}")
+            self.assertEqual(slot["affiliate_id_status"], "configured")
+            self.assertEqual(slot["rel"], "sponsored nofollow noopener")
+        html_out = si.render_slot_area(self.cfg, "llm-pricing", "hosting", {"providers": ["*"]})
+        self.assertEqual(html_out.count('class="sponsor-card"'), 2)
+        self.assertIn("Sponsored · Affiliate link", html_out)
+        self.assertIn("Affiliate link — we may earn a commission", html_out)
+        self.assertIn('href="go/railway/"', html_out)
+        self.assertIn('href="go/novita/"', html_out)
+        self.assertIn('rel="sponsored nofollow noopener"', html_out)
+        self.assertNotIn("openrouter", html_out)
+        # Hub links to a deployed per-site /go page
+        hub_out = si.render_slot_area(self.cfg, "hub", "hosting", {"providers": ["*"]}, link_prefix="sites/llm-pricing/go/")
+        self.assertIn('href="sites/llm-pricing/go/railway/"', hub_out)
+        self.assertIn('href="sites/llm-pricing/go/novita/"', hub_out)
 
     def test_active_slot_rendering_and_context_match(self):
         cfg = copy.deepcopy(self.cfg)
@@ -248,7 +291,11 @@ class SiteBuildTests(unittest.TestCase):
             other_slugs = {n["slug"] for n in data["network"]}
             self.assertNotIn(slug, other_slugs)
             self.assertEqual(other_slugs | {slug}, {"llm-pricing", "free-tiers", "gpu-rates"})
-            self.assertEqual(data["sponsors"]["active_slots"], [])
+            self.assertEqual({s["provider"] for s in data["sponsors"]["active_slots"]}, {"railway", "novita"})
+            for s in data["sponsors"]["active_slots"]:
+                self.assertEqual(s["url"], f"/go/{s['provider']}")
+                self.assertEqual(s["affiliate_id_status"], "configured")
+                self.assertTrue(s["active"])
             self.assertGreater(len(data["sponsors"]["configured_slots"]), 0)
 
     def test_gpu_site_is_honest_placeholder(self):
@@ -265,20 +312,43 @@ class SiteBuildTests(unittest.TestCase):
         self.assertIn("PLACEHOLDER — NOT COLLECTED", html_text.upper())
         self.assertIn("No GPU rates have been collected yet", html_text)
 
-    def test_redirect_files_inactive(self):
+    def test_redirect_files_active_affiliates_and_inactive_placeholders(self):
+        placeholder_providers = ["openrouter", "together", "fireworks", "lambda", "modal"]
+        active_targets = {
+            "railway": "https://railway.com?referralCode=u9sSx4",
+            "novita": "https://novita.ai/?ref=zji5mmm&utm_source=affiliate",
+        }
         for slug in ["llm-pricing", "free-tiers", "gpu-rates"]:
-            for provider in ["openrouter", "together", "fireworks", "lambda", "modal"]:
+            for provider in placeholder_providers:
                 path = ROOT / "sites" / slug / "go" / provider / "index.html"
                 self.assertTrue(path.exists())
                 text = path.read_text(encoding="utf-8")
                 self.assertIn("not enabled", text)
                 self.assertNotIn("http-equiv=\"refresh\"", text)
+            for provider, target in active_targets.items():
+                path = ROOT / "sites" / slug / "go" / provider / "index.html"
+                self.assertTrue(path.exists())
+                text = path.read_text(encoding="utf-8")
+                self.assertIn('http-equiv="refresh"', text)
+                self.assertIn(target.split("&")[0], text)
+                self.assertIn('rel="sponsored nofollow noopener"', text)
             red = load(f"sites/{slug}/go/redirects.json")
             for provider, state in red["redirects"].items():
-                self.assertFalse(state["will_redirect"])
+                if provider in active_targets:
+                    self.assertTrue(state["active"])
+                    self.assertTrue(state["will_redirect"])
+                    self.assertEqual(state["affiliate_id_status"], "configured")
+                    self.assertEqual(state["target_url"], active_targets[provider])
+                else:
+                    self.assertFalse(state["will_redirect"])
+                    self.assertEqual(state["affiliate_id_status"], "placeholder")
             _red = (ROOT / "sites" / slug / "_redirects").read_text(encoding="utf-8")
             active_lines = [ln for ln in _red.splitlines() if ln and not ln.startswith("#")]
-            self.assertEqual(active_lines, [])
+            self.assertEqual(len(active_lines), 4)
+            for provider, target in active_targets.items():
+                for suffix in ["", "/"]:
+                    rule = f"/go/{provider}{suffix} {target} 302"
+                    self.assertIn(rule, active_lines)
 
     def test_llm_site_prices_match_data(self):
         models = {m["id"]: m for m in load("data/models.json")["models"]}
@@ -302,6 +372,11 @@ class HubAndDeploymentTests(unittest.TestCase):
             self.assertIn(rel, html_text)
         llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
         self.assertIn("https://champzzang77.github.io/ai-pricing-network/", llms)
+        self.assertIn("Sponsored · Affiliate link", html_text)
+        self.assertIn("sites/llm-pricing/go/railway/", html_text)
+        self.assertIn("sites/llm-pricing/go/novita/", html_text)
+        self.assertIn('rel="sponsored nofollow noopener"', html_text)
+        self.assertIn("Active sponsored slots", llms)
         for slug in ["llm-pricing", "free-tiers", "gpu-rates"]:
             self.assertIn(f"/sites/{slug}/data.json", llms)
         self.assertTrue((ROOT / ".nojekyll").exists())

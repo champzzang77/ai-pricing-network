@@ -1,7 +1,7 @@
 {
   "site": "free-tiers",
-  "generated_at": "2026-12-19T19:22:32Z",
-  "disclosure": "Sponsored placements are clearly labeled \"Sponsored\" and use rel=\"sponsored nofollow noopener\". Outbound clicks go through first-party /go/{provider} redirect pages. No sponsor can influence prices, rankings, or diff results.",
+  "generated_at": "2026-12-19T23:07:40Z",
+  "disclosure": "Sponsored placements are clearly labeled \"Sponsored · Affiliate link\" and use rel=\"sponsored nofollow noopener\". Outbound clicks go through first-party /go/{provider} redirect pages. Affiliate links: we may earn a commission if you sign up through them, at no extra cost to you. No sponsor can influence prices, rankings, or diff results.",
   "redirects": {
     "openrouter": {
       "label": "OpenRouter",
@@ -46,6 +46,24 @@
       "affiliate_id_status": "placeholder",
       "active": false,
       "will_redirect": false,
+      "rel": "sponsored nofollow noopener"
+    },
+    "railway": {
+      "label": "Railway",
+      "target_url": "https://railway.com?referralCode=u9sSx4",
+      "affiliate_id": "u9sSx4",
+      "affiliate_id_status": "configured",
+      "active": true,
+      "will_redirect": true,
+      "rel": "sponsored nofollow noopener"
+    },
+    "novita": {
+      "label": "Novita AI",
+      "target_url": "https://novita.ai/?ref=zji5mmm&utm_source=affiliate",
+      "affiliate_id": "zji5mmm",
+      "affiliate_id_status": "configured",
+      "active": true,
+      "will_redirect": true,
       "rel": "sponsored nofollow noopener"
     }
   },

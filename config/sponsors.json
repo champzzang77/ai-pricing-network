@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "updated_at": "2026-12-19",
-  "disclosure": "Sponsored placements are clearly labeled \"Sponsored\" and use rel=\"sponsored nofollow noopener\". Outbound clicks go through first-party /go/{provider} redirect pages. No sponsor can influence prices, rankings, or diff results.",
+  "updated_at": "2026-12-20",
+  "disclosure": "Sponsored placements are clearly labeled \"Sponsored · Affiliate link\" and use rel=\"sponsored nofollow noopener\". Outbound clicks go through first-party /go/{provider} redirect pages. Affiliate links: we may earn a commission if you sign up through them, at no extra cost to you. No sponsor can influence prices, rankings, or diff results.",
   "default_active": false,
   "redirect_base": "/go",
-  "affiliate_id_placeholder_note": "Every affiliate_id and the matching ref= value below is a PLACEHOLDER. Replace it with your real affiliate/partner ID and set active=true to enable the slot or redirect. Inactive slots are not rendered to visitors and inactive redirect pages do not redirect.",
+  "affiliate_id_placeholder_note": "Placeholder slots keep their affiliate_id as a REPLACE_WITH_* PLACEHOLDER and active=false; they are not rendered to visitors and their redirect pages do not redirect. Configured slots (currently Railway: affiliate_id u9sSx4; Novita AI: affiliate_id zji5mmm; both active=true) use the real referral URLs and render only where context-matched.",
   "slots": [
     {
       "slot_id": "llm-pricing-top",
@@ -131,6 +131,118 @@
       "affiliate_id": "REPLACE_WITH_FIREWORKS_AFFILIATE_ID",
       "target_url": "https://fireworks.ai/?ref=REPLACE_WITH_FIREWORKS_AFFILIATE_ID",
       "active": false
+    },
+    {
+      "slot_id": "hub-railway-hosting",
+      "site": "hub",
+      "placement": "hosting",
+      "context": { "providers": ["*"] },
+      "provider": "railway",
+      "sponsor_name": "Railway",
+      "headline": "Deploy AI apps, APIs, and databases on Railway",
+      "body": "Host apps, databases, and scheduled jobs from one platform with usage-based billing. Referral signups get $20 in Railway credit.",
+      "cta": "Try Railway",
+      "affiliate_id": "u9sSx4",
+      "target_url": "https://railway.com?referralCode=u9sSx4",
+      "active": true
+    },
+    {
+      "slot_id": "llm-pricing-railway-hosting",
+      "site": "llm-pricing",
+      "placement": "hosting",
+      "context": { "providers": ["*"] },
+      "provider": "railway",
+      "sponsor_name": "Railway",
+      "headline": "Deploy LLM-powered apps and APIs on Railway",
+      "body": "Host APIs, workers, and databases with usage-based billing. Referral signups get $20 in Railway credit.",
+      "cta": "Try Railway",
+      "affiliate_id": "u9sSx4",
+      "target_url": "https://railway.com?referralCode=u9sSx4",
+      "active": true
+    },
+    {
+      "slot_id": "free-tiers-railway-hosting",
+      "site": "free-tiers",
+      "placement": "hosting",
+      "context": { "providers": ["*"] },
+      "provider": "railway",
+      "sponsor_name": "Railway",
+      "headline": "Ship your prototype on Railway",
+      "body": "Turn a prototype built on free-tier models into a hosted app or API, with usage-based billing. Referral signups get $20 in Railway credit.",
+      "cta": "Try Railway",
+      "affiliate_id": "u9sSx4",
+      "target_url": "https://railway.com?referralCode=u9sSx4",
+      "active": true
+    },
+    {
+      "slot_id": "gpu-rates-railway-hosting",
+      "site": "gpu-rates",
+      "placement": "hosting",
+      "context": { "providers": ["*"] },
+      "provider": "railway",
+      "sponsor_name": "Railway",
+      "headline": "Host inference apps and databases on Railway",
+      "body": "Deploy APIs, workers, and Postgres with usage-based billing. Referral signups get $20 in Railway credit.",
+      "cta": "Try Railway",
+      "affiliate_id": "u9sSx4",
+      "target_url": "https://railway.com?referralCode=u9sSx4",
+      "active": true
+    },
+    {
+      "slot_id": "hub-novita-api",
+      "site": "hub",
+      "placement": "hosting",
+      "context": { "providers": ["*"] },
+      "provider": "novita",
+      "sponsor_name": "Novita AI",
+      "headline": "200+ models and Agent Sandbox from one API",
+      "body": "Novita AI offers an API for 200+ models plus Agent Sandbox. Compare LLM prices across the network, then pick the endpoint that fits.",
+      "cta": "Explore Novita AI",
+      "affiliate_id": "zji5mmm",
+      "target_url": "https://novita.ai/?ref=zji5mmm&utm_source=affiliate",
+      "active": true
+    },
+    {
+      "slot_id": "llm-pricing-novita-api",
+      "site": "llm-pricing",
+      "placement": "hosting",
+      "context": { "providers": ["*"] },
+      "provider": "novita",
+      "sponsor_name": "Novita AI",
+      "headline": "Call 200+ models through the Novita AI API",
+      "body": "A single API for 200+ models plus Agent Sandbox. Compare token prices above, then check Novita AI's catalog.",
+      "cta": "Explore Novita AI",
+      "affiliate_id": "zji5mmm",
+      "target_url": "https://novita.ai/?ref=zji5mmm&utm_source=affiliate",
+      "active": true
+    },
+    {
+      "slot_id": "free-tiers-novita-api",
+      "site": "free-tiers",
+      "placement": "hosting",
+      "context": { "providers": ["*"] },
+      "provider": "novita",
+      "sponsor_name": "Novita AI",
+      "headline": "Need higher limits than a free tier?",
+      "body": "Novita AI's API covers 200+ models and Agent Sandbox for when free-tier caps are not enough.",
+      "cta": "Explore Novita AI",
+      "affiliate_id": "zji5mmm",
+      "target_url": "https://novita.ai/?ref=zji5mmm&utm_source=affiliate",
+      "active": true
+    },
+    {
+      "slot_id": "gpu-rates-novita-api",
+      "site": "gpu-rates",
+      "placement": "hosting",
+      "context": { "providers": ["*"] },
+      "provider": "novita",
+      "sponsor_name": "Novita AI",
+      "headline": "Run models and agents with the Novita AI API",
+      "body": "Novita AI offers an API for 200+ models plus Agent Sandbox. GPU rates here are not collected yet; see live token prices on LLM Pricing.",
+      "cta": "Explore Novita AI",
+      "affiliate_id": "zji5mmm",
+      "target_url": "https://novita.ai/?ref=zji5mmm&utm_source=affiliate",
+      "active": true
     }
   ],
   "redirects": {
@@ -163,6 +275,18 @@
       "target_url": "https://modal.com/?ref=REPLACE_WITH_MODAL_AFFILIATE_ID",
       "affiliate_id": "REPLACE_WITH_MODAL_AFFILIATE_ID",
       "active": false
+    },
+    "railway": {
+      "label": "Railway",
+      "target_url": "https://railway.com?referralCode=u9sSx4",
+      "affiliate_id": "u9sSx4",
+      "active": true
+    },
+    "novita": {
+      "label": "Novita AI",
+      "target_url": "https://novita.ai/?ref=zji5mmm&utm_source=affiliate",
+      "affiliate_id": "zji5mmm",
+      "active": true
     }
   }
 }

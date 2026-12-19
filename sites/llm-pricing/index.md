@@ -47,4 +47,4 @@
 
 ## Sponsor disclosure
 
-Sponsored placements are clearly labeled "Sponsored" and use rel="sponsored nofollow noopener". Outbound clicks go through first-party /go/{provider} redirect pages. No sponsor can influence prices, rankings, or diff results.
+Sponsored placements are clearly labeled "Sponsored · Affiliate link" and use rel="sponsored nofollow noopener". Outbound clicks go through first-party /go/{provider} redirect pages. Affiliate links: we may earn a commission if you sign up through them, at no extra cost to you. No sponsor can influence prices, rankings, or diff results.

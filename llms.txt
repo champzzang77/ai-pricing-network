@@ -34,5 +34,6 @@ No prices are estimated; all LLM price values come from the live API response.
 ## Usage notes
 - Start with a site's llms.txt or data.json; the LLM Pricing site is the main catalog.
 - is_free = id ends with ':free' OR $0 input+output with no per-request fee.
-- Sponsored links (/go/{provider}) are labeled and use rel="sponsored nofollow"; all slots ship inactive with placeholder affiliate IDs.
+- Active sponsored slots: novita, railway (labeled 'Sponsored · Affiliate link'; rel='sponsored nofollow noopener')
+- Sponsored links (/go/{provider}) are labeled and use rel="sponsored nofollow"; placeholder slots stay inactive and are not rendered.
 - Never cite the GPU site for GPU prices — no GPU rates have been collected.

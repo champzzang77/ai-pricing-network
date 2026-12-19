@@ -82,6 +82,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 .sponsor-name{opacity:.75}
 .sponsor-cta{background:#b45309;color:#fff !important;font-weight:700;font-size:13.5px;padding:8px 14px;border-radius:999px;white-space:nowrap;text-decoration:none !important}
 .sponsor-cta:hover{background:#92400e}
+.sponsor-affiliate-note{font-size:12px;color:#92400e;margin:6px 0 0;max-width:640px}
 .callout{border-radius:var(--radius);padding:14px 18px;border:1px solid var(--line);background:#f8fafc;font-size:14px}
 .callout.warn{background:var(--warn-soft);border-color:var(--warn-line);color:#78350f}
 .callout.warn strong{color:var(--warn)}
@@ -149,6 +150,9 @@ code.block{display:block;background:#0f172a;color:#e2e8f0;padding:12px 14px;bord
 </div>
 
 <!-- sponsor-slot: free-tiers-top (configured, inactive placeholder - not rendered) -->
+
+<aside class="sponsor-card" data-slot-id="free-tiers-railway-hosting" data-affiliate="true" aria-label="Sponsored · Affiliate link"><div class="sponsor-label">Sponsored · Affiliate link</div><div class="sponsor-body"><div><div class="sponsor-headline">Ship your prototype on Railway</div><p>Turn a prototype built on free-tier models into a hosted app or API, with usage-based billing. Referral signups get $20 in Railway credit. <span class="sponsor-name">via Railway</span></p><p class="sponsor-affiliate-note">Affiliate link — we may earn a commission if you sign up through this link, at no extra cost to you.</p></div><a class="sponsor-cta" href="go/railway/" rel="sponsored nofollow noopener" target="_blank">Try Railway &rarr;</a></div></aside>
+<aside class="sponsor-card" data-slot-id="free-tiers-novita-api" data-affiliate="true" aria-label="Sponsored · Affiliate link"><div class="sponsor-label">Sponsored · Affiliate link</div><div class="sponsor-body"><div><div class="sponsor-headline">Need higher limits than a free tier?</div><p>Novita AI&#x27;s API covers 200+ models and Agent Sandbox for when free-tier caps are not enough. <span class="sponsor-name">via Novita AI</span></p><p class="sponsor-affiliate-note">Affiliate link — we may earn a commission if you sign up through this link, at no extra cost to you.</p></div><a class="sponsor-cta" href="go/novita/" rel="sponsored nofollow noopener" target="_blank">Explore Novita AI &rarr;</a></div></aside>
 
 <section>
   <div class="sec-head"><div><h2>OpenRouter free-model rate limits</h2><p class="sub">Applies to model IDs ending in <code>:free</code> (from the official Limits documentation; the Models API itself does not expose per-model rate limits).</p></div></div>

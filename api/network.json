@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "name": "AI Pricing Network",
   "tagline": "Open, machine-readable pricing data for AI models, free tiers, and compute.",
-  "generated_at": "2026-12-19T19:22:32Z",
+  "generated_at": "2026-12-19T23:07:40Z",
   "source": {
     "name": "OpenRouter Models API",
     "url": "https://openrouter.ai/api/v1/models",
@@ -145,10 +145,14 @@
     }
   },
   "sponsors": {
-    "policy": "Sponsored placements are clearly labeled \"Sponsored\" and use rel=\"sponsored nofollow noopener\". Outbound clicks go through first-party /go/{provider} redirect pages. No sponsor can influence prices, rankings, or diff results.",
+    "policy": "Sponsored placements are clearly labeled \"Sponsored · Affiliate link\" and use rel=\"sponsored nofollow noopener\". Outbound clicks go through first-party /go/{provider} redirect pages. Affiliate links: we may earn a commission if you sign up through them, at no extra cost to you. No sponsor can influence prices, rankings, or diff results.",
     "redirect_base": "/go",
-    "active_slots": 0,
-    "configured_slots": 9,
+    "active_slots": 8,
+    "active_providers": [
+      "novita",
+      "railway"
+    ],
+    "configured_slots": 17,
     "default_active": false
   }
 }

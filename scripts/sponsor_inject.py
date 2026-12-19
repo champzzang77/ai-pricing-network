@@ -71,25 +71,40 @@ def configured_slots(cfg: dict[str, Any], site: str, placement: str | None = Non
     return out
 
 
-def sponsor_url(slot: dict[str, Any], relative: bool = True) -> str:
-    base = ("go/" if relative else "/go/") + str(slot["provider"]) + "/"
-    return base
+def sponsor_url(slot: dict[str, Any], relative: bool = True, link_prefix: str | None = None) -> str:
+    if link_prefix is not None:
+        prefix = link_prefix
+    elif relative:
+        prefix = "go/"
+    else:
+        prefix = "/go/"
+    return prefix + str(slot["provider"]) + "/"
 
 
-def render_slot_html(slot: dict[str, Any], site_disclosure: str = "Sponsored") -> str:
+AFFILIATE_DISCLOSURE = (
+    "Affiliate link — we may earn a commission if you sign up through this link, "
+    "at no extra cost to you."
+)
+
+
+def render_slot_html(
+    slot: dict[str, Any], site_disclosure: str = "Sponsored", link_prefix: str = "go/"
+) -> str:
     """Render one active sponsor slot as a labeled, disclosure-bearing aside."""
-    url = sponsor_url(slot, relative=True)
+    url = sponsor_url(slot, link_prefix=link_prefix)
     title = html.escape(slot.get("headline", ""))
     body = html.escape(slot.get("body", ""))
     cta = html.escape(slot.get("cta", "Learn more"))
     name = html.escape(slot.get("sponsor_name", slot.get("provider", "")))
     slot_id = html.escape(slot.get("slot_id", ""))
+    label = f"{site_disclosure} · Affiliate link"
     return (
-        f'<aside class="sponsor-card" data-slot-id="{slot_id}" aria-label="{html.escape(site_disclosure)}">'
-        f'<div class="sponsor-label">{html.escape(site_disclosure)}</div>'
+        f'<aside class="sponsor-card" data-slot-id="{slot_id}" data-affiliate="true" aria-label="{html.escape(label)}">'
+        f'<div class="sponsor-label">{html.escape(label)}</div>'
         f'<div class="sponsor-body">'
         f'<div><div class="sponsor-headline">{title}</div>'
-        f'<p>{body} <span class="sponsor-name">via {name}</span></p></div>'
+        f'<p>{body} <span class="sponsor-name">via {name}</span></p>'
+        f'<p class="sponsor-affiliate-note">{html.escape(AFFILIATE_DISCLOSURE)}</p></div>'
         f'<a class="sponsor-cta" href="{html.escape(url)}" rel="sponsored nofollow noopener" '
         f'target="_blank">{cta} &rarr;</a>'
         f'</div></aside>'
@@ -102,11 +117,12 @@ def render_slot_area(
     placement: str,
     context: dict[str, Any] | None = None,
     site_disclosure: str = "Sponsored",
+    link_prefix: str = "go/",
 ) -> str:
     """Return active slot HTML, or an HTML comment marking the (inactive) slot."""
     slots = active_slots(cfg, site, placement, context)
     if slots:
-        return "\n".join(render_slot_html(s, site_disclosure) for s in slots)
+        return "\n".join(render_slot_html(s, site_disclosure, link_prefix=link_prefix) for s in slots)
     ids = [s.get("slot_id", "?") for s in configured_slots(cfg, site, placement)]
     if ids:
         return f"<!-- sponsor-slot: {', '.join(ids)} (configured, inactive placeholder - not rendered) -->"
@@ -184,7 +200,7 @@ def sponsor_summary_for_data(cfg: dict[str, Any], site: str, placements: list[st
         "default_active": cfg.get("default_active", False),
         "active_slots": active,
         "configured_slots": configured,
-        "note": "All configured slots default to active=false with placeholder affiliate IDs. Inactive slots are omitted from public pages and redirect pages do not redirect.",
+        "note": "Slots default to active=false with placeholder affiliate IDs. Only active, context-matched slots render publicly (labeled 'Sponsored · Affiliate link'); inactive slots are omitted and their redirect pages do not redirect.",
     }
 
 

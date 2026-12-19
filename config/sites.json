@@ -1,6 +1,7 @@
 {
   "network_name": "AI Pricing Network",
   "network_tagline": "Open, machine-readable pricing data for AI models, free tiers, and compute.",
+  "sponsor_disclosure": "Sponsored",
   "site_base_url": "https://champzzang77.github.io/ai-pricing-network",
   "root_url": "https://champzzang77.github.io/ai-pricing-network/sites",
   "root_url_note": "GitHub Pages project site base (https://champzzang77.github.io/ai-pricing-network/). Each site's public_url is an absolute URL under this base; rebuild with scripts/build_sites.py after changing.",

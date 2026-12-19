@@ -4,7 +4,7 @@
   "title": "GPU Cloud & Inference Rate Comparison",
   "description": "Phase 1 layout and schema for GPU cloud / inference rate comparison. No GPU prices have been collected yet; placeholder fields are explicitly marked not_collected.",
   "canonical_url": "https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/",
-  "generated_at": "2026-12-19T19:22:32Z",
+  "generated_at": "2026-12-19T23:07:40Z",
   "status": {
     "collection_status": "not_collected",
     "rates_collected": 0,
@@ -154,9 +154,34 @@
     }
   ],
   "sponsors": {
-    "disclosure": "Sponsored placements are clearly labeled \"Sponsored\" and use rel=\"sponsored nofollow noopener\". Outbound clicks go through first-party /go/{provider} redirect pages. No sponsor can influence prices, rankings, or diff results.",
+    "disclosure": "Sponsored placements are clearly labeled \"Sponsored · Affiliate link\" and use rel=\"sponsored nofollow noopener\". Outbound clicks go through first-party /go/{provider} redirect pages. Affiliate links: we may earn a commission if you sign up through them, at no extra cost to you. No sponsor can influence prices, rankings, or diff results.",
     "default_active": false,
-    "active_slots": [],
+    "active_slots": [
+      {
+        "slot_id": "gpu-rates-railway-hosting",
+        "provider": "railway",
+        "sponsor_name": "Railway",
+        "headline": "Host inference apps and databases on Railway",
+        "body": "Deploy APIs, workers, and Postgres with usage-based billing. Referral signups get $20 in Railway credit.",
+        "cta": "Try Railway",
+        "url": "/go/railway",
+        "active": true,
+        "affiliate_id_status": "configured",
+        "rel": "sponsored nofollow noopener"
+      },
+      {
+        "slot_id": "gpu-rates-novita-api",
+        "provider": "novita",
+        "sponsor_name": "Novita AI",
+        "headline": "Run models and agents with the Novita AI API",
+        "body": "Novita AI offers an API for 200+ models plus Agent Sandbox. GPU rates here are not collected yet; see live token prices on LLM Pricing.",
+        "cta": "Explore Novita AI",
+        "url": "/go/novita",
+        "active": true,
+        "affiliate_id_status": "configured",
+        "rel": "sponsored nofollow noopener"
+      }
+    ],
     "configured_slots": [
       {
         "slot_id": "gpu-rates-top",
@@ -177,9 +202,29 @@
         "affiliate_id_status": "placeholder",
         "redirect": "/go/modal",
         "placement_wired": true
+      },
+      {
+        "slot_id": "gpu-rates-railway-hosting",
+        "placement": "hosting",
+        "provider": "railway",
+        "active": true,
+        "affiliate_id": "u9sSx4",
+        "affiliate_id_status": "configured",
+        "redirect": "/go/railway",
+        "placement_wired": true
+      },
+      {
+        "slot_id": "gpu-rates-novita-api",
+        "placement": "hosting",
+        "provider": "novita",
+        "active": true,
+        "affiliate_id": "zji5mmm",
+        "affiliate_id_status": "configured",
+        "redirect": "/go/novita",
+        "placement_wired": true
       }
     ],
-    "note": "All configured slots default to active=false with placeholder affiliate IDs. Inactive slots are omitted from public pages and redirect pages do not redirect."
+    "note": "Slots default to active=false with placeholder affiliate IDs. Only active, context-matched slots render publicly (labeled 'Sponsored · Affiliate link'); inactive slots are omitted and their redirect pages do not redirect."
   },
   "links": {
     "html": "https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/index.html",
