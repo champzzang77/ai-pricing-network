@@ -40,7 +40,7 @@
 ## Network
 
 - [LLM Token Pricing Index & Change Log](https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/index.html) — Machine-readable index of LLM API token prices (USD per 1M tokens), context windows, variants, and price-change log. Data is refreshed from the public OpenRouter Models API.
-- [GPU Cloud & Inference Rate Comparison](https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/index.html) — Phase 1 layout and schema for GPU cloud / inference rate comparison. No GPU prices have been collected yet; placeholder fields are explicitly marked not_collected.
+- [GPU Cloud & Inference Rate Comparison](https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/index.html) — Machine-readable index of GPU cloud hourly rates (USD per GPU-hour) from Vast.ai, RunPod, Lambda, DigitalOcean and CoreWeave, with VRAM, billing type, plan, source URL and collection time. No prices are estimated.
 
 ## Sponsor disclosure
 

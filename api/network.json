@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "name": "AI Pricing Network",
   "tagline": "Open, machine-readable pricing data for AI models, free tiers, and compute.",
-  "generated_at": "2026-12-19T23:07:40Z",
+  "generated_at": "2026-12-19T23:38:07Z",
   "source": {
     "name": "OpenRouter Models API",
     "url": "https://openrouter.ai/api/v1/models",
@@ -116,15 +116,33 @@
     },
     "gpu-rates": {
       "title": "GPU Cloud & Inference Rate Comparison",
-      "description": "Phase 1 layout and schema for GPU cloud / inference rate comparison. No GPU prices have been collected yet; placeholder fields are explicitly marked not_collected.",
+      "description": "Machine-readable index of GPU cloud hourly rates (USD per GPU-hour) from Vast.ai, RunPod, Lambda, DigitalOcean and CoreWeave, with VRAM, billing type, plan, source URL and collection time. No prices are estimated.",
       "url": "https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/index.html",
       "data_url": "https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/data.json",
       "llms_txt_url": "https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/llms.txt",
       "index_md_url": "https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/index.md",
       "stats": {
-        "rates_collected": 0,
-        "collection_status": "not_collected"
-      }
+        "collection_status": "live",
+        "rates_collected": 134,
+        "providers_collected": 5,
+        "gpus_covered": 42,
+        "sources_attempted": 5,
+        "sources_verified": 5,
+        "providers_unavailable": [],
+        "min_price_per_gpu_hour_usd": 0.13,
+        "max_price_per_gpu_hour_usd": 18.8,
+        "collected_at": "2026-12-19T23:36:20Z",
+        "note": "Every rate was read from the provider's public API or official pricing page during collection; each row carries source_url, fetched_at/collected_at, and status=verified. Vast.ai rows are lowest and median per-GPU hourly rates over the offers returned by the public marketplace API. No price is estimated or synthesized; sources that could not be fetched are listed in unavailable."
+      },
+      "collected_at": "2026-12-19T23:36:20Z",
+      "sources_verified": 5,
+      "providers": [
+        "Vast.ai",
+        "RunPod",
+        "Lambda",
+        "DigitalOcean",
+        "CoreWeave"
+      ]
     }
   },
   "api": {
@@ -140,6 +158,7 @@
     "data_files": {
       "models": "https://champzzang77.github.io/ai-pricing-network/data/models.json",
       "free_tiers": "https://champzzang77.github.io/ai-pricing-network/data/free_tiers.json",
+      "gpu_rates": "https://champzzang77.github.io/ai-pricing-network/data/gpu_rates.json",
       "diff_log": "https://champzzang77.github.io/ai-pricing-network/data/diff_log.json",
       "endpoints": "https://champzzang77.github.io/ai-pricing-network/data/endpoints.json"
     }

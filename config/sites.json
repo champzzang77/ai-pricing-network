@@ -31,8 +31,8 @@
       "order": 3,
       "short": "GPU Rates",
       "title": "GPU Cloud & Inference Rate Comparison",
-      "tagline": "Schema and layout for GPU cloud pricing comparison. Phase 1: GPU rates are NOT collected yet — every rate field is a labeled placeholder.",
-      "description": "Phase 1 layout and schema for GPU cloud / inference rate comparison. No GPU prices have been collected yet; placeholder fields are explicitly marked not_collected.",
+      "tagline": "Verified GPU cloud hourly rates (USD per GPU-hour) collected from public provider APIs and official pricing pages — every row carries a source URL and collection timestamp.",
+      "description": "Machine-readable index of GPU cloud hourly rates (USD per GPU-hour) from Vast.ai, RunPod, Lambda, DigitalOcean and CoreWeave, with VRAM, billing type, plan, source URL and collection time. No prices are estimated.",
       "public_url": "https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/",
       "sponsor_disclosure": "Sponsored"
     }

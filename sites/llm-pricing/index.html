@@ -63,6 +63,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 .badge.open{background:#fff7ed;color:#9a3412;border-color:#fdba74}
 .badge.tiered{background:var(--warn-soft);color:var(--warn);border-color:var(--warn-line)}
 .badge.alias{background:#f1f5f9;color:#64748b}
+.badge.live{background:var(--good-soft);color:var(--good);border-color:#5eead4}
 .price-zero{color:var(--free);font-weight:700}
 .note-small{font-size:12px;color:var(--muted);margin-top:8px}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);background:#fbfcfe}
@@ -4413,7 +4414,7 @@ code.block{display:block;background:#0f172a;color:#e2e8f0;padding:12px 14px;bord
 </div><div class="net-card">
   <div class="site-short">Network site</div>
   <div class="t">GPU Cloud &amp; Inference Rate Comparison</div>
-  <div class="d">Phase 1 layout and schema for GPU cloud / inference rate comparison. No GPU prices have been collected yet; placeholder fields are explicitly marked not_collected.</div>
+  <div class="d">Machine-readable index of GPU cloud hourly rates (USD per GPU-hour) from Vast.ai, RunPod, Lambda, DigitalOcean and CoreWeave, with VRAM, billing type, plan, source URL and collection time. No prices are estimated.</div>
   <div class="links"><a href="https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/index.html">Open site →</a><a href="https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/data.json">data.json</a><a href="https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/llms.txt">llms.txt</a></div>
 </div></div>
 </section>
@@ -4447,18 +4448,19 @@ code.block{display:block;background:#0f172a;color:#e2e8f0;padding:12px 14px;bord
 </footer>
 <script>
 (function(){
-  var input=document.getElementById('q'), psel=document.getElementById('provider'), vsel=document.getElementById('variant');
+  var input=document.getElementById('q'), psel=document.getElementById('provider'), vsel=document.getElementById('variant'), gsel=document.getElementById('group');
   var table=document.getElementById('catalog'); if(!table) return;
   var tbody=table.querySelector('tbody'), count=document.getElementById('count');
   var rows=Array.prototype.slice.call(tbody.rows);
   function apply(){
-    var q=(input&&input.value||'').trim().toLowerCase(), p=psel?psel.value:'', v=vsel?vsel.value:'';
+    var q=(input&&input.value||'').trim().toLowerCase(), p=psel?psel.value:'', v=vsel?vsel.value:'', g=gsel?gsel.value:'';
     var shown=0;
     rows.forEach(function(r){
       var ok=true;
       if(q && r.dataset.search.indexOf(q)===-1) ok=false;
       if(p && r.dataset.provider!==p) ok=false;
       if(v && r.dataset.variant!==v) ok=false;
+      if(g && r.dataset.group!==g) ok=false;
       r.style.display=ok?'':'none'; if(ok) shown++;
     });
     if(count) count.textContent='Showing '+shown.toLocaleString()+' of '+rows.length.toLocaleString();
@@ -4466,6 +4468,7 @@ code.block{display:block;background:#0f172a;color:#e2e8f0;padding:12px 14px;bord
   if(input) input.addEventListener('input',apply);
   if(psel) psel.addEventListener('change',apply);
   if(vsel) vsel.addEventListener('change',apply);
+  if(gsel) gsel.addEventListener('change',apply);
   Array.prototype.forEach.call(table.querySelectorAll('th.sortbtn'),function(th){
     th.addEventListener('click',function(){
       var col=parseInt(th.dataset.col,10), num=th.dataset.type==='num';

@@ -436,50 +436,321 @@
     },
     "GpuRateRecord": {
       "type": "object",
-      "description": "One GPU cloud rate. In Phase 1 no records are collected (rates=[]); placeholder_rows carry null prices and status=not_collected.",
-      "required": ["provider", "gpu_model", "billing", "price_per_gpu_hour_usd", "source_url", "fetched_at", "status"],
+      "description": "One verified GPU cloud rate collected from a public provider API or official pricing page. Every row carries source_url, fetched_at/collected_at and status='verified'. No price is estimated.",
+      "required": [
+        "provider",
+        "gpu_model",
+        "billing",
+        "price_per_gpu_hour_usd",
+        "source_url",
+        "fetched_at",
+        "status"
+      ],
       "properties": {
-        "provider": { "type": "string" },
-        "gpu_model": { "type": "string" },
-        "region": { "type": ["string", "null"] },
-        "billing": { "type": "string", "enum": ["on_demand", "reserved", "spot", "serverless"] },
-        "price_per_gpu_hour_usd": { "type": ["number", "null"], "description": "null until collected — never estimated" },
-        "price_per_hour_usd": { "type": ["number", "null"] },
-        "gpus_per_instance": { "type": ["integer", "null"] },
-        "source_url": { "type": ["string", "null"], "format": "uri" },
-        "fetched_at": { "type": ["string", "null"], "format": "date-time" },
-        "status": { "type": "string", "enum": ["not_collected", "verified"] }
+        "provider": {
+          "type": "string",
+          "description": "GPU cloud provider name"
+        },
+        "gpu_model": {
+          "type": "string",
+          "description": "GPU model as listed by the provider"
+        },
+        "region": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Region or cloud tier (Secure Cloud / Community Cloud / Global marketplace)"
+        },
+        "billing": {
+          "type": "string",
+          "enum": [
+            "on_demand",
+            "reserved",
+            "spot",
+            "serverless"
+          ],
+          "description": "Pricing mode"
+        },
+        "price_per_gpu_hour_usd": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "USD per GPU per hour as published by the source (never estimated)"
+        },
+        "price_per_hour_usd": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "USD per instance per hour when billed by instance"
+        },
+        "gpus_per_instance": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "GPUs per instance for instance-billed rates"
+        },
+        "source_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri",
+          "description": "Official API endpoint or pricing page the rate was read from"
+        },
+        "fetched_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time",
+          "description": "When the rate was collected (ISO 8601 UTC)"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "not_collected",
+            "verified"
+          ],
+          "description": "Collection state; every row in the live dataset is 'verified'"
+        },
+        "gpu_family": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Normalized GPU family for cross-provider grouping"
+        },
+        "provider_slug": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Provider identifier (vastai, runpod, lambda, digitalocean, coreweave)"
+        },
+        "vram_gb": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "GPU memory per GPU in GB"
+        },
+        "price_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Rate basis: lowest_offer, median_offer, secure_cloud_lowest, community_cloud_lowest, secure_cloud_list, on_demand_list, reserved_12mo, spot, on_demand_instance, spot_instance"
+        },
+        "plan": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Instance size plan or memory variant when the provider lists prices by plan (8x/4x/2x/1x, High/Standard Memory)"
+        },
+        "offers_sampled": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Number of marketplace offers the min/median was computed over (Vast.ai)"
+        },
+        "source_note": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "How the value was read (query, column, or derivation)"
+        },
+        "collected_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time",
+          "description": "Collection timestamp (same as fetched_at)"
+        },
+        "row_id": {
+          "type": "string",
+          "description": "Stable unique row identifier"
+        }
       },
       "additionalProperties": true
     },
     "GpuRatesSiteData": {
       "type": "object",
-      "required": ["schema_version", "site", "title", "generated_at", "status", "schema_fields", "rates", "placeholder_rows", "network", "sponsors", "links"],
+      "required": [
+        "schema_version",
+        "site",
+        "title",
+        "generated_at",
+        "collected_at",
+        "status",
+        "schema_fields",
+        "rates",
+        "sources",
+        "network",
+        "sponsors",
+        "links"
+      ],
       "properties": {
-        "schema_version": { "const": "1.0" },
-        "site": { "const": "gpu-rates" },
-        "title": { "type": "string" },
-        "description": { "type": "string" },
-        "canonical_url": { "type": "string" },
-        "generated_at": { "$ref": "#/$defs/Timestamp" },
+        "schema_version": {
+          "const": "1.0"
+        },
+        "site": {
+          "const": "gpu-rates"
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "canonical_url": {
+          "type": "string"
+        },
+        "generated_at": {
+          "$ref": "#/$defs/Timestamp"
+        },
         "status": {
           "type": "object",
-          "required": ["collection_status", "rates_collected", "providers_collected"],
+          "required": [
+            "collection_status",
+            "rates_collected",
+            "providers_collected"
+          ],
           "properties": {
-            "collection_status": { "const": "not_collected", "description": "Phase 1: GPU rates have not been collected yet" },
-            "rates_collected": { "const": 0 },
-            "providers_collected": { "const": 0 },
-            "note": { "type": "string" }
+            "collection_status": {
+              "type": "string",
+              "enum": [
+                "live",
+                "unavailable"
+              ],
+              "description": "'live' when verified rates were collected from public sources"
+            },
+            "rates_collected": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "providers_collected": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "gpus_covered": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sources_attempted": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sources_verified": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "providers_unavailable": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "min_price_per_gpu_hour_usd": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "max_price_per_gpu_hour_usd": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "collected_at": {
+              "$ref": "#/$defs/Timestamp"
+            },
+            "note": {
+              "type": "string"
+            }
           }
         },
-        "schema_version_gpu_record": { "type": "string" },
-        "schema_fields": { "type": "array", "items": { "type": "object", "additionalProperties": true } },
-        "rates": { "type": "array", "items": { "$ref": "#/$defs/GpuRateRecord" }, "maxItems": 0, "description": "Empty in Phase 1 (no GPU rates collected)" },
-        "placeholder_rows": { "type": "array", "items": { "$ref": "#/$defs/GpuRateRecord" } },
-        "related": { "type": "object", "additionalProperties": true },
-        "network": { "type": "array", "items": { "$ref": "#/$defs/NetworkSiteLink" } },
-        "sponsors": { "$ref": "#/$defs/SponsorSummary" },
-        "links": { "$ref": "#/$defs/OwnLinks" }
+        "schema_version_gpu_record": {
+          "type": "string"
+        },
+        "schema_fields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "rates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/GpuRateRecord"
+          },
+          "description": "Verified GPU cloud rates, each with source_url, fetched_at and status=verified"
+        },
+        "placeholder_rows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/GpuRateRecord"
+          },
+          "description": "Deprecated (always empty in the live dataset); kept for backward compatibility"
+        },
+        "related": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "network": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/NetworkSiteLink"
+          }
+        },
+        "sponsors": {
+          "$ref": "#/$defs/SponsorSummary"
+        },
+        "links": {
+          "$ref": "#/$defs/OwnLinks"
+        },
+        "collected_at": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "description": "Per-source collection status (verified/unavailable), method and URL"
+        },
+        "providers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "description": "Provider summary (slug, name, status, records, source_url)"
+        },
+        "unavailable": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "description": "Sources that could not be fetched — never filled with guesses"
+        },
+        "gpu_families": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
       }
     },
     "ProviderEndpoint": {

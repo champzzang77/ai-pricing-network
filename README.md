@@ -3,7 +3,7 @@
 An English-first, **AI · LLM · GPU pricing data network** for both human visitors and AI agents.
 One dataset pipeline feeds three interlinked niche sites, structured JSON files, a unified JSON API schema, and a public stdio MCP server — with a context-aware sponsor slot layer that ships **inactive by default**.
 
-> **Real data only.** Every LLM price in this repository comes from a live call to the public OpenRouter Models API (`https://openrouter.ai/api/v1/models`) and the OpenRouter Model Endpoints API. No prices are estimated or synthesized. GPU cloud rates have **not** been collected yet and are explicitly labeled placeholders (`not_collected`).
+> **Real data only.** Every LLM price in this repository comes from a live call to the public OpenRouter Models API (`https://openrouter.ai/api/v1/models`) and the OpenRouter Model Endpoints API. GPU cloud rates come from public provider APIs and official pricing pages (`scripts/fetch_gpu_rates.py` → `data/gpu_rates.json`), and every GPU row carries `source_url`, `fetched_at`/`collected_at` and `status: "verified"`. No prices are estimated or synthesized; sources that cannot be fetched are listed as `unavailable` and never filled with guesses.
 
 Latest build: `fetched_at = 2026-12-19T12:47:18Z` · `generated_at = 2026-12-19T12:47:30Z` (UTC)
 
@@ -20,7 +20,7 @@ Latest build: `fetched_at = 2026-12-19T12:47:18Z` · `generated_at = 2026-12-19T
 | Models with conditional price overrides | 81 |
 | Open-weight canonical models | 193 |
 | Featured models with cached provider endpoints | 10 |
-| GPU rates collected | 0 (placeholder only) |
+| GPU rates collected | 134 verified rows · 5 providers · 42 GPU models (LIVE DATA, collected 2026-12-19T23:36:20Z) |
 
 ---
 
@@ -36,11 +36,13 @@ ai-pricing-network/
 │   └── free_tier_policy.json# OpenRouter free-variant rate limits (curated from official docs)
 ├── scripts/
 │   ├── fetch_openrouter.py  # Live fetch → normalized data → free tiers → diff log → endpoints → build
+│   ├── fetch_gpu_rates.py   # Live fetch of verified GPU cloud rates → data/gpu_rates.json → build
 │   ├── build_sites.py       # Renders sites/, data.json, llms.txt, index.md, go pages, api/network.json
 │   └── sponsor_inject.py    # Context matching, HTML slot rendering, JSON sponsor blocks, /go pages
 ├── data/                    # Global datasets (generated)
 │   ├── models.json          # Normalized catalog: USD per 1M tokens, context, variants, overrides
 │   ├── free_tiers.json      # Free entries + rate-limit policy
+│   ├── gpu_rates.json       # Verified GPU cloud hourly rates (source_url + collected_at per row)
 │   ├── diff_log.json        # Baseline snapshot + price/added/removed/context diffs per run
 │   ├── endpoints.json       # Real per-provider endpoint data for featured models
 │   ├── snapshots/latest.json# Normalized state used for the next diff
@@ -57,7 +59,7 @@ ai-pricing-network/
 │   ├── tools.json           # get_model_price · list_free_tiers · compare_providers tool schemas
 │   └── example_responses.json # Real response examples + illustrative active-sponsor example
 ├── tests/
-│   └── test_mvp.py          # 27 stdlib unittest checks (data, diff, sponsors, sites, MCP)
+│   └── test_mvp.py          # stdlib unittest suite (36 checks: data, diff, sponsors, sites, GPU collector, MCP)
 └── screenshots/             # Rendered verification screenshots (headless Chromium, 1366×900)
 ```
 
@@ -67,7 +69,7 @@ ai-pricing-network/
 | - | --- | --- | --- |
 | 1 | `sites/llm-pricing/` | **LLM Token Pricing Index & Change Log** — 451 canonical model entries, headline table, searchable/filterable/sortable full catalog, baseline diff log | `data.json`, `llms.txt`, `index.md` |
 | 2 | `sites/free-tiers/` | **AI Free Tiers & Limits Index** — 13 free models, context/max-output limits, modalities, OpenRouter free-variant rate-limit table | `data.json`, `llms.txt`, `index.md` |
-| 3 | `sites/gpu-rates/` | **GPU Cloud & Inference Rate Comparison** — Phase 1 layout + record schema only; **all GPU rates are `not_collected` placeholders** | `data.json`, `llms.txt`, `index.md` |
+| 3 | `sites/gpu-rates/` | **GPU Cloud & Inference Rate Comparison** — 134 verified GPU cloud hourly rates from Vast.ai, RunPod, Lambda, DigitalOcean and CoreWeave; searchable/filterable/sortable table with source URL and collection time per row | `data.json`, `llms.txt`, `index.md` |
 
 Each site contains top navigation links to the other two, a "Network sites" card section, network links inside its `data.json`, and cross-links inside `llms.txt` / `index.md`.
 
@@ -237,14 +239,17 @@ printf '%s\n' \
 
 ---
 
-## 6. GPU rates site — placeholder policy
+## 6. GPU rates site — live verified data
 
-`sites/gpu-rates/` is intentionally **empty of GPU prices**:
+`sites/gpu-rates/` is built from `data/gpu_rates.json`, produced by `scripts/fetch_gpu_rates.py` (public, unauthenticated sources only):
 
-- `data.json → status.collection_status == "not_collected"`, `rates == []`, `providers_collected == 0`.
-- `placeholder_rows` contain only null prices and `status: "not_collected"`.
-- The page carries a prominent "PLACEHOLDER — NOT COLLECTED" banner, a schema table (`provider`, `gpu_model`, `region`, `billing`, `price_per_gpu_hour_usd`, `price_per_hour_usd`, `gpus_per_instance`, `source_url`, `fetched_at`, `status`), and the Phase 2 collection rules: every future row needs `source_url` + `fetched_at` + `status: "verified"`; unverified rows stay `not_collected`.
-- To keep the page useful today, it shows a small **real** token-pricing table cross-linked to Site 1.
+- **Vast.ai** — public marketplace search API (`POST https://console.vast.ai/api/v0/bundles`): lowest and median $/GPU-hour over the returned on-demand offers (`dph_total ÷ num_gpus`, n = offers sampled).
+- **RunPod** — public GraphQL `gpuTypes.lowestPrice` (Secure Cloud / Community Cloud, 1 GPU) + official `https://www.runpod.io/pricing` JSON-LD list price where GraphQL has no live availability.
+- **Lambda** — official `https://lambda.ai/pricing` self-serve tables (8x/4x/2x/1x plans, PRICE/GPU/HR, excl. tax).
+- **DigitalOcean** — official `https://www.digitalocean.com/pricing/gpu-droplets` (on-demand, 12-month reserved, spot).
+- **CoreWeave** — official `https://www.coreweave.com/pricing` (on-demand & spot instance $/hour ÷ GPUs per instance).
+
+Every row has `provider`, `provider_slug`, `gpu_model`, `gpu_family`, `vram_gb`, `region`, `billing`, `price_type`, `plan`, `price_per_gpu_hour_usd`, optional `price_per_hour_usd` + `gpus_per_instance`, `offers_sampled` (Vast.ai), `source_url`, `source_note`, `fetched_at`, `collected_at` and `status: "verified"`. Sources that fail are recorded in `unavailable` with a reason and their rows are omitted; if no source yields rates, the collector exits non-zero and leaves the previous file untouched. `scripts/fetch_openrouter.py` never overwrites `data/gpu_rates.json`, and `scripts/build_pages_bundle.py` refuses to bundle a placeholder/empty GPU dataset.
 
 ---
 
@@ -259,7 +264,7 @@ Rendered with headless Chromium (Playwright, 1366×900) against the generated fi
 - `screenshots/llm-pricing-agents.png` — "For AI agents" links block
 - `screenshots/llm-pricing-full.png` — full-page capture (large, 4.2 MB)
 - `screenshots/free-tiers-top.png`, `free-tiers-models.png`, `free-tiers-full.png`
-- `screenshots/gpu-rates-top.png`, `gpu-rates-real-token-prices.png`, `gpu-rates-full.png`
+- `screenshots/gpu-rates-top.png`, `gpu-rates-real-token-prices.png`, `gpu-rates-full.png` (Phase 1 placeholder captures, kept for history)
 
 ---
 
@@ -310,5 +315,4 @@ Rendered with headless Chromium (Playwright, 1366×900) against the generated fi
 - Provider display names are derived from the API's own `name` field (e.g. xAI models appear as `SpaceXSI` in the live API response).
 - Free-tier rate limits are a *platform policy* from OpenRouter's official docs, not from the Models API; `verified_at` is recorded in `data/free_tiers.json`.
 - `data/models.json` description strings are truncated to ~360 characters for compact payloads; the raw response holds full text.
-- GPU cloud rates: **none collected**; placeholder-only. No external URL on the GPU page is presented as a price source.
-- Sponsor slots: all inactive, all affiliate IDs placeholders; demo "active sponsor" content in `mcp/example_responses.json` is explicitly marked illustrative.
+- GPU cloud rates are verified live data from public provider APIs/pricing pages (Vast.ai, RunPod, Lambda, DigitalOcean, CoreWeave): each row carries `source_url`, `fetched_at`/`collected_at` and `status: "verified"`. Vast.ai rows are marketplace lowest/median offers, not list prices.

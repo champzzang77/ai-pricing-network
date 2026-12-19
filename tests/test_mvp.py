@@ -298,19 +298,52 @@ class SiteBuildTests(unittest.TestCase):
                 self.assertTrue(s["active"])
             self.assertGreater(len(data["sponsors"]["configured_slots"]), 0)
 
-    def test_gpu_site_is_honest_placeholder(self):
+    def test_gpu_site_has_live_verified_rates(self):
+        doc = load("data/gpu_rates.json")
         data = load("sites/gpu-rates/data.json")
-        self.assertEqual(data["status"]["collection_status"], "not_collected")
-        self.assertEqual(data["status"]["rates_collected"], 0)
-        self.assertEqual(data["rates"], [])
-        self.assertGreater(len(data["placeholder_rows"]), 0)
-        for row in data["placeholder_rows"]:
-            self.assertIsNone(row["price_per_gpu_hour_usd"])
-            self.assertIsNone(row["price_per_hour_usd"])
-            self.assertEqual(row["status"], "not_collected")
+        rates = data["rates"]
+        self.assertEqual(doc["status"]["collection_status"], "live")
+        self.assertEqual(data["status"]["collection_status"], "live")
+        self.assertGreater(len(rates), 0)
+        self.assertEqual(data["status"]["rates_collected"], len(rates))
+        self.assertEqual(len(doc["rates"]), len(rates))
+        self.assertGreaterEqual(data["status"]["providers_collected"], 3)
+        self.assertTrue(any(s["status"] == "verified" for s in data["sources"]))
+        self.assertIsInstance(data["unavailable"], list)
+        unavailable_providers = {u["provider"] for u in data["unavailable"]}
+        for row in rates:
+            self.assertEqual(row["status"], "verified")
+            self.assertIsNotNone(row["price_per_gpu_hour_usd"])
+            self.assertGreater(row["price_per_gpu_hour_usd"], 0)
+            self.assertTrue(str(row["source_url"]).startswith("http"))
+            self.assertTrue(row["fetched_at"])
+            self.assertTrue(row["collected_at"])
+            self.assertNotIn(row["provider"], unavailable_providers)
+        for field in ["provider", "gpu_model", "billing", "price_per_gpu_hour_usd", "source_url", "fetched_at", "status"]:
+            self.assertIn(field, rates[0])
+        # Every rate maps to a verified source endpoint
+        verified_urls = {s.get("source_url") for s in data["sources"] if s.get("status") == "verified"}
+        verified_apis = {s.get("api_url") for s in data["sources"] if s.get("status") == "verified"}
+        self.assertLessEqual({r["source_url"] for r in rates}, verified_urls | verified_apis)
+
+    def test_gpu_site_html_is_live_with_search_sort(self):
+        data = load("sites/gpu-rates/data.json")
         html_text = (ROOT / "sites" / "gpu-rates" / "index.html").read_text(encoding="utf-8")
-        self.assertIn("PLACEHOLDER — NOT COLLECTED", html_text.upper())
-        self.assertIn("No GPU rates have been collected yet", html_text)
+        self.assertNotIn("PLACEHOLDER — NOT COLLECTED", html_text.upper())
+        self.assertNotIn("No GPU rates have been collected yet", html_text)
+        self.assertIn("LIVE DATA", html_text)
+        collected_display = data["collected_at"].replace("T", " ").replace("Z", " UTC")
+        self.assertIn(collected_display, html_text)
+        self.assertEqual(html_text.count("<tr data-search="), len(data["rates"]))
+        for needle in ["id=\"q\"", "id=\"provider\"", "id=\"variant\"", "id=\"group\"", "$/GPU-hr", "$/instance-hr", "sortbtn", "data-col=\"5\""]:
+            self.assertIn(needle, html_text)
+        for s in data["sources"]:
+            self.assertIn(s["source_url"], html_text)
+        md = (ROOT / "sites" / "gpu-rates" / "index.md").read_text(encoding="utf-8")
+        self.assertIn("STATUS: LIVE DATA", md)
+        llms = (ROOT / "sites" / "gpu-rates" / "llms.txt").read_text(encoding="utf-8")
+        self.assertIn("STATUS: LIVE DATA", llms)
+        self.assertNotIn("NOT_COLLECTED", llms)
 
     def test_redirect_files_active_affiliates_and_inactive_placeholders(self):
         placeholder_providers = ["openrouter", "together", "fireworks", "lambda", "modal"]
@@ -407,6 +440,63 @@ class HubAndDeploymentTests(unittest.TestCase):
         self.assertIn("workflow_dispatch", wf)
         self.assertIn("actions/deploy-pages", wf)
         self.assertTrue((ROOT / "scripts/build_pages_bundle.py").exists())
+
+
+class GpuCollectorTests(unittest.TestCase):
+    def test_network_and_hub_reflect_live_gpu_stats(self):
+        rates = load("sites/gpu-rates/data.json")["rates"]
+        net = load("api/network.json")
+        gpu_stats = net["sites"]["gpu-rates"]["stats"]
+        self.assertEqual(gpu_stats["collection_status"], "live")
+        self.assertEqual(gpu_stats["rates_collected"], len(rates))
+        self.assertEqual(gpu_stats["providers_collected"], len({r["provider"] for r in rates}))
+        self.assertIn("gpu_rates", net["api"]["data_files"])
+        hub = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertNotIn("PLACEHOLDER — NOT COLLECTED", hub.upper())
+        self.assertIn("verified rates", hub)
+        root_llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
+        self.assertIn("GPU cloud rates: LIVE DATA", root_llms)
+        self.assertNotIn("NOT COLLECTED", root_llms)
+
+    def test_fetch_openrouter_does_not_overwrite_gpu_rates(self):
+        import shutil
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            shutil.copytree(ROOT / "config", tmp / "config")
+            (tmp / "data" / "raw").mkdir(parents=True)
+            shutil.copy2(ROOT / "data" / "gpu_rates.json", tmp / "data" / "gpu_rates.json")
+            shutil.copy2(ROOT / "data" / "raw" / "openrouter_models.json", tmp / "data" / "raw" / "openrouter_models.json")
+            before = (tmp / "data" / "gpu_rates.json").read_bytes()
+            rc = fo.main([
+                "--project-root", str(tmp),
+                "--raw-file", str(tmp / "data" / "raw" / "openrouter_models.json"),
+                "--no-build", "--skip-endpoints",
+            ])
+            self.assertEqual(rc, 0)
+            self.assertEqual((tmp / "data" / "gpu_rates.json").read_bytes(), before)
+            self.assertTrue((tmp / "data" / "models.json").exists())
+
+    def test_bundle_validation_accepts_live_gpu_data(self):
+        import build_pages_bundle as bpb
+        res = bpb.check_gpu_rates(ROOT)
+        self.assertTrue(res["ok"], res["errors"])
+        self.assertGreater(res["rates_collected"], 0)
+
+    def test_affiliate_links_unchanged_in_gpu_data(self):
+        data = load("sites/gpu-rates/data.json")
+        active = {s["provider"] for s in data["sponsors"]["active_slots"]}
+        self.assertEqual(active, {"railway", "novita"})
+        cfg = load("config/sponsors.json")
+        for slot in cfg["slots"]:
+            if not slot["active"]:
+                self.assertIn("REPLACE_WITH", slot["affiliate_id"])
+        for prov in ["openrouter", "together", "fireworks", "lambda", "modal"]:
+            self.assertNotIn(prov, active)
+            red = load("sites/gpu-rates/go/redirects.json")["redirects"][prov]
+            self.assertFalse(red["active"])
+            self.assertFalse(red["will_redirect"])
+            self.assertEqual(red["affiliate_id_status"], "placeholder")
 
 
 class McpServerTests(unittest.TestCase):

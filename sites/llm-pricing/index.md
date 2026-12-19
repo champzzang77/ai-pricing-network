@@ -43,7 +43,7 @@
 ## Network
 
 - [AI Free Tiers & Limits Index](https://champzzang77.github.io/ai-pricing-network/sites/free-tiers/index.html) — Index of AI models that are free to call ($0 input and output per token) with context window, max output tokens, modality, and OpenRouter free-variant rate limits.
-- [GPU Cloud & Inference Rate Comparison](https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/index.html) — Phase 1 layout and schema for GPU cloud / inference rate comparison. No GPU prices have been collected yet; placeholder fields are explicitly marked not_collected.
+- [GPU Cloud & Inference Rate Comparison](https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/index.html) — Machine-readable index of GPU cloud hourly rates (USD per GPU-hour) from Vast.ai, RunPod, Lambda, DigitalOcean and CoreWeave, with VRAM, billing type, plan, source URL and collection time. No prices are estimated.
 
 ## Sponsor disclosure
 

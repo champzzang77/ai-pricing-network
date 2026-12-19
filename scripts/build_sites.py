@@ -4,7 +4,7 @@ index.md files, /go/{provider} redirect pages, and api/network.json from the
 data files produced by fetch_openrouter.py.
 
 All prices shown come from data/models.json (live OpenRouter API).
-GPU cloud rates are explicitly placeholders (not collected).
+GPU cloud rates come from data/gpu_rates.json (live verified public provider APIs / pricing pages).
 """
 from __future__ import annotations
 
@@ -206,6 +206,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 .badge.open{background:#fff7ed;color:#9a3412;border-color:#fdba74}
 .badge.tiered{background:var(--warn-soft);color:var(--warn);border-color:var(--warn-line)}
 .badge.alias{background:#f1f5f9;color:#64748b}
+.badge.live{background:var(--good-soft);color:var(--good);border-color:#5eead4}
 .price-zero{color:var(--free);font-weight:700}
 .note-small{font-size:12px;color:var(--muted);margin-top:8px}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);background:#fbfcfe}
@@ -269,18 +270,19 @@ code.block{display:block;background:#0f172a;color:#e2e8f0;padding:12px 14px;bord
 
 JS_CATALOG = r"""
 (function(){
-  var input=document.getElementById('q'), psel=document.getElementById('provider'), vsel=document.getElementById('variant');
+  var input=document.getElementById('q'), psel=document.getElementById('provider'), vsel=document.getElementById('variant'), gsel=document.getElementById('group');
   var table=document.getElementById('catalog'); if(!table) return;
   var tbody=table.querySelector('tbody'), count=document.getElementById('count');
   var rows=Array.prototype.slice.call(tbody.rows);
   function apply(){
-    var q=(input&&input.value||'').trim().toLowerCase(), p=psel?psel.value:'', v=vsel?vsel.value:'';
+    var q=(input&&input.value||'').trim().toLowerCase(), p=psel?psel.value:'', v=vsel?vsel.value:'', g=gsel?gsel.value:'';
     var shown=0;
     rows.forEach(function(r){
       var ok=true;
       if(q && r.dataset.search.indexOf(q)===-1) ok=false;
       if(p && r.dataset.provider!==p) ok=false;
       if(v && r.dataset.variant!==v) ok=false;
+      if(g && r.dataset.group!==g) ok=false;
       r.style.display=ok?'':'none'; if(ok) shown++;
     });
     if(count) count.textContent='Showing '+shown.toLocaleString()+' of '+rows.length.toLocaleString();
@@ -288,6 +290,7 @@ JS_CATALOG = r"""
   if(input) input.addEventListener('input',apply);
   if(psel) psel.addEventListener('change',apply);
   if(vsel) vsel.addEventListener('change',apply);
+  if(gsel) gsel.addEventListener('change',apply);
   Array.prototype.forEach.call(table.querySelectorAll('th.sortbtn'),function(th){
     th.addEventListener('click',function(){
       var col=parseInt(th.dataset.col,10), num=th.dataset.type==='num';
@@ -1012,79 +1015,222 @@ Definition: is_free = id ends with ':free' OR $0 input+output with no per-reques
 
 
 # --------------------------------------------------------------------------- #
-# Site 3: GPU rates (placeholder-only)
+# Site 3: GPU cloud rates (live verified public data)
 # --------------------------------------------------------------------------- #
 GPU_SCHEMA_FIELDS = [
-    {"field": "provider", "type": "string", "required": True, "description": "GPU cloud provider name (e.g. an official provider brand)", "status": "schema_only"},
-    {"field": "gpu_model", "type": "string", "required": True, "description": "GPU model / class as listed by the provider", "status": "schema_only"},
-    {"field": "region", "type": "string | null", "required": False, "description": "Region or zone code", "status": "schema_only"},
-    {"field": "billing", "type": "enum(on_demand, reserved, spot, serverless)", "required": True, "description": "Pricing mode", "status": "schema_only"},
-    {"field": "price_per_gpu_hour_usd", "type": "number | null", "required": True, "description": "USD per GPU per hour — NOT COLLECTED YET (null in all placeholder rows)", "status": "not_collected"},
-    {"field": "price_per_hour_usd", "type": "number | null", "required": False, "description": "USD per instance per hour when billed by instance — NOT COLLECTED YET", "status": "not_collected"},
-    {"field": "gpus_per_instance", "type": "integer | null", "required": False, "description": "GPUs per instance for instance-billed rates — NOT COLLECTED YET", "status": "not_collected"},
-    {"field": "source_url", "type": "string | null", "required": True, "description": "Official provider pricing page the rate was read from", "status": "schema_only"},
-    {"field": "fetched_at", "type": "string | null (ISO 8601 UTC)", "required": True, "description": "When the rate was collected — null until collected", "status": "not_collected"},
-    {"field": "status", "type": "enum(not_collected, verified)", "required": True, "description": "Collection state; every row ships as not_collected in Phase 1", "status": "not_collected"},
+    {"field": "provider", "type": "string", "required": True, "description": "GPU cloud provider name", "status": "live"},
+    {"field": "provider_slug", "type": "string", "required": False, "description": "Provider identifier (vastai, runpod, lambda, digitalocean, coreweave)", "status": "live"},
+    {"field": "gpu_model", "type": "string", "required": True, "description": "GPU model as listed by the provider", "status": "live"},
+    {"field": "gpu_family", "type": "string", "required": False, "description": "Normalized GPU family used for cross-provider grouping", "status": "live"},
+    {"field": "vram_gb", "type": "integer | null", "required": False, "description": "GPU memory per GPU in GB", "status": "live"},
+    {"field": "region", "type": "string | null", "required": False, "description": "Region or cloud tier (Secure Cloud / Community Cloud / Global marketplace)", "status": "live"},
+    {"field": "billing", "type": "enum(on_demand, reserved, spot, serverless)", "required": True, "description": "Pricing mode", "status": "live"},
+    {"field": "price_type", "type": "string", "required": False, "description": "Rate basis (lowest_offer, median_offer, secure_cloud_lowest, community_cloud_lowest, secure_cloud_list, on_demand_list, reserved_12mo, spot, on_demand_instance, spot_instance)", "status": "live"},
+    {"field": "plan", "type": "string | null", "required": False, "description": "Instance size plan or memory variant when the provider lists prices by plan (e.g. 8x/4x/2x/1x)", "status": "live"},
+    {"field": "price_per_gpu_hour_usd", "type": "number", "required": True, "description": "USD per GPU per hour as published by the source", "status": "live"},
+    {"field": "price_per_hour_usd", "type": "number | null", "required": False, "description": "USD per instance per hour when the provider bills by instance (per-GPU price = instance price / gpus_per_instance)", "status": "live"},
+    {"field": "gpus_per_instance", "type": "integer | null", "required": False, "description": "GPUs per instance for instance-billed rates", "status": "live"},
+    {"field": "offers_sampled", "type": "integer | null", "required": False, "description": "Number of marketplace offers the min/median was computed over (Vast.ai)", "status": "live"},
+    {"field": "source_url", "type": "string", "required": True, "description": "Official API endpoint or pricing page the rate was read from", "status": "live"},
+    {"field": "source_note", "type": "string", "required": False, "description": "How the value was read (query, column, or derivation)", "status": "live"},
+    {"field": "fetched_at", "type": "string (ISO 8601 UTC)", "required": True, "description": "When the rate was collected", "status": "live"},
+    {"field": "collected_at", "type": "string (ISO 8601 UTC)", "required": False, "description": "Alias of fetched_at for the collection timestamp", "status": "live"},
+    {"field": "status", "type": "enum(verified, not_collected)", "required": True, "description": "Collection state; every row in this dataset is verified from a public source", "status": "live"},
 ]
+
+GPU_PRICE_TYPE_LABELS = {
+    "lowest_offer": "Lowest offer",
+    "median_offer": "Median offer",
+    "secure_cloud_lowest": "Secure Cloud lowest",
+    "community_cloud_lowest": "Community Cloud lowest",
+    "secure_cloud_list": "Secure Cloud list price",
+    "on_demand_list": "On-demand list",
+    "reserved_12mo": "12-month reserved",
+    "spot": "Spot",
+    "on_demand_instance": "On-demand instance",
+    "spot_instance": "Spot instance",
+}
+
+GPU_BILLING_LABELS = {
+    "on_demand": "On-demand",
+    "reserved": "Reserved",
+    "spot": "Spot",
+    "serverless": "Serverless",
+}
+
+GPU_BILLING_BADGE = {
+    "on_demand": "badge open",
+    "reserved": "badge tee",
+    "spot": "badge tiered",
+    "serverless": "badge alias",
+}
+
+GPU_SOURCE_HOST_LABELS = [
+    ("console.vast.ai", "Vast.ai marketplace API"),
+    ("api.runpod.io", "RunPod GraphQL API"),
+    ("www.runpod.io", "runpod.io/pricing"),
+    ("lambda.ai", "lambda.ai/pricing"),
+    ("www.digitalocean.com", "digitalocean.com/pricing"),
+    ("www.coreweave.com", "coreweave.com/pricing"),
+]
+
+
+def fmt_gpu_price(v: Any) -> str:
+    if v is None:
+        return "—"
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return "—"
+    if f >= 1:
+        return f"${f:,.2f}"
+    s = f"{f:.4f}".rstrip("0")
+    if len(s.split(".")[1]) < 2:
+        s = f"{f:.2f}"
+    return f"${s}"
+
+
+def gpu_source_label(url: str) -> str:
+    for host, label in GPU_SOURCE_HOST_LABELS:
+        if host in (url or ""):
+            return label
+    return (url or "").split("://", 1)[-1].split("/", 1)[0] or "source"
 
 
 def build_gpu_site(
     models_doc: dict[str, Any],
+    gpu_doc: dict[str, Any],
     sites_cfg: dict[str, Any],
     sponsors_cfg: dict[str, Any],
     generated_at: str,
 ) -> dict[str, Any]:
     slug = "gpu-rates"
     site = sites_cfg["sites"][slug]
-    placeholder_rows = [
-        {
-            "row_id": "placeholder-1",
-            "provider": "PLACEHOLDER — not collected",
-            "gpu_model": "PLACEHOLDER — not collected",
-            "region": None,
-            "billing": "on_demand",
-            "price_per_gpu_hour_usd": None,
-            "price_per_hour_usd": None,
-            "gpus_per_instance": None,
-            "source_url": None,
-            "fetched_at": None,
-            "status": "not_collected",
-        },
-        {
-            "row_id": "placeholder-2",
-            "provider": "PLACEHOLDER — not collected",
-            "gpu_model": "PLACEHOLDER — not collected",
-            "region": None,
-            "billing": "reserved",
-            "price_per_gpu_hour_usd": None,
-            "price_per_hour_usd": None,
-            "gpus_per_instance": None,
-            "source_url": None,
-            "fetched_at": None,
-            "status": "not_collected",
-        },
-        {
-            "row_id": "placeholder-3",
-            "provider": "PLACEHOLDER — not collected",
-            "gpu_model": "PLACEHOLDER — not collected",
-            "region": None,
-            "billing": "spot",
-            "price_per_gpu_hour_usd": None,
-            "price_per_hour_usd": None,
-            "gpus_per_instance": None,
-            "source_url": None,
-            "fetched_at": None,
-            "status": "not_collected",
-        },
-    ]
+    rates = list(gpu_doc.get("rates") or [])
+    status_doc = gpu_doc.get("status") or {}
+    sources = list(gpu_doc.get("sources") or [])
+    unavailable = list(gpu_doc.get("unavailable") or [])
+    collected_at = gpu_doc.get("generated_at") or generated_at
+    fetched_at = models_doc["generated_at"]
+
+    rates.sort(key=lambda r: (r.get("price_per_gpu_hour_usd") if r.get("price_per_gpu_hour_usd") is not None else 1e9, r["provider"], r["gpu_model"]))
+    providers_sorted = sorted({r["provider"] for r in rates})
+    provider_slugs = sorted({r.get("provider_slug", "") for r in rates})
+    families_sorted = sorted({r.get("gpu_family") or r["gpu_model"] for r in rates})
+    prices = [float(r["price_per_gpu_hour_usd"]) for r in rates if r.get("price_per_gpu_hour_usd") is not None]
+    min_price = min(prices) if prices else None
+    verified_sources = [s for s in sources if s.get("status") == "verified"]
+    unavailable_sources = [s for s in sources if s.get("status") != "verified"]
+
+    # ---- main rate table rows -------------------------------------------------
+    rate_rows = []
+    for r in rates:
+        family = r.get("gpu_family") or r["gpu_model"]
+        price = r.get("price_per_gpu_hour_usd")
+        inst_price = r.get("price_per_hour_usd")
+        billing = r.get("billing") or "on_demand"
+        label = GPU_PRICE_TYPE_LABELS.get(r.get("price_type") or "", r.get("price_type") or "")
+        if r.get("plan"):
+            label += f" · {r['plan']}"
+        if r.get("offers_sampled"):
+            label += f" (n={int(r['offers_sampled'])})"
+        if r.get("gpus_per_instance"):
+            label += f" · {int(r['gpus_per_instance'])}-GPU instance"
+        src_url = r.get("source_url") or ""
+        src_label = gpu_source_label(src_url)
+        search = " ".join(
+            str(x) for x in [
+                r["gpu_model"], family, r["provider"], r.get("price_type"), r.get("plan") or "",
+                r.get("region") or "", src_label, billing,
+            ]
+        ).lower()
+        rate_rows.append(
+            f"""<tr data-search="{esc(search)}" data-provider="{esc(r.get('provider_slug') or '')}" data-variant="{esc(billing)}" data-group="{esc(family)}">
+<td><span class="model-name">{esc(r['gpu_model'])}</span><span class="model-id">{esc(family)}{(' · ' + esc(r['region'])) if r.get('region') else ''}</span></td>
+<td class="num" data-v="{r.get('vram_gb') if r.get('vram_gb') is not None else -1}">{fmt_int(r.get('vram_gb')) if r.get('vram_gb') is not None else '—'}</td>
+<td>{esc(r['provider'])}</td>
+<td><span class="{GPU_BILLING_BADGE.get(billing, 'badge')}">{esc(GPU_BILLING_LABELS.get(billing, billing))}</span></td>
+<td style="font-size:12.5px">{esc(label)}</td>
+<td class="num" data-v="{price if price is not None else -1}"><strong>{fmt_gpu_price(price)}</strong></td>
+<td class="num" data-v="{inst_price if inst_price is not None else -1}">{fmt_gpu_price(inst_price)}</td>
+<td style="font-size:12.5px"><a href="{esc(src_url)}" target="_blank" rel="noopener" title="{esc(r.get('source_note') or src_url)}">{esc(src_label)} ↗</a></td>
+<td style="font-size:12px;white-space:nowrap">{esc(fmt_time(r.get('fetched_at') or r.get('collected_at')))}</td>
+</tr>"""
+        )
+
+    prov_opts = "".join(
+        f'<option value="{esc(slug_)}">{esc(name)} ({sum(1 for r in rates if r.get("provider_slug") == slug_)})</option>'
+        for slug_, name in sorted({(r.get("provider_slug") or "", r["provider"]) for r in rates})
+    )
+    group_opts = "".join(
+        f'<option value="{esc(fam)}">{esc(fam)} ({sum(1 for r in rates if (r.get("gpu_family") or r["gpu_model"]) == fam)})</option>'
+        for fam in families_sorted
+    )
+
+    # ---- Vast.ai marketplace snapshot ----------------------------------------
+    vast_groups: dict[str, dict[str, Any]] = {}
+    for r in rates:
+        if r.get("provider_slug") != "vastai":
+            continue
+        g = vast_groups.setdefault(r["gpu_model"], {"vram_gb": r.get("vram_gb"), "n": r.get("offers_sampled")})
+        if r.get("price_type") == "lowest_offer":
+            g["lowest"] = r.get("price_per_gpu_hour_usd")
+        elif r.get("price_type") == "median_offer":
+            g["median"] = r.get("price_per_gpu_hour_usd")
+    vast_rows_html = "".join(
+        f"<tr><td><span class='model-name'>{esc(name)}</span></td>"
+        f"<td class='num'>{fmt_int(v.get('vram_gb')) if v.get('vram_gb') is not None else '—'}</td>"
+        f"<td class='num'>{fmt_int(v.get('n')) if v.get('n') is not None else '—'}</td>"
+        f"<td class='num'>{fmt_gpu_price(v.get('lowest'))}</td>"
+        f"<td class='num'>{fmt_gpu_price(v.get('median'))}</td></tr>"
+        for name, v in sorted(vast_groups.items(), key=lambda kv: (kv[1].get("lowest") or 1e9))
+    )
+
+    # ---- Source / coverage table ---------------------------------------------
+    source_rows_html = []
+    for s in sources:
+        ok = s.get("status") == "verified"
+        errors = s.get("errors") or []
+        note = s.get("method") or ""
+        if s.get("error"):
+            note += f" · error: {s['error']}"
+        elif errors:
+            note += " · partial errors: " + "; ".join(str(e) for e in errors[:2])
+        badges = '<span class="badge live">verified</span>' if ok else '<span class="badge tiered">unavailable</span>'
+        src_url = s.get("source_url") or ""
+        api_url = s.get("api_url")
+        link_html = f'<a href="{esc(src_url)}" target="_blank" rel="noopener">{esc(gpu_source_label(src_url))} ↗</a>'
+        if api_url and api_url != src_url:
+            link_html += f'<br><a href="{esc(api_url)}" target="_blank" rel="noopener">GraphQL API ↗</a>'
+        source_rows_html.append(
+            f"<tr><td><strong>{esc(s.get('provider') or s.get('id') or '')}</strong></td>"
+            f"<td>{badges}</td>"
+            f"<td class='num'>{fmt_int(s.get('records'))}</td>"
+            f"<td style='font-size:12.5px'>{link_html}</td>"
+            f"<td style='font-size:12.5px'>{esc(note)}</td>"
+            f"<td style='font-size:12px;white-space:nowrap'>{esc(fmt_time(s.get('fetched_at')))}</td></tr>"
+        )
+    if unavailable:
+        unavailable_html = (
+            '<div class="callout warn" style="margin-top:12px"><strong>Unavailable sources (no data filled in):</strong> '
+            + "; ".join(f"{esc(u.get('provider'))} — {esc(u.get('reason'))}" for u in unavailable)
+            + "</div>"
+        )
+    else:
+        unavailable_html = (
+            '<div class="callout ok" style="margin-top:12px"><strong>Unavailable sources:</strong> none — '
+            f'all {len(sources)} public sources responded and every row is verified.</div>'
+        )
+
+    # ---- source links for the live banner ------------------------------------
+    banner_source_links = " · ".join(
+        f'<a href="{esc(s.get("source_url") or "")}" target="_blank" rel="noopener">{esc(s.get("provider") or s.get("id"))}</a>'
+        for s in sources
+    )
 
     schema_rows = "".join(
-        f"<tr><td><code>{esc(f['field'])}</code></td><td style='font-size:12.5px'>{esc(f['type'])}</td><td>{'yes' if f['required'] else 'no'}</td><td style='font-size:12.5px'>{esc(f['description'])}</td><td><span class='badge {'tiered' if f['status']=='not_collected' else 'alias'}'>{esc(f['status'])}</span></td></tr>"
+        f"<tr><td><code>{esc(f['field'])}</code></td><td style='font-size:12.5px'>{esc(f['type'])}</td><td>{'yes' if f['required'] else 'no'}</td><td style='font-size:12.5px'>{esc(f['description'])}</td><td><span class='badge live'>{esc(f['status'])}</span></td></tr>"
         for f in GPU_SCHEMA_FIELDS
-    )
-    ph_rows_html = "".join(
-        f"<tr class='gpu-row'><td>{esc(r['row_id'])}</td><td>{esc(r['provider'])}</td><td>{esc(r['gpu_model'])}</td><td>{esc(r['billing'])}</td><td class='num'>not collected</td><td class='num'>not collected</td><td class='num'>—</td><td>{esc(r['status'])}</td></tr>"
-        for r in placeholder_rows
     )
 
     # Real inference pricing snapshot for cross-link value
@@ -1107,45 +1253,102 @@ def build_gpu_site(
     )
     llm_url = site_href(sites_cfg, "llm-pricing")
     free_url = site_href(sites_cfg, "free-tiers")
-    fetched_at = models_doc["generated_at"]
 
     body = f"""
 <div class="hero">
-  <p class="eyebrow">Site 3 of 3 · GPU Cloud &amp; Inference Rates</p>
+  <p class="eyebrow">Site 3 of 3 · GPU Cloud Rates · LIVE DATA</p>
   <h1>GPU Cloud &amp; Inference Rate Comparison</h1>
   <p class="lede">{esc(site["tagline"])}</p>
-</div>
-
-<div class="banner-xl">
-  <span class="tag">Placeholder — not collected</span>
-  <h2>No GPU rates have been collected yet</h2>
-  <p>This Phase 1 page shows the layout and data schema only. Every GPU price field below is <code>null</code> / "not collected" — nothing on this page is a real quote or an estimate. Real token inference prices <em>are</em> available and live on the <a href="{esc(llm_url)}">LLM Pricing</a> site.</p>
+  <div class="callout ok" id="live-data" style="margin:14px 0 6px">
+    <strong><span class="badge live">LIVE DATA</span> Verified GPU cloud rates — collected {esc(fmt_time(collected_at))}</strong><br>
+    Sources: {banner_source_links}. Every price row below is read from one of these public APIs or official pricing pages and carries its own <code>source_url</code> and collection timestamp. No price is estimated or synthesized; unavailable sources are never filled in with guesses.
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="v">{fmt_int(len(rates))}</div><div class="l">verified rate rows</div></div>
+    <div class="stat"><div class="v">{fmt_int(len(providers_sorted))}</div><div class="l">GPU cloud providers</div></div>
+    <div class="stat"><div class="v">{fmt_int(len(families_sorted))}</div><div class="l">GPU models covered</div></div>
+    <div class="stat"><div class="v">{fmt_int(len(verified_sources))}/{fmt_int(len(sources))}</div><div class="l">sources verified</div></div>
+    <div class="stat"><div class="v">{fmt_gpu_price(min_price)}</div><div class="l">lowest observed $/GPU-hr</div></div>
+    <div class="stat"><div class="v">{fmt_int(len(unavailable))}</div><div class="l">unavailable sources</div></div>
+  </div>
+  <p class="meta-line">Collected {esc(fmt_time(collected_at))} · USD per GPU-hour (instance-billed rows also show $/instance-hr) · <a href="data.json">data.json</a> · <a href="llms.txt">llms.txt</a> · <a href="index.md">index.md</a></p>
 </div>
 
 {top_slot}
 
 {hosting_slot}
 
-<div class="stats">
-  <div class="stat"><div class="v">0</div><div class="l">GPU rates collected</div></div>
-  <div class="stat"><div class="v">0</div><div class="l">GPU providers collected</div></div>
-  <div class="stat"><div class="v">{len(GPU_SCHEMA_FIELDS)}</div><div class="l">schema fields defined</div></div>
-  <div class="stat"><div class="v" style="font-size:18px">not_collected</div><div class="l">collection status (Phase 1)</div></div>
-  <div class="stat"><div class="v">{fmt_int(models_doc['stats']['canonical_models'])}</div><div class="l">real LLM token prices available</div></div>
-</div>
-
-<section>
-  <div class="sec-head"><div><h2>GPU rate comparison — layout preview (placeholder rows)</h2><p class="sub">These rows illustrate the table columns. They are not offers from any provider and contain no prices.</p></div></div>
-  <div class="table-card"><div class="table-scroll">
-    <table>
-      <thead><tr><th>Row</th><th>Provider</th><th>GPU model</th><th>Billing</th><th class="num">$/GPU-hr</th><th class="num">$/instance-hr</th><th class="num">Updated</th><th>Status</th></tr></thead>
-      <tbody>{ph_rows_html}</tbody>
-    </table>
-  </div></div>
-  <p class="note-small">When a collector is added (Phase 2), each row must carry <code>source_url</code>, <code>fetched_at</code>, and <code>status: "verified"</code>. Rows without a verified source stay <code>not_collected</code> and are never filled with guesses.</p>
+<section id="rates">
+  <div class="sec-head"><div><h2>GPU rate comparison ({fmt_int(len(rates))} verified rows)</h2><p class="sub">Filter by provider, billing type or GPU model, and click a column heading to sort. Sorted by $/GPU-hr ascending by default. Source links open the exact API endpoint or official pricing page.</p></div></div>
+  <div class="table-card">
+    <div class="toolbar">
+      <input id="q" type="search" placeholder="Search GPU, provider, plan, region…" aria-label="Search GPU rates">
+      <select id="provider" aria-label="Filter by provider"><option value="">All providers</option>{prov_opts}</select>
+      <select id="variant" aria-label="Filter by billing type">
+        <option value="">All billing types</option>
+        <option value="on_demand">On-demand</option>
+        <option value="reserved">Reserved</option>
+        <option value="spot">Spot</option>
+      </select>
+      <select id="group" aria-label="Filter by GPU model"><option value="">All GPUs</option>{group_opts}</select>
+      <span class="count" id="count">Showing {fmt_int(len(rates))} of {fmt_int(len(rates))}</span>
+    </div>
+    <div class="table-scroll">
+      <table id="catalog">
+        <thead><tr>
+          <th class="sortbtn" data-col="0" data-type="str">GPU model</th>
+          <th class="num sortbtn" data-col="1" data-type="num">VRAM GB</th>
+          <th class="sortbtn" data-col="2" data-type="str">Provider</th>
+          <th class="sortbtn" data-col="3" data-type="str">Billing</th>
+          <th class="sortbtn" data-col="4" data-type="str">Rate type / plan</th>
+          <th class="num sortbtn" data-col="5" data-type="num">$/GPU-hr</th>
+          <th class="num sortbtn" data-col="6" data-type="num">$/instance-hr</th>
+          <th>Source</th>
+          <th>Collected (UTC)</th>
+        </tr></thead>
+        <tbody>{''.join(rate_rows)}</tbody>
+      </table>
+    </div>
+  </div>
+  <p class="note-small">Vast.ai rows are <strong>lowest</strong> and <strong>median</strong> per-GPU hourly rates over the on-demand offers returned by its public marketplace API (up to 64 offers per query; n = offers sampled), computed as <code>dph_total ÷ num_gpus</code>. RunPod rows are its public GraphQL <code>lowestPrice</code> on-demand rates for 1 GPU (Secure Cloud / Community Cloud), with the official pricing page JSON-LD list price used when GraphQL has no availability. Lambda rows are official self-serve list prices per GPU-hour by instance plan (8x/4x/2x/1x, excl. tax). DigitalOcean rows are official per-GPU-hour prices (on-demand, 12-month reserved, spot). CoreWeave rows divide the published instance $/hour by the GPU count per instance (per-GPU = instance ÷ GPUs). All rows: <code>status: "verified"</code>.</p>
 </section>
 
 {inline_slot}
+
+<section id="vast-snapshot">
+  <div class="sec-head"><div><h2>Vast.ai marketplace snapshot</h2><p class="sub">On-demand marketplace offers per GPU model at collection time (public API, verified + rentable + unrented offers). Lowest and median $/GPU-hour over the offers returned.</p></div></div>
+  <div class="table-card"><div class="table-scroll">
+    <table>
+      <thead><tr><th>GPU model</th><th class="num">VRAM GB</th><th class="num">Offers sampled</th><th class="num">Lowest $/GPU-hr</th><th class="num">Median $/GPU-hr</th></tr></thead>
+      <tbody>{vast_rows_html}</tbody>
+    </table>
+  </div></div>
+</section>
+
+<section id="sources">
+  <div class="sec-head"><div><h2>Sources &amp; collection status</h2><p class="sub">Public endpoints and official pricing pages called on {esc(fmt_time(collected_at))}. A source that cannot be fetched is listed as unavailable and its rows are omitted — never filled with guesses.</p></div></div>
+  <div class="table-card"><div class="table-scroll">
+    <table>
+      <thead><tr><th>Provider</th><th>Status</th><th class="num">Records</th><th>Source</th><th>Method / note</th><th>Collected</th></tr></thead>
+      <tbody>{''.join(source_rows_html)}</tbody>
+    </table>
+  </div></div>
+  {unavailable_html}
+</section>
+
+<section>
+  <div class="sec-head"><div><h2>Methodology &amp; limitations</h2></div></div>
+  <div class="card">
+    <ul style="margin:0;padding-left:20px;font-size:14px;color:#334155">
+      <li><strong>Vast.ai</strong> is a marketplace: its numbers are the lowest and median of live host offers (verified, rentable, unrented) returned by the public API, not a provider list price. Availability and prices fluctuate continuously.</li>
+      <li><strong>RunPod</strong> values come from the public GraphQL <code>gpuTypes.lowestPrice</code> field for a 1-GPU on-demand pod in Secure Cloud or Community Cloud; the pricing page JSON-LD list price fills Secure Cloud GPUs that had no live availability at collection time.</li>
+      <li><strong>Lambda</strong> prices are self-serve on-demand list prices per GPU-hour for the 8x / 4x / 2x / 1x instance plans shown on lambda.ai/pricing, excluding applicable tax.</li>
+      <li><strong>DigitalOcean</strong> GPU Droplets prices are official per-GPU-hour prices for on-demand, 12-month reserved, and spot plans.</li>
+      <li><strong>CoreWeave</strong> publishes instance prices; per-GPU rates are the published $/hour divided by the GPU count per instance (GB200/GB300 NVL72 list 4 GPUs per instance).</li>
+      <li>Every row includes <code>source_url</code>, <code>source_note</code>, <code>fetched_at</code> / <code>collected_at</code> and <code>status: "verified"</code>. No price is estimated.</li>
+    </ul>
+  </div>
+</section>
 
 <section>
   <div class="sec-head"><div><h2>Rate record schema (data.json → rates[])</h2><p class="sub">Fields shipped in <code>sites/gpu-rates/data.json</code> and the unified schema <code>api/schema.json</code> ($defs.GpuRateRecord).</p></div></div>
@@ -1158,7 +1361,7 @@ def build_gpu_site(
 </section>
 
 <section>
-  <div class="sec-head"><div><h2>Real data available today: token inference pricing</h2><p class="sub">Inference is often compared per token rather than per GPU-hour. These are live OpenRouter list prices fetched {esc(fmt_time(fetched_at))}.</p></div></div>
+  <div class="sec-head"><div><h2>Token inference pricing (for comparison)</h2><p class="sub">Inference is often compared per token rather than per GPU-hour. These are live OpenRouter list prices fetched {esc(fmt_time(fetched_at))}.</p></div></div>
   <div class="table-card"><div class="table-scroll">
     <table>
       <thead><tr><th>Model</th><th class="num">Input $/1M</th><th class="num">Output $/1M</th><th class="num">Context</th></tr></thead>
@@ -1168,21 +1371,9 @@ def build_gpu_site(
   <p class="note-small"><a href="{esc(llm_url)}">See all {fmt_int(models_doc['stats']['canonical_models'])} models on LLM Pricing →</a> · <a href="{esc(free_url)}">Free tiers →</a></p>
 </section>
 
-<section>
-  <div class="sec-head"><div><h2>Phase 2 collection plan</h2></div></div>
-  <div class="card">
-    <ol style="margin:0;padding-left:20px;font-size:14px;color:#334155">
-      <li>Pick official public pricing pages/APIs for each GPU cloud provider (record the URL per row).</li>
-      <li>Store one record per provider × GPU × region × billing mode with <code>source_url</code> and <code>fetched_at</code>.</li>
-      <li>Run the same diff-log pipeline used for LLM prices so rate changes appear as a change log.</li>
-      <li>Only mark <code>status: "verified"</code> when the rate was read from the official source; otherwise keep <code>not_collected</code>.</li>
-    </ol>
-  </div>
-</section>
-
 {network_section(sites_cfg, exclude=slug)}
 
-{agents_section(sites_cfg, slug, "This site is the GPU cloud rate comparison (Phase 1 placeholder — no GPU prices collected).")}
+{agents_section(sites_cfg, slug, "This site is the GPU cloud rate comparison: verified per-GPU-hour prices with source_url and collection timestamps.")}
 """
     page = page_shell(
         sites_cfg=sites_cfg,
@@ -1190,59 +1381,111 @@ def build_gpu_site(
         title=site["title"],
         description=site["description"],
         body=body,
-        extra_footer="GPU rates: NOT COLLECTED (placeholder-only Phase 1 layout). Token pricing shown for reference from the OpenRouter Models API.",
+        extra_footer=f"GPU rates: LIVE DATA collected {esc(fmt_time(collected_at))} from official public APIs and pricing pages ({esc(', '.join(providers_sorted))}). Every row carries source_url + fetched_at; no estimates.",
+        include_catalog_js=True,
     )
 
-    index_md = f"""# {site['title']}
+    # Markdown version
+    md_lines = [
+        f"# {site['title']}",
+        "",
+        f"> {site['tagline']}",
+        "",
+        f"**STATUS: LIVE DATA** — collected {collected_at} from {len(verified_sources)}/{len(sources)} verified public sources.",
+        "",
+        "## Summary",
+        f"- Verified rate rows: {len(rates)}",
+        f"- GPU cloud providers: {len(providers_sorted)} ({', '.join(providers_sorted)})",
+        f"- GPU models covered: {len(families_sorted)}",
+        f"- Sources verified: {len(verified_sources)} of {len(sources)}",
+        f"- Unavailable sources: {len(unavailable)}",
+        f"- Lowest observed $/GPU-hr: {fmt_gpu_price(min_price)}",
+        f"- Unit: {gpu_doc.get('unit')}",
+        "",
+        "## Verified GPU rates (sorted by $/GPU-hr)",
+        "",
+        "| GPU model | VRAM GB | Provider | Billing | Rate type / plan | $/GPU-hr | $/instance-hr | Source | Collected |",
+        "| --- | ---: | --- | --- | --- | ---: | ---: | --- | --- |",
+    ]
+    for r in rates:
+        label = GPU_PRICE_TYPE_LABELS.get(r.get("price_type") or "", r.get("price_type") or "")
+        if r.get("plan"):
+            label += f" · {r['plan']}"
+        if r.get("offers_sampled"):
+            label += f" (n={int(r['offers_sampled'])})"
+        if r.get("gpus_per_instance"):
+            label += f" · {int(r['gpus_per_instance'])}-GPU instance"
+        md_lines.append(
+            f"| {r['gpu_model']} | {r.get('vram_gb') if r.get('vram_gb') is not None else '—'} | {r['provider']} | {GPU_BILLING_LABELS.get(r.get('billing'), r.get('billing'))} | {label} | {fmt_gpu_price(r.get('price_per_gpu_hour_usd'))} | {fmt_gpu_price(r.get('price_per_hour_usd'))} | {r.get('source_url')} | {r.get('fetched_at')} |"
+        )
+    md_lines += [
+        "",
+        "## Sources & collection status",
+        "",
+        "| Provider | Status | Records | Source | Method | Collected |",
+        "| --- | --- | ---: | --- | --- | --- |",
+    ]
+    for s in sources:
+        md_lines.append(
+            f"| {s.get('provider')} | {s.get('status')} | {s.get('records', 0)} | {s.get('source_url')} | {s.get('method')} | {s.get('fetched_at')} |"
+        )
+    md_lines += ["", f"Unavailable sources: {', '.join(u['provider'] for u in unavailable) if unavailable else 'none'}", ""]
+    md_lines += [
+        "## Files",
+        "",
+        f"- data.json: {site_public_url(sites_cfg, slug)}data.json",
+        f"- llms.txt: {site_public_url(sites_cfg, slug)}llms.txt",
+        f"- HTML: {site_public_url(sites_cfg, slug)}index.html",
+        "",
+        "## Network",
+        "",
+    ]
+    for item in network_links(sites_cfg, exclude=slug):
+        md_lines.append(f"- [{item['title']}]({item['url']}) — {item['description']}")
+    md_lines += ["", "## Sponsor disclosure", "", sponsors_cfg.get("disclosure", ""), ""]
+    index_md = "\n".join(md_lines)
 
-> {site['tagline']}
-
-**STATUS: PLACEHOLDER — NO GPU RATES COLLECTED.** Every GPU price field is `null` / `not_collected`. This page shows layout and schema only. Do not treat anything here as a quote.
-
-## Collection status
-- GPU rates collected: 0
-- GPU providers collected: 0
-- Collection status: `not_collected`
-- Schema fields defined: {len(GPU_SCHEMA_FIELDS)}
-
-## Schema preview (data.json → rates[])
-| Field | Type | Required | Status |
-| --- | --- | --- | --- |
-""" + "\n".join(
-        f"| `{f['field']}` | {f['type']} | {'yes' if f['required'] else 'no'} | {f['status']} |" for f in GPU_SCHEMA_FIELDS
-    ) + f"""
-
-## Real data available today
-- LLM token pricing (live): {site_public_url(sites_cfg, 'llm-pricing')}index.html — {models_doc['stats']['canonical_models']} canonical models, fetched {fetched_at}
-- Free tiers: {site_public_url(sites_cfg, 'free-tiers')}index.html
-
-## Files
-- data.json: {site_public_url(sites_cfg, slug)}data.json
-- llms.txt: {site_public_url(sites_cfg, slug)}llms.txt
-- HTML: {site_public_url(sites_cfg, slug)}index.html
-
-## Sponsor disclosure
-{sponsors_cfg.get('disclosure', '')}
-"""
+    # Cheapest row per GPU family for llms.txt
+    cheapest_by_family: dict[str, dict[str, Any]] = {}
+    for r in rates:
+        fam = r.get("gpu_family") or r["gpu_model"]
+        cur = cheapest_by_family.get(fam)
+        if cur is None or (r.get("price_per_gpu_hour_usd") or 1e9) < (cur.get("price_per_gpu_hour_usd") or 1e9):
+            cheapest_by_family[fam] = r
 
     llms = f"""# {site['title']}
 > {site['tagline']}
 
-STATUS: PLACEHOLDER / NOT_COLLECTED. GPU cloud and inference GPU rates have NOT been collected yet.
-Do not cite any number from this site as a GPU price — there are none. All GPU price fields are null.
-
+STATUS: LIVE DATA — collected {collected_at} (UTC) from {len(verified_sources)}/{len(sources)} verified public sources.
 Canonical: {site_public_url(sites_cfg, slug)}
-Generated: {generated_at}
-Collection status: not_collected · rates collected: 0 · providers collected: 0
+Unit: USD per GPU per hour (price_per_gpu_hour_usd); price_per_hour_usd is the full-instance hourly price when instance-billed.
+Every row has source_url, fetched_at/collected_at, and status="verified". No price is estimated.
+
+## Key facts
+- Verified rate rows: {len(rates)}
+- Providers: {len(providers_sorted)} ({', '.join(providers_sorted)})
+- GPU models covered: {len(families_sorted)}
+- Sources verified: {len(verified_sources)} of {len(sources)} · unavailable: {len(unavailable)}
+- Lowest observed $/GPU-hr: {fmt_gpu_price(min_price)}
+- Collection timestamp: {collected_at}
+
+## Sources
+""" + "\n".join(
+        f"- {s.get('provider')}: {s.get('status')} — {s.get('source_url')} ({s.get('records', 0)} rows) — {s.get('method')}"
+        for s in sources
+    ) + f"""
+- Unavailable: {', '.join(u['provider'] for u in unavailable) if unavailable else 'none'}
+
+## Cheapest verified rate per GPU model
+""" + "\n".join(
+        f"- {fam}: {fmt_gpu_price(r.get('price_per_gpu_hour_usd'))}/GPU-hr — {r['provider']} ({GPU_BILLING_LABELS.get(r.get('billing'), r.get('billing'))}, {GPU_PRICE_TYPE_LABELS.get(r.get('price_type') or '', r.get('price_type') or '')}) — {r.get('source_url')}"
+        for fam, r in sorted(cheapest_by_family.items(), key=lambda kv: (kv[1].get("price_per_gpu_hour_usd") or 1e9))
+    ) + f"""
 
 ## Machine-readable files
-- [data.json]({site_public_url(sites_cfg, slug)}data.json): status, placeholder_rows (prices null), rate_record_schema, related real token data
+- [data.json]({site_public_url(sites_cfg, slug)}data.json): status, sources, providers, unavailable, rates[] (all columns), schema_fields, related token pricing, network, sponsor state
 - [index.md]({site_public_url(sites_cfg, slug)}index.md) · [index.html]({site_public_url(sites_cfg, slug)}index.html)
-- Unified schema: api/schema.json ($defs.GpuRateRecord)
-
-## Real data available today
-- LLM token pricing index: {site_public_url(sites_cfg, 'llm-pricing')}data.json ({models_doc['stats']['canonical_models']} canonical models, fetched {fetched_at})
-- Free tiers index: {site_public_url(sites_cfg, 'free-tiers')}data.json
+- Global dataset: data/gpu_rates.json · unified schema: api/schema.json ($defs.GpuRateRecord)
 
 ## Network sites
 """
@@ -1256,16 +1499,17 @@ Collection status: not_collected · rates collected: 0 · providers collected: 0
         "description": site["description"],
         "canonical_url": site_public_url(sites_cfg, slug),
         "generated_at": generated_at,
-        "status": {
-            "collection_status": "not_collected",
-            "rates_collected": 0,
-            "providers_collected": 0,
-            "note": "Phase 1 ships layout + schema only. No GPU cloud rates were fetched. All price fields are null; do not present placeholders as quotes.",
-        },
+        "collected_at": collected_at,
+        "currency": "USD",
+        "unit": gpu_doc.get("unit"),
+        "status": status_doc,
+        "sources": sources,
+        "providers": gpu_doc.get("providers") or [],
+        "unavailable": unavailable,
+        "gpu_families": families_sorted,
         "schema_version_gpu_record": "1.0",
         "schema_fields": GPU_SCHEMA_FIELDS,
-        "rates": [],
-        "placeholder_rows": placeholder_rows,
+        "rates": rates,
         "related": {
             "inference_token_pricing": site_href(sites_cfg, "llm-pricing"),
             "inference_token_pricing_data": site_public_url(sites_cfg, "llm-pricing") + "data.json",
@@ -1282,7 +1526,7 @@ Collection status: not_collected · rates collected: 0 · providers collected: 0
     (site_dir / "index.md").write_text(index_md, encoding="utf-8")
     (site_dir / "llms.txt").write_text(llms, encoding="utf-8")
     (site_dir / "data.json").write_text(json.dumps(data_json, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    return {"site": slug, "rates_collected": 0, "html_bytes": len(page.encode("utf-8"))}
+    return {"site": slug, "rates_collected": len(rates), "providers": len(providers_sorted), "html_bytes": len(page.encode("utf-8"))}
 
 
 # --------------------------------------------------------------------------- #
@@ -1346,6 +1590,7 @@ def write_redirects(sites_cfg: dict[str, Any], sponsors_cfg: dict[str, Any]) -> 
 def write_network_index(
     models_doc: dict[str, Any],
     free_doc: dict[str, Any],
+    gpu_doc: dict[str, Any],
     diff_log: dict[str, Any],
     endpoints_doc: dict[str, Any],
     sites_cfg: dict[str, Any],
@@ -1372,7 +1617,12 @@ def write_network_index(
         elif slug == "free-tiers":
             entry["stats"] = free_doc["stats"]
         elif slug == "gpu-rates":
-            entry["stats"] = {"rates_collected": 0, "collection_status": "not_collected"}
+            gpu_status = dict(gpu_doc.get("status") or {})
+            gpu_status["collection_status"] = "live" if gpu_doc.get("rates") else gpu_status.get("collection_status", "unavailable")
+            entry["stats"] = gpu_status
+            entry["collected_at"] = gpu_doc.get("generated_at")
+            entry["sources_verified"] = sum(1 for s in (gpu_doc.get("sources") or []) if s.get("status") == "verified")
+            entry["providers"] = [p.get("name") for p in (gpu_doc.get("providers") or []) if p.get("status") == "verified"]
         sites[slug] = entry
 
     prefix = f"{site_base_url(sites_cfg)}/" if site_base_url(sites_cfg) else "/"
@@ -1401,6 +1651,7 @@ def write_network_index(
             "data_files": {
                 "models": prefix + "data/models.json",
                 "free_tiers": prefix + "data/free_tiers.json",
+                "gpu_rates": prefix + "data/gpu_rates.json",
                 "diff_log": prefix + "data/diff_log.json",
                 "endpoints": prefix + "data/endpoints.json",
             },
@@ -1424,6 +1675,7 @@ def write_network_index(
 def build_hub(
     models_doc: dict[str, Any],
     free_doc: dict[str, Any],
+    gpu_doc: dict[str, Any],
     diff_log: dict[str, Any],
     endpoints_doc: dict[str, Any],
     sites_cfg: dict[str, Any],
@@ -1439,6 +1691,11 @@ def build_hub(
     entries = diff_log.get("entries", [])
     endpoints_cached = len(endpoints_doc.get("models") or {})
     free_canonical = free_stats.get("free_canonical_models", 0)
+    gpu_rates = gpu_doc.get("rates") or []
+    gpu_status = gpu_doc.get("status") or {}
+    gpu_collected_at = gpu_doc.get("generated_at")
+    gpu_providers = len({r["provider"] for r in gpu_rates})
+    gpu_models = len({r.get("gpu_family") or r["gpu_model"] for r in gpu_rates})
     site_links = {slug: site_public_url(sites_cfg, slug) for slug in SITE_ORDER}
     active_slots = [
         s for s in sponsors_cfg.get("slots", []) if s.get("active", sponsors_cfg.get("default_active", False))
@@ -1455,8 +1712,8 @@ def build_hub(
         site = sites_cfg["sites"][slug]
         rel = f"sites/{slug}/"
         if slug == "gpu-rates":
-            extra_badge = '<span class="badge tiered">PLACEHOLDER — NOT COLLECTED</span>'
-            stat_line = f"GPU rates collected: 0 · schema fields: {len(GPU_SCHEMA_FIELDS)}"
+            extra_badge = '<span class="badge live">LIVE DATA</span>'
+            stat_line = f"{fmt_int(len(gpu_rates))} verified rates · {fmt_int(gpu_providers)} providers · {fmt_int(gpu_models)} GPUs · collected {fmt_time(gpu_collected_at)}"
         elif slug == "free-tiers":
             extra_badge = f'<span class="badge free">{fmt_int(stats["free_entries"])} free entries</span>'
             stat_line = f"{fmt_int(free_canonical)} canonical free models · {fmt_int(free_stats.get('providers_with_free_models', 0))} providers"
@@ -1482,6 +1739,7 @@ def build_hub(
         ("mcp/example_responses.json", "MCP example responses", "Real tool outputs; the active-sponsor case is marked EXAMPLE."),
         ("data/models.json", "Global model dataset", "All normalized model prices (USD per 1M tokens)."),
         ("data/free_tiers.json", "Free-tier dataset", "Free entries + OpenRouter free-variant rate-limit policy."),
+        ("data/gpu_rates.json", "GPU cloud rates dataset", "Verified GPU hourly rates with source_url + collected_at per row."),
         ("data/diff_log.json", "Price change log", "Baseline snapshot + per-run diffs (every 6 hours)."),
         ("data/endpoints.json", "Provider endpoints cache", "Real per-provider prices for featured models."),
     ]
@@ -1501,6 +1759,7 @@ def build_hub(
     <div class="stat"><div class="v">{fmt_int(stats['canonical_models'])}</div><div class="l">canonical LLM models (entries: {fmt_int(stats['api_entries_total'])})</div></div>
     <div class="stat"><div class="v">{fmt_int(stats['providers'])}</div><div class="l">providers</div></div>
     <div class="stat"><div class="v">{fmt_int(free_canonical)}</div><div class="l">free models ($0 in/out)</div></div>
+    <div class="stat"><div class="v">{fmt_int(len(gpu_rates))}</div><div class="l">verified GPU cloud rates</div></div>
     <div class="stat"><div class="v">{fmt_int(endpoints_cached)}</div><div class="l">models with cached provider endpoints</div></div>
     <div class="stat"><div class="v">{fmt_int(len(entries))}</div><div class="l">diff-log runs recorded</div></div>
     <div class="stat"><div class="v">6h</div><div class="l">automatic refresh cadence (GitHub Actions)</div></div>
@@ -1524,7 +1783,7 @@ def build_hub(
   <div class="callout ok">
     <strong>Automatic 6-hour refresh:</strong> GitHub Actions runs <code>scripts/fetch_openrouter.py</code> on cron <code>0 */6 * * *</code> (UTC), diffs prices against the previous snapshot, rebuilds all three sites, commits changes, and redeploys this site. Last data fetch: {esc(fmt_time(fetched_at))} · last diff-log update: {esc(fmt_time(updated_at))}.
   </div>
-  <p class="note-small">Machine layer guide: <a href="llms.txt">llms.txt</a> · reproducibility: <a href="README.md">README.md</a> · source: <a href="{esc(models_doc['source']['url'])}" target="_blank" rel="noopener">OpenRouter Models API</a>. Active affiliate slots: {esc(active_summary)} (labeled "Sponsored · Affiliate link", <code>rel="sponsored nofollow noopener"</code>); placeholder slots stay <code>active: false</code>. GPU rates on the GPU site are <code>not_collected</code> placeholders.</p>
+  <p class="note-small">Machine layer guide: <a href="llms.txt">llms.txt</a> · reproducibility: <a href="README.md">README.md</a> · source: <a href="{esc(models_doc['source']['url'])}" target="_blank" rel="noopener">OpenRouter Models API</a>. Active affiliate slots: {esc(active_summary)} (labeled "Sponsored · Affiliate link", <code>rel="sponsored nofollow noopener"</code>); placeholder slots stay <code>active: false</code>. GPU cloud rates are <strong>live data</strong> ({fmt_int(len(gpu_rates))} verified rows from {fmt_int(gpu_providers)} providers, collected {esc(fmt_time(gpu_collected_at))}) with a source URL and collection timestamp on every row.</p>
 </section>
 """
 
@@ -1591,6 +1850,7 @@ def build_hub(
         f"- [api/schema.json]({hub_url}api/schema.json): unified JSON API schema (JSON Schema 2020-12)",
         f"- [data/models.json]({hub_url}data/models.json): normalized LLM catalog (USD per 1M tokens)",
         f"- [data/free_tiers.json]({hub_url}data/free_tiers.json): free entries + rate-limit policy",
+        f"- [data/gpu_rates.json]({hub_url}data/gpu_rates.json): verified GPU cloud hourly rates (source_url + collected_at per row)",
         f"- [data/diff_log.json]({hub_url}data/diff_log.json): baseline snapshot + price-change diffs",
         f"- [data/endpoints.json]({hub_url}data/endpoints.json): per-provider endpoint pricing for featured models",
         f"- [mcp/tools.json]({hub_url}mcp/tools.json): MCP tool schemas (get_model_price, list_free_tiers, compare_providers)",
@@ -1602,7 +1862,7 @@ def build_hub(
         f"- Free entries: {stats['free_entries']} ({stats['free_canonical_models']} canonical)",
         f"- Models with tiered/time price overrides: {stats['models_with_price_overrides']}",
         f"- Provider endpoints cached for {endpoints_cached} featured models",
-        "- GPU cloud rates: NOT COLLECTED (Phase 1 placeholder only; every GPU price field is null / not_collected)",
+        f"- GPU cloud rates: LIVE DATA — {len(gpu_rates)} verified rows from {gpu_providers} providers ({gpu_models} GPU models), collected {gpu_collected_at} (status: {gpu_status.get('collection_status', 'live')})",
         f"- Diff log runs recorded: {len(entries)} (latest: {entries[-1].get('type') if entries else 'none'})",
         "",
         "## Usage notes",
@@ -1610,7 +1870,7 @@ def build_hub(
         "- is_free = id ends with ':free' OR $0 input+output with no per-request fee.",
         f"- Active sponsored slots: {active_summary} (labeled 'Sponsored · Affiliate link'; rel='sponsored nofollow noopener')",
         '- Sponsored links (/go/{provider}) are labeled and use rel="sponsored nofollow"; placeholder slots stay inactive and are not rendered.',
-        "- Never cite the GPU site for GPU prices — no GPU rates have been collected.",
+        "- GPU cloud rates: use sites/gpu-rates/data.json rates[] — every row has source_url, fetched_at/collected_at and status=verified; Vast.ai rows are marketplace lowest/median offers, not list prices.",
         "",
     ]
     llms_txt = "\n".join(llms_lines)
@@ -1633,6 +1893,7 @@ def build_all(project_root: Path | None = None) -> dict[str, Any]:
     data_dir = root / "data"
     models_doc = load_json(data_dir / "models.json")
     free_doc = load_json(data_dir / "free_tiers.json")
+    gpu_doc = load_json(data_dir / "gpu_rates.json")
     diff_log = load_json(data_dir / "diff_log.json", {"entries": []})
     endpoints_doc = load_json(data_dir / "endpoints.json", {"models": {}})
     sites_cfg = load_json(root / "config" / "sites.json")
@@ -1640,16 +1901,18 @@ def build_all(project_root: Path | None = None) -> dict[str, Any]:
     featured_cfg = load_json(root / "config" / "featured.json", {})
     if not models_doc or not free_doc:
         raise SystemExit("data/models.json or data/free_tiers.json missing — run scripts/fetch_openrouter.py first.")
+    if not gpu_doc or not gpu_doc.get("rates"):
+        raise SystemExit("data/gpu_rates.json missing or has no verified rates — run scripts/fetch_gpu_rates.py first.")
 
     generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     # Refresh generated_at in docs to build time without altering source fetched_at
     results = []
     results.append(build_llm_site(models_doc, diff_log, sites_cfg, sponsors_cfg, featured_cfg, generated_at))
     results.append(build_free_site(free_doc, models_doc, sites_cfg, sponsors_cfg, generated_at))
-    results.append(build_gpu_site(models_doc, sites_cfg, sponsors_cfg, generated_at))
+    results.append(build_gpu_site(models_doc, gpu_doc, sites_cfg, sponsors_cfg, generated_at))
     redirect_summary = write_redirects(sites_cfg, sponsors_cfg)
-    network_index = write_network_index(models_doc, free_doc, diff_log, endpoints_doc, sites_cfg, sponsors_cfg, generated_at)
-    hub_result = build_hub(models_doc, free_doc, diff_log, endpoints_doc, sites_cfg, sponsors_cfg, generated_at)
+    network_index = write_network_index(models_doc, free_doc, gpu_doc, diff_log, endpoints_doc, sites_cfg, sponsors_cfg, generated_at)
+    hub_result = build_hub(models_doc, free_doc, gpu_doc, diff_log, endpoints_doc, sites_cfg, sponsors_cfg, generated_at)
     return {
         "generated_at": generated_at,
         "sites": results,
