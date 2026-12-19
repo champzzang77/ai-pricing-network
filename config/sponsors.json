@@ -4,7 +4,7 @@
   "disclosure": "Sponsored placements are clearly labeled \"Sponsored · Affiliate link\" and use rel=\"sponsored nofollow noopener\". Outbound clicks go through first-party /go/{provider} redirect pages. Affiliate links: we may earn a commission if you sign up through them, at no extra cost to you. No sponsor can influence prices, rankings, or diff results.",
   "default_active": false,
   "redirect_base": "/go",
-  "affiliate_id_placeholder_note": "Placeholder slots keep their affiliate_id as a REPLACE_WITH_* PLACEHOLDER and active=false; they are not rendered to visitors and their redirect pages do not redirect. Configured slots (currently Railway: affiliate_id u9sSx4; Novita AI: affiliate_id zji5mmm; both active=true) use the real referral URLs and render only where context-matched.",
+  "affiliate_id_placeholder_note": "Placeholder slots keep their affiliate_id as a REPLACE_WITH_* PLACEHOLDER and active=false; they are not rendered to visitors and their redirect pages do not redirect. Configured slots (currently Railway: affiliate_id u9sSx4; Novita AI: affiliate_id zji5mmm; RunPod: affiliate_id xjm69t9q; all active=true) use the real referral URLs and render only where context-matched.",
   "slots": [
     {
       "slot_id": "llm-pricing-top",
@@ -243,6 +243,76 @@
       "affiliate_id": "zji5mmm",
       "target_url": "https://novita.ai/?ref=zji5mmm&utm_source=affiliate",
       "active": true
+    },
+    {
+      "slot_id": "hub-runpod-gpu-cloud",
+      "site": "hub",
+      "placement": "hosting",
+      "context": { "providers": ["*"] },
+      "provider": "runpod",
+      "sponsor_name": "RunPod",
+      "headline": "Rent GPU pods and serverless endpoints on RunPod",
+      "body": "On-demand cloud GPUs and serverless endpoints with per-second billing. Compare verified GPU cloud rates across the network, then spin up on RunPod. New customers who load $10 get a bonus credit ($5–$500; most are $5).",
+      "cta": "Explore RunPod",
+      "affiliate_id": "xjm69t9q",
+      "target_url": "https://runpod.io?ref=xjm69t9q",
+      "active": true
+    },
+    {
+      "slot_id": "llm-pricing-runpod-gpu-cloud",
+      "site": "llm-pricing",
+      "placement": "hosting",
+      "context": { "providers": ["*"] },
+      "provider": "runpod",
+      "sponsor_name": "RunPod",
+      "headline": "Run open-weight LLMs on RunPod GPU pods",
+      "body": "Self-serve GPU cloud for inference workers and model APIs, billed by the second. Referral signups who load $10 get a bonus credit ($5–$500; most are $5).",
+      "cta": "Explore RunPod",
+      "affiliate_id": "xjm69t9q",
+      "target_url": "https://runpod.io?ref=xjm69t9q",
+      "active": true
+    },
+    {
+      "slot_id": "free-tiers-runpod-gpu-cloud",
+      "site": "free-tiers",
+      "placement": "hosting",
+      "context": { "providers": ["*"] },
+      "provider": "runpod",
+      "sponsor_name": "RunPod",
+      "headline": "Scale past free-tier limits with RunPod GPUs",
+      "body": "When free-tier caps are not enough, RunPod offers on-demand GPU pods and serverless endpoints. New customers who load $10 get a bonus credit ($5–$500; most are $5).",
+      "cta": "Explore RunPod",
+      "affiliate_id": "xjm69t9q",
+      "target_url": "https://runpod.io?ref=xjm69t9q",
+      "active": true
+    },
+    {
+      "slot_id": "gpu-rates-runpod-top",
+      "site": "gpu-rates",
+      "placement": "top",
+      "context": { "providers": ["*"] },
+      "provider": "runpod",
+      "sponsor_name": "RunPod",
+      "headline": "RunPod — on-demand GPU pods and serverless endpoints",
+      "body": "Compare verified GPU rates below, then spin up on RunPod with per-second billing. New customers who load $10 get a bonus credit ($5–$500; most are $5).",
+      "cta": "Explore RunPod",
+      "affiliate_id": "xjm69t9q",
+      "target_url": "https://runpod.io?ref=xjm69t9q",
+      "active": true
+    },
+    {
+      "slot_id": "gpu-rates-runpod-inline",
+      "site": "gpu-rates",
+      "placement": "inline",
+      "context": { "providers": ["*"] },
+      "provider": "runpod",
+      "sponsor_name": "RunPod",
+      "headline": "Compare GPU rates, then rent by the hour on RunPod",
+      "body": "On-demand GPU pods (Secure Cloud and Community Cloud) plus serverless endpoints. Referral signups who load $10 get a bonus credit ($5–$500; most are $5).",
+      "cta": "Explore RunPod",
+      "affiliate_id": "xjm69t9q",
+      "target_url": "https://runpod.io?ref=xjm69t9q",
+      "active": true
     }
   ],
   "redirects": {
@@ -286,6 +356,12 @@
       "label": "Novita AI",
       "target_url": "https://novita.ai/?ref=zji5mmm&utm_source=affiliate",
       "affiliate_id": "zji5mmm",
+      "active": true
+    },
+    "runpod": {
+      "label": "RunPod",
+      "target_url": "https://runpod.io?ref=xjm69t9q",
+      "affiliate_id": "xjm69t9q",
       "active": true
     }
   }

@@ -4,7 +4,7 @@
   "title": "GPU Cloud & Inference Rate Comparison",
   "description": "Machine-readable index of GPU cloud hourly rates (USD per GPU-hour) from Vast.ai, RunPod, Lambda, DigitalOcean and CoreWeave, with VRAM, billing type, plan, source URL and collection time. No prices are estimated.",
   "canonical_url": "https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/",
-  "generated_at": "2026-12-19T23:40:32Z",
+  "generated_at": "2026-12-19T23:51:19Z",
   "collected_at": "2026-12-19T23:36:20Z",
   "currency": "USD",
   "unit": "USD per GPU per hour (price_per_gpu_hour_usd); price_per_hour_usd is the full-instance hourly price when instance-billed",
@@ -3159,6 +3159,30 @@
     "default_active": false,
     "active_slots": [
       {
+        "slot_id": "gpu-rates-runpod-top",
+        "provider": "runpod",
+        "sponsor_name": "RunPod",
+        "headline": "RunPod — on-demand GPU pods and serverless endpoints",
+        "body": "Compare verified GPU rates below, then spin up on RunPod with per-second billing. New customers who load $10 get a bonus credit ($5–$500; most are $5).",
+        "cta": "Explore RunPod",
+        "url": "/go/runpod",
+        "active": true,
+        "affiliate_id_status": "configured",
+        "rel": "sponsored nofollow noopener"
+      },
+      {
+        "slot_id": "gpu-rates-runpod-inline",
+        "provider": "runpod",
+        "sponsor_name": "RunPod",
+        "headline": "Compare GPU rates, then rent by the hour on RunPod",
+        "body": "On-demand GPU pods (Secure Cloud and Community Cloud) plus serverless endpoints. Referral signups who load $10 get a bonus credit ($5–$500; most are $5).",
+        "cta": "Explore RunPod",
+        "url": "/go/runpod",
+        "active": true,
+        "affiliate_id_status": "configured",
+        "rel": "sponsored nofollow noopener"
+      },
+      {
         "slot_id": "gpu-rates-railway-hosting",
         "provider": "railway",
         "sponsor_name": "Railway",
@@ -3222,6 +3246,26 @@
         "affiliate_id": "zji5mmm",
         "affiliate_id_status": "configured",
         "redirect": "/go/novita",
+        "placement_wired": true
+      },
+      {
+        "slot_id": "gpu-rates-runpod-top",
+        "placement": "top",
+        "provider": "runpod",
+        "active": true,
+        "affiliate_id": "xjm69t9q",
+        "affiliate_id_status": "configured",
+        "redirect": "/go/runpod",
+        "placement_wired": true
+      },
+      {
+        "slot_id": "gpu-rates-runpod-inline",
+        "placement": "inline",
+        "provider": "runpod",
+        "active": true,
+        "affiliate_id": "xjm69t9q",
+        "affiliate_id_status": "configured",
+        "redirect": "/go/runpod",
         "placement_wired": true
       }
     ],

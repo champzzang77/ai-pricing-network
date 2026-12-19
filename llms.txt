@@ -35,6 +35,6 @@ No prices are estimated; all LLM price values come from the live API response.
 ## Usage notes
 - Start with a site's llms.txt or data.json; the LLM Pricing site is the main catalog.
 - is_free = id ends with ':free' OR $0 input+output with no per-request fee.
-- Active sponsored slots: novita, railway (labeled 'Sponsored · Affiliate link'; rel='sponsored nofollow noopener')
+- Active sponsored slots: novita, railway, runpod (labeled 'Sponsored · Affiliate link'; rel='sponsored nofollow noopener')
 - Sponsored links (/go/{provider}) are labeled and use rel="sponsored nofollow"; placeholder slots stay inactive and are not rendered.
 - GPU cloud rates: use sites/gpu-rates/data.json rates[] — every row has source_url, fetched_at/collected_at and status=verified; Vast.ai rows are marketplace lowest/median offers, not list prices.

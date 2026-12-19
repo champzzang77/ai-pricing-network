@@ -4,7 +4,7 @@
   "title": "AI Free Tiers & Limits Index",
   "description": "Index of AI models that are free to call ($0 input and output per token) with context window, max output tokens, modality, and OpenRouter free-variant rate limits.",
   "canonical_url": "https://champzzang77.github.io/ai-pricing-network/sites/free-tiers/",
-  "generated_at": "2026-12-19T23:40:32Z",
+  "generated_at": "2026-12-19T23:51:19Z",
   "source": {
     "name": "OpenRouter Models API",
     "url": "https://openrouter.ai/api/v1/models",
@@ -543,6 +543,18 @@
         "active": true,
         "affiliate_id_status": "configured",
         "rel": "sponsored nofollow noopener"
+      },
+      {
+        "slot_id": "free-tiers-runpod-gpu-cloud",
+        "provider": "runpod",
+        "sponsor_name": "RunPod",
+        "headline": "Scale past free-tier limits with RunPod GPUs",
+        "body": "When free-tier caps are not enough, RunPod offers on-demand GPU pods and serverless endpoints. New customers who load $10 get a bonus credit ($5–$500; most are $5).",
+        "cta": "Explore RunPod",
+        "url": "/go/runpod",
+        "active": true,
+        "affiliate_id_status": "configured",
+        "rel": "sponsored nofollow noopener"
       }
     ],
     "configured_slots": [
@@ -594,6 +606,16 @@
         "affiliate_id": "zji5mmm",
         "affiliate_id_status": "configured",
         "redirect": "/go/novita",
+        "placement_wired": true
+      },
+      {
+        "slot_id": "free-tiers-runpod-gpu-cloud",
+        "placement": "hosting",
+        "provider": "runpod",
+        "active": true,
+        "affiliate_id": "xjm69t9q",
+        "affiliate_id_status": "configured",
+        "redirect": "/go/runpod",
         "placement_wired": true
       }
     ],

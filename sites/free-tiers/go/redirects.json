@@ -1,6 +1,6 @@
 {
   "site": "free-tiers",
-  "generated_at": "2026-12-19T23:40:32Z",
+  "generated_at": "2026-12-19T23:51:19Z",
   "disclosure": "Sponsored placements are clearly labeled \"Sponsored · Affiliate link\" and use rel=\"sponsored nofollow noopener\". Outbound clicks go through first-party /go/{provider} redirect pages. Affiliate links: we may earn a commission if you sign up through them, at no extra cost to you. No sponsor can influence prices, rankings, or diff results.",
   "redirects": {
     "openrouter": {
@@ -61,6 +61,15 @@
       "label": "Novita AI",
       "target_url": "https://novita.ai/?ref=zji5mmm&utm_source=affiliate",
       "affiliate_id": "zji5mmm",
+      "affiliate_id_status": "configured",
+      "active": true,
+      "will_redirect": true,
+      "rel": "sponsored nofollow noopener"
+    },
+    "runpod": {
+      "label": "RunPod",
+      "target_url": "https://runpod.io?ref=xjm69t9q",
+      "affiliate_id": "xjm69t9q",
       "affiliate_id_status": "configured",
       "active": true,
       "will_redirect": true,

@@ -184,6 +184,7 @@ class SponsorInjectionTests(unittest.TestCase):
     ACTIVE_AFFILIATES = {
         "railway": ("u9sSx4", "https://railway.com?referralCode=u9sSx4"),
         "novita": ("zji5mmm", "https://novita.ai/?ref=zji5mmm&utm_source=affiliate"),
+        "runpod": ("xjm69t9q", "https://runpod.io?ref=xjm69t9q"),
     }
 
     def setUp(self):
@@ -223,23 +224,39 @@ class SponsorInjectionTests(unittest.TestCase):
 
     def test_active_affiliate_slots_rendered_with_label(self):
         block = si.sponsor_block(self.cfg, "llm-pricing", "hosting", {"providers": ["*"]})
-        self.assertEqual({s["provider"] for s in block["slots"]}, {"railway", "novita"})
+        self.assertEqual({s["provider"] for s in block["slots"]}, {"railway", "novita", "runpod"})
         for slot in block["slots"]:
             self.assertEqual(slot["url"], f"/go/{slot['provider']}")
             self.assertEqual(slot["affiliate_id_status"], "configured")
             self.assertEqual(slot["rel"], "sponsored nofollow noopener")
         html_out = si.render_slot_area(self.cfg, "llm-pricing", "hosting", {"providers": ["*"]})
-        self.assertEqual(html_out.count('class="sponsor-card"'), 2)
+        self.assertEqual(html_out.count('class="sponsor-card"'), 3)
         self.assertIn("Sponsored · Affiliate link", html_out)
         self.assertIn("Affiliate link — we may earn a commission", html_out)
         self.assertIn('href="go/railway/"', html_out)
         self.assertIn('href="go/novita/"', html_out)
+        self.assertIn('href="go/runpod/"', html_out)
         self.assertIn('rel="sponsored nofollow noopener"', html_out)
         self.assertNotIn("openrouter", html_out)
         # Hub links to a deployed per-site /go page
         hub_out = si.render_slot_area(self.cfg, "hub", "hosting", {"providers": ["*"]}, link_prefix="sites/llm-pricing/go/")
         self.assertIn('href="sites/llm-pricing/go/railway/"', hub_out)
         self.assertIn('href="sites/llm-pricing/go/novita/"', hub_out)
+        self.assertIn('href="sites/llm-pricing/go/runpod/"', hub_out)
+
+    def test_runpod_active_on_gpu_rates_top_and_inline(self):
+        for placement in ["top", "inline"]:
+            html_out = si.render_slot_area(self.cfg, "gpu-rates", placement, {"providers": ["*"]})
+            self.assertEqual(html_out.count('class="sponsor-card"'), 1)
+            self.assertIn('href="go/runpod/"', html_out)
+            self.assertIn("Sponsored · Affiliate link", html_out)
+            self.assertIn("Affiliate link — we may earn a commission", html_out)
+            self.assertIn('rel="sponsored nofollow noopener"', html_out)
+        # Placeholder GPU slots (Lambda top, Modal inline) stay inactive
+        for slot_id in ["gpu-rates-top", "gpu-rates-inline"]:
+            slot = next(s for s in self.cfg["slots"] if s["slot_id"] == slot_id)
+            self.assertFalse(slot["active"])
+            self.assertIn("REPLACE_WITH", slot["affiliate_id"])
 
     def test_active_slot_rendering_and_context_match(self):
         cfg = copy.deepcopy(self.cfg)
@@ -291,7 +308,7 @@ class SiteBuildTests(unittest.TestCase):
             other_slugs = {n["slug"] for n in data["network"]}
             self.assertNotIn(slug, other_slugs)
             self.assertEqual(other_slugs | {slug}, {"llm-pricing", "free-tiers", "gpu-rates"})
-            self.assertEqual({s["provider"] for s in data["sponsors"]["active_slots"]}, {"railway", "novita"})
+            self.assertEqual({s["provider"] for s in data["sponsors"]["active_slots"]}, {"railway", "novita", "runpod"})
             for s in data["sponsors"]["active_slots"]:
                 self.assertEqual(s["url"], f"/go/{s['provider']}")
                 self.assertEqual(s["affiliate_id_status"], "configured")
@@ -350,6 +367,7 @@ class SiteBuildTests(unittest.TestCase):
         active_targets = {
             "railway": "https://railway.com?referralCode=u9sSx4",
             "novita": "https://novita.ai/?ref=zji5mmm&utm_source=affiliate",
+            "runpod": "https://runpod.io?ref=xjm69t9q",
         }
         for slug in ["llm-pricing", "free-tiers", "gpu-rates"]:
             for provider in placeholder_providers:
@@ -377,7 +395,7 @@ class SiteBuildTests(unittest.TestCase):
                     self.assertEqual(state["affiliate_id_status"], "placeholder")
             _red = (ROOT / "sites" / slug / "_redirects").read_text(encoding="utf-8")
             active_lines = [ln for ln in _red.splitlines() if ln and not ln.startswith("#")]
-            self.assertEqual(len(active_lines), 4)
+            self.assertEqual(len(active_lines), 6)
             for provider, target in active_targets.items():
                 for suffix in ["", "/"]:
                     rule = f"/go/{provider}{suffix} {target} 302"
@@ -408,6 +426,7 @@ class HubAndDeploymentTests(unittest.TestCase):
         self.assertIn("Sponsored · Affiliate link", html_text)
         self.assertIn("sites/llm-pricing/go/railway/", html_text)
         self.assertIn("sites/llm-pricing/go/novita/", html_text)
+        self.assertIn("sites/llm-pricing/go/runpod/", html_text)
         self.assertIn('rel="sponsored nofollow noopener"', html_text)
         self.assertIn("Active sponsored slots", llms)
         for slug in ["llm-pricing", "free-tiers", "gpu-rates"]:
@@ -486,7 +505,7 @@ class GpuCollectorTests(unittest.TestCase):
     def test_affiliate_links_unchanged_in_gpu_data(self):
         data = load("sites/gpu-rates/data.json")
         active = {s["provider"] for s in data["sponsors"]["active_slots"]}
-        self.assertEqual(active, {"railway", "novita"})
+        self.assertEqual(active, {"railway", "novita", "runpod"})
         cfg = load("config/sponsors.json")
         for slot in cfg["slots"]:
             if not slot["active"]:
