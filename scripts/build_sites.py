@@ -8,8 +8,10 @@ GPU cloud rates come from data/gpu_rates.json (live verified public provider API
 """
 from __future__ import annotations
 
+import csv
 import html
 import json
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -23,6 +25,34 @@ import sponsor_inject as si  # noqa: E402
 PROJECT_ROOT = SCRIPT_DIR.parent
 
 SITE_ORDER = ["llm-pricing", "free-tiers", "gpu-rates"]
+
+ORGANIZATION_NAME = "AI Pricing Network"
+REPO_URL = "https://github.com/champzzang77/ai-pricing-network"
+# No separate LICENSE file is published in the repository, so Dataset JSON-LD
+# points its `license` field at the public repository (publication + terms source).
+DATASET_LICENSE_URL = REPO_URL
+
+AI_CRAWLERS = [
+    "GPTBot",
+    "OAI-SearchBot",
+    "ChatGPT-User",
+    "ClaudeBot",
+    "Claude-User",
+    "Claude-SearchBot",
+    "anthropic-ai",
+    "PerplexityBot",
+    "Perplexity-User",
+    "Google-Extended",
+    "Applebot-Extended",
+    "Amazonbot",
+    "Bytespider",
+    "CCBot",
+    "cohere-ai",
+    "meta-externalagent",
+    "DuckAssistBot",
+]
+
+ANALYTICS_PLACEHOLDER_MARKERS = ("REPLACE_WITH", "PLACEHOLDER", "YOUR_", "TODO", "CHANGEME")
 
 
 def site_base_url(sites_cfg: dict[str, Any]) -> str:
@@ -47,6 +77,164 @@ def load_json(path: Path, default: Any = None) -> Any:
 
 def esc(v: Any) -> str:
     return html.escape("" if v is None else str(v), quote=True)
+
+
+# --------------------------------------------------------------------------- #
+# SEO / analytics helpers (no external requests unless analytics is enabled)
+# --------------------------------------------------------------------------- #
+_ISO_UTC_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
+
+
+def iso_lastmod(value: Any, fallback: str) -> str:
+    """Return a W3C ISO-8601 UTC timestamp (YYYY-MM-DDTHH:MM:SSZ) for sitemap lastmod."""
+    text = str(value or "").strip()
+    if _ISO_UTC_RE.match(text):
+        return text
+    if re.match(r"^\d{4}-\d{2}-\d{2}", text):
+        return text[:10]
+    fb = str(fallback or "").strip()
+    if _ISO_UTC_RE.match(fb):
+        return fb
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def max_iso(*values: Any) -> str:
+    vals = [str(v) for v in values if v and _ISO_UTC_RE.match(str(v))]
+    return max(vals) if vals else datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _clean_analytics_value(value: Any, pattern: str) -> str:
+    """Trim + validate a credential; empty/placeholder/malformed values yield ''."""
+    text = str(value or "").strip()
+    if not text:
+        return ""
+    if any(marker in text.upper() for marker in ANALYTICS_PLACEHOLDER_MARKERS):
+        return ""
+    if not re.match(pattern, text):
+        return ""
+    return text
+
+
+def analytics_script_html(analytics_cfg: dict[str, Any] | None) -> str:
+    """Return the analytics <script> snippet ONLY when analytics is explicitly enabled
+    with a real credential. Disabled/empty/placeholder config returns '' (zero external requests)."""
+    cfg = analytics_cfg or {}
+    if cfg.get("enabled") is not True:
+        return ""
+    provider = str(cfg.get("provider") or "").strip().lower()
+    if provider in ("cloudflare_web_analytics", "cloudflare"):
+        section = cfg.get("cloudflare_web_analytics") or {}
+        token = _clean_analytics_value(
+            section.get("beacon_token") or cfg.get("beacon_token"), r"^[A-Za-z0-9_-]{8,128}$"
+        )
+        if not token:
+            return ""
+        payload = json.dumps({"token": token}, ensure_ascii=False)
+        return (
+            '<script defer src="https://static.cloudflareinsights.com/beacon.min.js" '
+            f"data-cf-beacon='{payload}'></script>"
+        )
+    if provider == "goatcounter":
+        section = cfg.get("goatcounter") or {}
+        code = _clean_analytics_value(
+            section.get("site_code") or cfg.get("site_code"), r"^[a-z0-9][a-z0-9-]{1,62}$"
+        )
+        if not code:
+            return ""
+        return (
+            f'<script data-goatcounter="https://{code}.goatcounter.com/count" async '
+            'src="https://gc.zgo.at/count.js"></script>'
+        )
+    return ""
+
+
+def json_ld_script_html(obj: Any) -> str:
+    if not obj:
+        return ""
+    raw = json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
+    raw = raw.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+    return f'<script type="application/ld+json">{raw}</script>'
+
+
+def render_head_seo(
+    *,
+    sites_cfg: dict[str, Any],
+    canonical_url: str,
+    title: str,
+    description: str,
+    json_ld: dict[str, Any] | None = None,
+    analytics_cfg: dict[str, Any] | None = None,
+    og_type: str = "website",
+) -> str:
+    """Canonical, description, Open Graph, Twitter Card, JSON-LD, analytics slot."""
+    site_name = sites_cfg["network_name"]
+    parts = [
+        f'<meta name="description" content="{esc(description)}">',
+        f'<link rel="canonical" href="{esc(canonical_url)}">',
+        f'<meta property="og:site_name" content="{esc(site_name)}">',
+        f'<meta property="og:title" content="{esc(title)}">',
+        f'<meta property="og:description" content="{esc(description)}">',
+        f'<meta property="og:url" content="{esc(canonical_url)}">',
+        f'<meta property="og:type" content="{esc(og_type)}">',
+        '<meta name="twitter:card" content="summary">',
+        f'<meta name="twitter:title" content="{esc(title)}">',
+        f'<meta name="twitter:description" content="{esc(description)}">',
+    ]
+    ld = json_ld_script_html(json_ld)
+    if ld:
+        parts.append(ld)
+    analytics = analytics_script_html(analytics_cfg)
+    if analytics:
+        parts.append(analytics)
+    return "\n".join(parts)
+
+
+def make_dataset_json_ld(
+    *,
+    sites_cfg: dict[str, Any],
+    slug: str,
+    name: str,
+    description: str,
+    date_modified: str,
+    keywords: list[str],
+) -> dict[str, Any]:
+    base = site_public_url(sites_cfg, slug)
+    hub_url = (site_base_url(sites_cfg) + "/") if site_base_url(sites_cfg) else "/"
+    org = {"@type": "Organization", "@id": hub_url + "#organization", "name": ORGANIZATION_NAME, "url": hub_url}
+    return {
+        "@context": "https://schema.org",
+        "@type": "Dataset",
+        "name": name,
+        "description": description,
+        "url": base,
+        "isAccessibleForFree": True,
+        "license": DATASET_LICENSE_URL,
+        "creator": org,
+        "publisher": org,
+        "dateModified": date_modified,
+        "keywords": keywords,
+        "distribution": [
+            {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": base + "data.json",
+            },
+            {
+                "@type": "DataDownload",
+                "encodingFormat": "text/csv",
+                "contentUrl": base + "data.csv",
+            },
+        ],
+    }
+
+
+def write_csv_rows(path: Path, headers: list[str], rows: list[list[Any]]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(headers)
+        for row in rows:
+            w.writerow(["" if v is None else v for v in row])
 
 
 def fmt_usd(v: Any, dash: str = "—") -> str:
@@ -140,6 +328,7 @@ def own_links(sites_cfg: dict[str, Any], slug: str) -> dict[str, str]:
     return {
         "html": base + "index.html",
         "data_json": base + "data.json",
+        "data_csv": base + "data.csv",
         "llms_txt": base + "llms.txt",
         "index_md": base + "index.md",
         "redirect_base": base + "go/{provider}/",
@@ -320,6 +509,9 @@ def page_shell(
     body: str,
     extra_footer: str = "",
     include_catalog_js: bool = False,
+    seo_description: str | None = None,
+    json_ld: dict[str, Any] | None = None,
+    analytics_cfg: dict[str, Any] | None = None,
 ) -> str:
     site = sites_cfg["sites"][slug]
     nav_parts = []
@@ -329,6 +521,16 @@ def page_shell(
         nav_parts.append(f'<a href="{esc(site_href(sites_cfg, s))}"{active}>{esc(st["short"])}</a>')
     nav = "".join(nav_parts)
     full_title = f"{title} · {sites_cfg['network_name']}"
+    canonical_url = site_public_url(sites_cfg, slug)
+    head_seo = render_head_seo(
+        sites_cfg=sites_cfg,
+        canonical_url=canonical_url,
+        title=full_title,
+        description=seo_description or description,
+        json_ld=json_ld,
+        analytics_cfg=analytics_cfg,
+        og_type="website",
+    )
     js = f"<script>{JS_CATALOG}</script>" if include_catalog_js else ""
     other_slugs = " · ".join(
         f'<a href="{esc(site_href(sites_cfg, s))}">{esc(sites_cfg["sites"][s]["short"])}</a>'
@@ -340,8 +542,9 @@ def page_shell(
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(full_title)}</title>
-<meta name="description" content="{esc(description)}">
+{head_seo}
 <link rel="alternate" type="application/json" href="data.json">
+<link rel="alternate" type="text/csv" href="data.csv">
 <style>{CSS}</style>
 </head>
 <body>
@@ -379,6 +582,7 @@ def agents_section(sites_cfg: dict[str, Any], slug: str, extra_text: str = "") -
     <p>This site ships the same data a human sees as structured files. {esc(extra_text)}</p>
     <div class="agent-links">
       <a href="data.json"><code>GET</code> data.json — full structured dataset</a>
+      <a href="data.csv"><code>GET</code> data.csv — CSV export of the dataset</a>
       <a href="llms.txt">llms.txt — concise agent guide (llmstxt.org)</a>
       <a href="index.md">index.md — Markdown version of this page</a>
       <a href="go/redirects.json"><code>GET</code> go/redirects.json — sponsor redirect state</a>
@@ -451,6 +655,7 @@ def build_llm_site(
     sponsors_cfg: dict[str, Any],
     featured_cfg: dict[str, Any],
     generated_at: str,
+    analytics_cfg: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     slug = "llm-pricing"
     site = sites_cfg["sites"][slug]
@@ -641,6 +846,19 @@ def build_llm_site(
 
 {agents_section(sites_cfg, slug, "This site is the LLM token pricing index (USD per 1M tokens).")}
 """
+    seo_description = (
+        f"LLM API token prices in USD per 1M tokens for {fmt_int(stats['canonical_models'])} canonical models "
+        f"from {fmt_int(stats['providers'])} providers — input, output, cached input, context windows, "
+        "batch/TEE/free variants, and a price-change log. Source: OpenRouter Models API."
+    )
+    json_ld = make_dataset_json_ld(
+        sites_cfg=sites_cfg,
+        slug=slug,
+        name=site["title"],
+        description=seo_description,
+        date_modified=iso_lastmod(fetched_at, generated_at),
+        keywords=["LLM pricing", "token pricing", "OpenRouter", "AI model prices", "API pricing", "price change log"],
+    )
     page = page_shell(
         sites_cfg=sites_cfg,
         slug=slug,
@@ -649,6 +867,9 @@ def build_llm_site(
         body=body,
         extra_footer=f"Source: OpenRouter Models API (fetched {esc(fmt_time(fetched_at))}). Sponsored placements are labeled and never affect prices or rankings.",
         include_catalog_js=True,
+        seo_description=seo_description,
+        json_ld=json_ld,
+        analytics_cfg=analytics_cfg,
     )
 
     # Markdown version
@@ -774,6 +995,25 @@ No prices are estimated; all values come from the live API response.
     (site_dir / "index.md").write_text(index_md, encoding="utf-8")
     (site_dir / "llms.txt").write_text(llms, encoding="utf-8")
     (site_dir / "data.json").write_text(json.dumps(data_json, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    write_csv_rows(
+        site_dir / "data.csv",
+        [
+            "id", "name", "provider", "provider_name", "variant", "is_free", "is_alias", "alias_of",
+            "context_length", "max_completion_tokens", "input_per_1m", "output_per_1m", "cache_read_per_1m",
+            "cache_write_per_1m", "is_open_weight", "is_variable_priced", "openrouter_url",
+        ],
+        [
+            [
+                m["id"], m["name"], m["provider"], m["provider_name"], m.get("variant") or "standard",
+                bool(m.get("is_free")), bool(m.get("is_alias")), m.get("alias_of"),
+                m.get("context_length"), m.get("max_completion_tokens"),
+                (m.get("pricing") or {}).get("input_per_1m"), (m.get("pricing") or {}).get("output_per_1m"),
+                (m.get("pricing") or {}).get("cache_read_per_1m"), (m.get("pricing") or {}).get("cache_write_per_1m"),
+                bool(m.get("is_open_weight")), bool(m.get("is_variable_priced")), m.get("openrouter_url"),
+            ]
+            for m in all_models
+        ],
+    )
     return {"site": slug, "models": len(all_models), "html_bytes": len(page.encode("utf-8"))}
 
 
@@ -786,6 +1026,7 @@ def build_free_site(
     sites_cfg: dict[str, Any],
     sponsors_cfg: dict[str, Any],
     generated_at: str,
+    analytics_cfg: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     slug = "free-tiers"
     site = sites_cfg["sites"][slug]
@@ -900,6 +1141,19 @@ def build_free_site(
 
 {agents_section(sites_cfg, slug, "This site is the free tier & limits index (OpenRouter free models).")}
 """
+    seo_description = (
+        f"{fmt_int(len(canon))} free AI models ($0 input and output per token) listed on OpenRouter, with context "
+        "windows, max output tokens, modalities, and the platform's free-variant rate limits "
+        "(20 req/min; 50 or 1,000 req/day)."
+    )
+    json_ld = make_dataset_json_ld(
+        sites_cfg=sites_cfg,
+        slug=slug,
+        name=site["title"],
+        description=seo_description,
+        date_modified=iso_lastmod(fetched_at, generated_at),
+        keywords=["free AI models", "free LLM API", "OpenRouter free models", "rate limits", "AI free tiers"],
+    )
     page = page_shell(
         sites_cfg=sites_cfg,
         slug=slug,
@@ -907,6 +1161,9 @@ def build_free_site(
         description=site["description"],
         body=body,
         extra_footer=f"Source: OpenRouter Models API (fetched {esc(fmt_time(fetched_at))}) + OpenRouter Limits docs. Free-variant caps are official platform limits.",
+        seo_description=seo_description,
+        json_ld=json_ld,
+        analytics_cfg=analytics_cfg,
     )
 
     md_lines = [
@@ -1011,6 +1268,23 @@ Definition: is_free = id ends with ':free' OR $0 input+output with no per-reques
     (site_dir / "index.md").write_text(index_md, encoding="utf-8")
     (site_dir / "llms.txt").write_text(llms, encoding="utf-8")
     (site_dir / "data.json").write_text(json.dumps(data_json, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    write_csv_rows(
+        site_dir / "data.csv",
+        [
+            "id", "name", "provider", "provider_name", "is_alias", "alias_of", "context_length",
+            "max_completion_tokens", "input_modalities", "output_modalities", "is_open_weight",
+            "rate_limit_group", "created", "openrouter_url",
+        ],
+        [
+            [
+                t["id"], t["name"], t.get("provider"), t.get("provider_name"), bool(t.get("is_alias")),
+                t.get("alias_of"), t.get("context_length"), t.get("max_completion_tokens"),
+                "+".join(t.get("input_modalities") or []), "+".join(t.get("output_modalities") or []),
+                bool(t.get("is_open_weight")), t.get("rate_limit_group"), t.get("created"), t.get("openrouter_url"),
+            ]
+            for t in tiers_all
+        ],
+    )
     return {"site": slug, "free_models": len(canon), "html_bytes": len(page.encode("utf-8"))}
 
 
@@ -1103,6 +1377,7 @@ def build_gpu_site(
     sites_cfg: dict[str, Any],
     sponsors_cfg: dict[str, Any],
     generated_at: str,
+    analytics_cfg: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     slug = "gpu-rates"
     site = sites_cfg["sites"][slug]
@@ -1375,6 +1650,19 @@ def build_gpu_site(
 
 {agents_section(sites_cfg, slug, "This site is the GPU cloud rate comparison: verified per-GPU-hour prices with source_url and collection timestamps.")}
 """
+    seo_description = (
+        f"Verified GPU cloud hourly rates in USD per GPU-hour: {fmt_int(len(rates))} rate rows across "
+        f"{fmt_int(len(providers_sorted))} providers ({', '.join(providers_sorted)}) and {fmt_int(len(families_sorted))} GPUs, "
+        "each with a source URL and collection timestamp. No prices are estimated."
+    )
+    json_ld = make_dataset_json_ld(
+        sites_cfg=sites_cfg,
+        slug=slug,
+        name=site["title"],
+        description=seo_description,
+        date_modified=iso_lastmod(collected_at or gpu_doc.get("generated_at"), generated_at),
+        keywords=["GPU cloud pricing", "GPU hourly rates", "AI compute pricing"] + providers_sorted,
+    )
     page = page_shell(
         sites_cfg=sites_cfg,
         slug=slug,
@@ -1383,6 +1671,9 @@ def build_gpu_site(
         body=body,
         extra_footer=f"GPU rates: LIVE DATA collected {esc(fmt_time(collected_at))} from official public APIs and pricing pages ({esc(', '.join(providers_sorted))}). Every row carries source_url + fetched_at; no estimates.",
         include_catalog_js=True,
+        seo_description=seo_description,
+        json_ld=json_ld,
+        analytics_cfg=analytics_cfg,
     )
 
     # Markdown version
@@ -1526,6 +1817,24 @@ Every row has source_url, fetched_at/collected_at, and status="verified". No pri
     (site_dir / "index.md").write_text(index_md, encoding="utf-8")
     (site_dir / "llms.txt").write_text(llms, encoding="utf-8")
     (site_dir / "data.json").write_text(json.dumps(data_json, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    write_csv_rows(
+        site_dir / "data.csv",
+        [
+            "row_id", "provider", "provider_slug", "gpu_model", "gpu_family", "vram_gb", "region", "billing",
+            "price_type", "plan", "price_per_gpu_hour_usd", "price_per_hour_usd", "gpus_per_instance",
+            "offers_sampled", "source_url", "source_note", "fetched_at", "collected_at", "status",
+        ],
+        [
+            [
+                r.get("row_id"), r.get("provider"), r.get("provider_slug"), r.get("gpu_model"),
+                r.get("gpu_family"), r.get("vram_gb"), r.get("region"), r.get("billing"), r.get("price_type"),
+                r.get("plan"), r.get("price_per_gpu_hour_usd"), r.get("price_per_hour_usd"),
+                r.get("gpus_per_instance"), r.get("offers_sampled"), r.get("source_url"), r.get("source_note"),
+                r.get("fetched_at"), r.get("collected_at"), r.get("status"),
+            ]
+            for r in rates
+        ],
+    )
     return {"site": slug, "rates_collected": len(rates), "providers": len(providers_sorted), "html_bytes": len(page.encode("utf-8"))}
 
 
@@ -1681,6 +1990,7 @@ def build_hub(
     sites_cfg: dict[str, Any],
     sponsors_cfg: dict[str, Any],
     generated_at: str,
+    analytics_cfg: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     base = site_base_url(sites_cfg)
     hub_url = (base + "/") if base else "/"
@@ -1793,14 +2103,49 @@ def build_hub(
     foot_links = " · ".join(
         f'<a href="sites/{s}/index.html">{esc(sites_cfg["sites"][s]["short"])}</a>' for s in SITE_ORDER
     )
+    hub_title = f"{sites_cfg['network_name']} — AI · LLM · GPU pricing data for humans and AI agents"
+    hub_description = (
+        f"Open, machine-readable AI pricing data for humans and AI agents: {fmt_int(stats['canonical_models'])} canonical LLM models, "
+        f"{fmt_int(free_canonical)} free models, and {fmt_int(len(gpu_rates))} verified GPU cloud rates from {fmt_int(gpu_providers)} providers — "
+        "JSON, CSV, llms.txt, a JSON Schema, and a stdio MCP server."
+    )
+    hub_json_ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": hub_url + "#website",
+                "name": sites_cfg["network_name"],
+                "url": hub_url,
+                "description": hub_description,
+                "inLanguage": "en",
+                "publisher": {"@id": hub_url + "#organization"},
+            },
+            {
+                "@type": "Organization",
+                "@id": hub_url + "#organization",
+                "name": ORGANIZATION_NAME,
+                "url": hub_url,
+                "sameAs": [REPO_URL],
+            },
+        ],
+    }
+    hub_head_seo = render_head_seo(
+        sites_cfg=sites_cfg,
+        canonical_url=hub_url,
+        title=hub_title,
+        description=hub_description,
+        json_ld=hub_json_ld,
+        analytics_cfg=analytics_cfg,
+        og_type="website",
+    )
     hub_html = f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(sites_cfg['network_name'])} — AI · LLM · GPU pricing data for humans and AI agents</title>
-<meta name="description" content="{esc(sites_cfg['network_tagline'])}">
-<link rel="canonical" href="{esc(hub_url)}">
+<title>{esc(hub_title)}</title>
+{hub_head_seo}
 <link rel="alternate" type="text/plain" href="llms.txt">
 <style>{CSS}</style>
 </head>
@@ -1884,6 +2229,104 @@ def build_hub(
 
 
 # --------------------------------------------------------------------------- #
+# robots.txt + sitemap.xml (generated on every build)
+# --------------------------------------------------------------------------- #
+def build_robots_txt(sites_cfg: dict[str, Any]) -> str:
+    base = site_base_url(sites_cfg)
+    lines = [
+        "# robots.txt — AI Pricing Network",
+        "# Public, machine-readable AI pricing data. All crawlers are welcome, including AI crawlers and assistants.",
+        "",
+        "User-agent: *",
+        "Allow: /",
+        "",
+        "# AI search, assistant, and training crawlers — explicitly allowed",
+    ]
+    for ua in AI_CRAWLERS:
+        lines += [f"User-agent: {ua}", "Allow: /", ""]
+    lines += [f"Sitemap: {base}/sitemap.xml", ""]
+    return "\n".join(lines)
+
+
+def build_sitemap_xml(
+    sites_cfg: dict[str, Any],
+    models_doc: dict[str, Any],
+    free_doc: dict[str, Any],
+    gpu_doc: dict[str, Any],
+    generated_at: str,
+) -> str:
+    base = site_base_url(sites_cfg)
+    hub_url = (base + "/") if base else "/"
+    hub_lastmod = iso_lastmod(
+        max_iso(
+            (models_doc.get("source") or {}).get("fetched_at") or models_doc.get("generated_at"),
+            free_doc.get("generated_at"),
+            gpu_doc.get("generated_at"),
+        ),
+        generated_at,
+    )
+    site_lastmods = {
+        "llm-pricing": iso_lastmod(models_doc.get("generated_at"), generated_at),
+        "free-tiers": iso_lastmod(free_doc.get("generated_at"), generated_at),
+        "gpu-rates": iso_lastmod(gpu_doc.get("generated_at"), generated_at),
+    }
+    entries: list[tuple[str, str]] = [
+        (hub_url, hub_lastmod),
+        (f"{base}/llms.txt", hub_lastmod),
+        (f"{base}/api/network.json", hub_lastmod),
+        (f"{base}/api/schema.json", hub_lastmod),
+    ]
+    for slug in SITE_ORDER:
+        site_base = site_public_url(sites_cfg, slug)
+        lm = site_lastmods[slug]
+        entries += [
+            (site_base, lm),
+            (site_base + "index.html", lm),
+            (site_base + "index.md", lm),
+            (site_base + "llms.txt", lm),
+            (site_base + "data.json", lm),
+            (site_base + "data.csv", lm),
+        ]
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ]
+    for loc, lastmod in entries:
+        lines += [
+            "  <url>",
+            f"    <loc>{esc(loc)}</loc>",
+            f"    <lastmod>{esc(lastmod)}</lastmod>",
+            "  </url>",
+        ]
+    lines.append("</urlset>")
+    return "\n".join(lines) + "\n"
+
+
+def generate_crawler_files(project_root: Path | str | None = None, generated_at: str | None = None) -> dict[str, str]:
+    """Return {'robots.txt': ..., 'sitemap.xml': ...} built from the given project's data/config."""
+    root = Path(project_root or PROJECT_ROOT)
+    sites_cfg = load_json(root / "config" / "sites.json")
+    if not sites_cfg:
+        raise SystemExit(f"config/sites.json missing under {root}")
+    models_doc = load_json(root / "data" / "models.json", {}) or {}
+    free_doc = load_json(root / "data" / "free_tiers.json", {}) or {}
+    gpu_doc = load_json(root / "data" / "gpu_rates.json", {}) or {}
+    gen_at = generated_at or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return {
+        "robots.txt": build_robots_txt(sites_cfg),
+        "sitemap.xml": build_sitemap_xml(sites_cfg, models_doc, free_doc, gpu_doc, gen_at),
+    }
+
+
+def write_crawler_files(project_root: Path | str | None = None, generated_at: str | None = None) -> dict[str, int]:
+    root = Path(project_root or PROJECT_ROOT)
+    files = generate_crawler_files(root, generated_at)
+    for name, text in files.items():
+        (root / name).write_text(text, encoding="utf-8")
+    return {name: len(text.encode("utf-8")) for name, text in files.items()}
+
+
+# --------------------------------------------------------------------------- #
 # Entry point
 # --------------------------------------------------------------------------- #
 def build_all(project_root: Path | None = None) -> dict[str, Any]:
@@ -1899,6 +2342,7 @@ def build_all(project_root: Path | None = None) -> dict[str, Any]:
     sites_cfg = load_json(root / "config" / "sites.json")
     sponsors_cfg = load_json(root / "config" / "sponsors.json")
     featured_cfg = load_json(root / "config" / "featured.json", {})
+    analytics_cfg = load_json(root / "config" / "analytics.json", {}) or {}
     if not models_doc or not free_doc:
         raise SystemExit("data/models.json or data/free_tiers.json missing — run scripts/fetch_openrouter.py first.")
     if not gpu_doc or not gpu_doc.get("rates"):
@@ -1907,18 +2351,20 @@ def build_all(project_root: Path | None = None) -> dict[str, Any]:
     generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     # Refresh generated_at in docs to build time without altering source fetched_at
     results = []
-    results.append(build_llm_site(models_doc, diff_log, sites_cfg, sponsors_cfg, featured_cfg, generated_at))
-    results.append(build_free_site(free_doc, models_doc, sites_cfg, sponsors_cfg, generated_at))
-    results.append(build_gpu_site(models_doc, gpu_doc, sites_cfg, sponsors_cfg, generated_at))
+    results.append(build_llm_site(models_doc, diff_log, sites_cfg, sponsors_cfg, featured_cfg, generated_at, analytics_cfg))
+    results.append(build_free_site(free_doc, models_doc, sites_cfg, sponsors_cfg, generated_at, analytics_cfg))
+    results.append(build_gpu_site(models_doc, gpu_doc, sites_cfg, sponsors_cfg, generated_at, analytics_cfg))
     redirect_summary = write_redirects(sites_cfg, sponsors_cfg)
     network_index = write_network_index(models_doc, free_doc, gpu_doc, diff_log, endpoints_doc, sites_cfg, sponsors_cfg, generated_at)
-    hub_result = build_hub(models_doc, free_doc, gpu_doc, diff_log, endpoints_doc, sites_cfg, sponsors_cfg, generated_at)
+    hub_result = build_hub(models_doc, free_doc, gpu_doc, diff_log, endpoints_doc, sites_cfg, sponsors_cfg, generated_at, analytics_cfg)
+    crawler_files = write_crawler_files(root, generated_at)
     return {
         "generated_at": generated_at,
         "sites": results,
         "redirect_will_redirect": redirect_summary,
         "network_index_sites": list(network_index["sites"].keys()),
         "hub": hub_result,
+        "crawler_files": crawler_files,
     }
 
 

@@ -1,0 +1,16 @@
+id,name,provider,provider_name,is_alias,alias_of,context_length,max_completion_tokens,input_modalities,output_modalities,is_open_weight,rate_limit_group,created,openrouter_url
+prime-intellect/intellect-4:free,Prime Intellect: INTELLECT-4 (free),prime-intellect,Prime Intellect,False,,1048576,131072,text,text,True,openrouter_free_variant,2026-12-19T02:07:52Z,https://openrouter.ai/prime-intellect/intellect-4:free
+z-ai/glm-5.3:free,Z.ai: GLM 5.3 (free),z-ai,Z.ai,False,,1048576,943718,text,text,True,openrouter_free_variant,2026-08-18T20:57:35Z,https://openrouter.ai/z-ai/glm-5.3:free
+nvidia/nemotron-3-ultra-550b-a55b:free,NVIDIA: Nemotron 3 Ultra (free),nvidia,NVIDIA,False,,1000000,65536,text,text,True,openrouter_free_variant,2026-06-04T05:33:28Z,https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free
+nvidia/nemotron-3.5-lightning:free,NVIDIA: Nemotron 3.5 Lightning (free),nvidia,NVIDIA,False,,1000000,65536,text,text,True,openrouter_free_variant,2026-08-11T12:52:31Z,https://openrouter.ai/nvidia/nemotron-3.5-lightning:free
+nvidia/nemotron-3.5-super-vl:free,NVIDIA: Nemotron 3.5 Super VL (free),nvidia,NVIDIA,False,,1000000,131072,text+image+video,text,True,openrouter_free_variant,2026-10-15T15:04:22Z,https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free
+scaledown/toolcall:free,ScaleDown: Toolcall (free),scaledown,ScaleDown,False,,1000000,900000,text,text,False,openrouter_free_variant,2026-12-01T14:04:25Z,https://openrouter.ai/scaledown/toolcall:free
+google/gemma-4-26b-a4b-it:free,Google: Gemma 4 26B A4B  (free),google,Google,False,,262144,32768,image+text+video,text,True,openrouter_free_variant,2026-04-03T14:53:09Z,https://openrouter.ai/google/gemma-4-26b-a4b-it:free
+google/gemma-4-31b-it:free,Google: Gemma 4 31B (free),google,Google,False,,262144,32768,image+text+video,text,True,openrouter_free_variant,2026-04-02T16:48:06Z,https://openrouter.ai/google/gemma-4-31b-it:free
+liquid/lfm-3-1.7b:free,LiquidAI: LFM3-1.7B (free),liquid,LiquidAI,False,,262144,8192,text,text,True,openrouter_free_variant,2026-11-06T23:57:57Z,https://openrouter.ai/liquid/lfm-3-1.7b:free
+recursive/flint-v1.1:free,Recursive: Flint 1.1 (free),recursive,Recursive,False,,262144,235929,text,text,True,openrouter_free_variant,2026-12-02T21:54:25Z,https://openrouter.ai/recursive/flint-v1.1:free
+nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free,NVIDIA: Nemotron 3 Nano Omni (free),nvidia,NVIDIA,False,,256000,65536,text+audio+image+video,text,True,openrouter_free_variant,2026-04-28T16:18:15Z,https://openrouter.ai/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
+openrouter/free,Free Models Router,openrouter,OpenRouter,False,,200000,,text+image,text,False,openrouter_free_router,2026-02-01T03:43:47Z,https://openrouter.ai/openrouter/free
+scaledown/toolcall-fast:free,ScaleDown: Toolcall Fast (free),scaledown,ScaleDown,False,,100000,90000,text,text,False,openrouter_free_variant,2026-12-15T17:48:18Z,https://openrouter.ai/scaledown/toolcall-fast:free
+~z-ai/glm-latest:free,Z.ai: GLM Latest (free),z-ai,Z.ai,True,z-ai/glm-5.3,1048576,943718,text,text,False,openrouter_free_variant,2026-08-19T14:50:53Z,https://openrouter.ai/z-ai/glm-5.3
+~recursive/flint-latest:free,Recursive: Flint Latest (free),recursive,Recursive,True,recursive/flint-v1.1,262144,235929,text,text,False,openrouter_free_variant,2026-12-02T23:07:27Z,https://openrouter.ai/recursive/flint-v1.1

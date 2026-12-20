@@ -3,9 +3,13 @@
 from __future__ import annotations
 
 import copy
+import csv
+import html
 import json
+import re
 import sys
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -592,6 +596,252 @@ class McpServerTests(unittest.TestCase):
         example_sponsored = ex["2_get_model_price_with_active_placeholder_sponsor_EXAMPLE"]
         self.assertEqual(example_sponsored["sponsors"]["slots"][0]["url"], "/go/openrouter")
         self.assertIn("EXAMPLE", example_sponsored["_example_note"].upper())
+
+
+class SeoAndDiscoveryTests(unittest.TestCase):
+    BASE = "https://champzzang77.github.io/ai-pricing-network"
+    SITE_SLUGS = ["llm-pricing", "free-tiers", "gpu-rates"]
+
+    @classmethod
+    def setUpClass(cls):
+        import build_sites as bs
+        cls.bs = bs
+        cls.sites_cfg = load("config/sites.json")
+        cls.models_doc = load("data/models.json")
+        cls.free_doc = load("data/free_tiers.json")
+        cls.gpu_doc = load("data/gpu_rates.json")
+
+    @staticmethod
+    def _meta(html_text: str) -> dict:
+        out = {}
+        for attrs in re.findall(r"<meta\s+([^>]+)>", html_text):
+            content = re.search(r'content="([^"]*)"', attrs)
+            if not content:
+                continue
+            name = re.search(r'name="([^"]+)"', attrs)
+            prop = re.search(r'property="([^"]+)"', attrs)
+            if name:
+                out[("name", name.group(1))] = html.unescape(content.group(1))
+            if prop:
+                out[("property", prop.group(1))] = html.unescape(content.group(1))
+        return out
+
+    def _json_ld(self, path: Path) -> list:
+        text = path.read_text(encoding="utf-8")
+        blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S)
+        self.assertTrue(blocks, f"no JSON-LD in {path}")
+        return [json.loads(b) for b in blocks]
+
+    def test_robots_txt_allows_all_and_ai_crawlers(self):
+        path = ROOT / "robots.txt"
+        self.assertTrue(path.exists())
+        text = path.read_text(encoding="utf-8")
+        self.assertIn("User-agent: *\nAllow: /", text)
+        self.assertIn(f"Sitemap: {self.BASE}/sitemap.xml", text)
+        for ua in ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-User", "PerplexityBot", "Google-Extended", "Applebot-Extended", "CCBot"]:
+            self.assertIn(f"User-agent: {ua}\nAllow: /", text)
+
+    def test_robots_and_sitemap_match_generator(self):
+        gen = self.bs.generate_crawler_files(ROOT)
+        self.assertEqual((ROOT / "robots.txt").read_text(encoding="utf-8"), gen["robots.txt"])
+        self.assertEqual((ROOT / "sitemap.xml").read_text(encoding="utf-8"), gen["sitemap.xml"])
+
+    def test_sitemap_xml_absolute_urls_and_utc_lastmod(self):
+        path = ROOT / "sitemap.xml"
+        self.assertTrue(path.exists())
+        tree = ET.fromstring(path.read_text(encoding="utf-8"))
+        ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+        urls = tree.findall("sm:url", ns)
+        self.assertGreaterEqual(len(urls), 16)
+        locs, lastmods = [], []
+        for u in urls:
+            loc = (u.findtext("sm:loc", namespaces=ns) or "").strip()
+            lastmod = (u.findtext("sm:lastmod", namespaces=ns) or "").strip()
+            self.assertTrue(loc.startswith(self.BASE + "/"), loc)
+            self.assertRegex(lastmod, r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
+            locs.append(loc)
+            lastmods.append(lastmod)
+        for req in [
+            self.BASE + "/",
+            self.BASE + "/llms.txt",
+            self.BASE + "/api/network.json",
+            self.BASE + "/api/schema.json",
+        ]:
+            self.assertIn(req, locs)
+        for slug in self.SITE_SLUGS:
+            s = f"{self.BASE}/sites/{slug}/"
+            for suffix in ["", "index.html", "index.md", "llms.txt", "data.json", "data.csv"]:
+                self.assertIn(s + suffix, locs, f"missing sitemap URL {s + suffix}")
+        self.assertEqual(len(locs), len(set(locs)))
+        lm = dict(zip(locs, lastmods))
+        self.assertEqual(lm[f"{self.BASE}/sites/llm-pricing/"], self.models_doc["generated_at"])
+        self.assertEqual(lm[f"{self.BASE}/sites/free-tiers/"], self.free_doc["generated_at"])
+        self.assertEqual(lm[f"{self.BASE}/sites/gpu-rates/"], self.gpu_doc["generated_at"])
+
+    def test_canonical_open_graph_and_twitter_cards(self):
+        pages = {"hub": (ROOT / "index.html", self.BASE + "/")}
+        for slug in self.SITE_SLUGS:
+            pages[slug] = (ROOT / "sites" / slug / "index.html", f"{self.BASE}/sites/{slug}/")
+        descriptions = []
+        for name, (path, expected_canonical) in pages.items():
+            html_text = path.read_text(encoding="utf-8")
+            meta = self._meta(html_text)
+            canon = re.search(r'<link rel="canonical" href="([^"]+)">', html_text)
+            self.assertIsNotNone(canon, name)
+            self.assertEqual(canon.group(1), expected_canonical, name)
+            desc = meta.get(("name", "description"), "")
+            self.assertGreater(len(desc), 60, name)
+            descriptions.append(desc)
+            self.assertEqual(meta.get(("property", "og:url")), expected_canonical, name)
+            self.assertEqual(meta.get(("property", "og:type")), "website", name)
+            for key in [("property", "og:title"), ("property", "og:description"), ("property", "og:site_name")]:
+                self.assertTrue(meta.get(key), f"{name} missing {key}")
+            self.assertEqual(meta.get(("name", "twitter:card")), "summary", name)
+            self.assertTrue(meta.get(("name", "twitter:title")), name)
+            self.assertTrue(meta.get(("name", "twitter:description")), name)
+            self.assertEqual(html_text.split("</head>")[0].count('<meta name="description"'), 1, name)
+        self.assertEqual(len(descriptions), len(set(descriptions)), "meta descriptions must be unique")
+        # Descriptions are grounded in the actual data counts
+        stats = self.models_doc["stats"]
+        llm_desc = self._meta((ROOT / "sites/llm-pricing/index.html").read_text(encoding="utf-8"))[("name", "description")]
+        self.assertIn(str(stats["canonical_models"]), llm_desc)
+        self.assertIn(str(stats["providers"]), llm_desc)
+        free_desc = self._meta((ROOT / "sites/free-tiers/index.html").read_text(encoding="utf-8"))[("name", "description")]
+        self.assertIn(str(self.free_doc["stats"]["free_canonical_models"]), free_desc)
+        gpu_desc = self._meta((ROOT / "sites/gpu-rates/index.html").read_text(encoding="utf-8"))[("name", "description")]
+        self.assertIn(str(len(self.gpu_doc["rates"])), gpu_desc)
+        hub_desc = self._meta((ROOT / "index.html").read_text(encoding="utf-8"))[("name", "description")]
+        for needle in [str(stats["canonical_models"]), str(self.free_doc["stats"]["free_canonical_models"]), str(len(self.gpu_doc["rates"]))]:
+            self.assertIn(needle, hub_desc)
+
+    def test_json_ld_hub_website_organization_and_dataset_sites(self):
+        hub_ld = self._json_ld(ROOT / "index.html")[0]
+        graph = hub_ld.get("@graph") or []
+        types = {g.get("@type") for g in graph}
+        self.assertTrue({"WebSite", "Organization"} <= types, types)
+        website = next(g for g in graph if g.get("@type") == "WebSite")
+        organization = next(g for g in graph if g.get("@type") == "Organization")
+        self.assertEqual(website["url"], self.BASE + "/")
+        self.assertEqual(organization["url"], self.BASE + "/")
+        self.assertIn("https://github.com/champzzang77/ai-pricing-network", organization.get("sameAs", []))
+
+        expected_counts = {
+            "llm-pricing": str(self.models_doc["stats"]["canonical_models"]),
+            "free-tiers": str(self.free_doc["stats"]["free_canonical_models"]),
+            "gpu-rates": str(len(self.gpu_doc["rates"])),
+        }
+        for slug in self.SITE_SLUGS:
+            ld = self._json_ld(ROOT / "sites" / slug / "index.html")[0]
+            self.assertEqual(ld["@type"], "Dataset", slug)
+            self.assertEqual(ld["url"], f"{self.BASE}/sites/{slug}/")
+            self.assertIn(expected_counts[slug], ld["description"], slug)
+            self.assertTrue(str(ld.get("license", "")).startswith("http"), slug)
+            self.assertIs(ld.get("isAccessibleForFree"), True, slug)
+            dist = {d["encodingFormat"]: d["contentUrl"] for d in ld["distribution"]}
+            self.assertEqual(dist["application/json"], f"{self.BASE}/sites/{slug}/data.json")
+            self.assertEqual(dist["text/csv"], f"{self.BASE}/sites/{slug}/data.csv")
+            self.assertTrue((ROOT / "sites" / slug / "data.csv").exists())
+
+    def test_csv_exports_match_dataset_counts(self):
+        expected = {
+            "llm-pricing": len(self.models_doc["models"]),
+            "free-tiers": len(self.free_doc["free_tiers"]),
+            "gpu-rates": len(self.gpu_doc["rates"]),
+        }
+        for slug, n in expected.items():
+            with (ROOT / "sites" / slug / "data.csv").open(encoding="utf-8", newline="") as f:
+                rows = list(csv.reader(f))
+            self.assertEqual(len(rows) - 1, n, slug)
+            self.assertGreater(len(rows[0]), 5, slug)
+            self.assertEqual(len(set(rows[0])), len(rows[0]), f"duplicate CSV header in {slug}")
+            data = load(f"sites/{slug}/data.json")
+            self.assertEqual(data["links"]["data_csv"], f"{self.BASE}/sites/{slug}/data.csv")
+        with (ROOT / "sites/gpu-rates/data.csv").open(encoding="utf-8", newline="") as f:
+            header = next(csv.reader(f))
+        for col in ["provider", "gpu_model", "price_per_gpu_hour_usd", "source_url", "status"]:
+            self.assertIn(col, header)
+
+    def test_bundle_includes_robots_sitemap_and_passes_seo_checks(self):
+        import tempfile
+        import build_pages_bundle as bpb
+        with tempfile.TemporaryDirectory() as td:
+            out = Path(td) / "_site"
+            res = bpb.assemble(ROOT, out)
+            self.assertEqual(res["missing"], [])
+            self.assertTrue((out / "robots.txt").exists())
+            self.assertTrue((out / "sitemap.xml").exists())
+            self.assertTrue((out / "sites" / "llm-pricing" / "data.csv").exists())
+            self.assertTrue(res["gpu_rates"]["ok"], res["gpu_rates"]["errors"])
+            self.assertTrue(res["seo"]["ok"], res["seo"]["errors"])
+            self.assertFalse(res["seo"]["analytics_enabled"])
+            self.assertGreaterEqual(res["seo"]["sitemap_urls"], 16)
+            # check_seo fails if an analytics script leaks while analytics is disabled
+            hub = out / "index.html"
+            hub.write_text(
+                hub.read_text(encoding="utf-8")
+                + '<script defer src="https://static.cloudflareinsights.com/beacon.min.js"></script>',
+                encoding="utf-8",
+            )
+            bad = bpb.check_seo(out, load("config/analytics.json"))
+            self.assertFalse(bad["ok"])
+            self.assertTrue(any("analytics" in e for e in bad["errors"]))
+
+
+class AnalyticsSlotTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import build_sites as bs
+        cls.bs = bs
+        cls.cfg = load("config/analytics.json")
+
+    def test_config_is_disabled_cloudflare_placeholder_with_both_providers(self):
+        self.assertIs(self.cfg["enabled"], False)
+        self.assertEqual(self.cfg["provider"], "cloudflare_web_analytics")
+        self.assertEqual(self.cfg["cloudflare_web_analytics"]["beacon_token"], "")
+        self.assertEqual(self.cfg["goatcounter"]["site_code"], "")
+        self.assertIn("beacon_token", self.cfg["cloudflare_web_analytics"])
+        self.assertIn("site_code", self.cfg["goatcounter"])
+
+    def test_disabled_config_injects_nothing(self):
+        self.assertEqual(self.bs.analytics_script_html(self.cfg), "")
+        self.assertEqual(self.bs.analytics_script_html({**self.cfg, "enabled": False}), "")
+        self.assertEqual(self.bs.analytics_script_html(None), "")
+        self.assertEqual(self.bs.analytics_script_html({}), "")
+
+    def test_placeholder_or_malformed_credentials_are_ignored(self):
+        for token in ["", "REPLACE_WITH_BEACON_TOKEN", "YOUR_TOKEN_HERE", "placeholder-token-123", "TODO_TOKEN", "abc def", "a", "<script>"]:
+            cfg = {"enabled": True, "provider": "cloudflare_web_analytics", "cloudflare_web_analytics": {"beacon_token": token}}
+            self.assertEqual(self.bs.analytics_script_html(cfg), "", token)
+        for code in ["", "REPLACE_WITH_SITE_CODE", "UPPERBAD", "my code", "-bad", "a"]:
+            cfg = {"enabled": True, "provider": "goatcounter", "goatcounter": {"site_code": code}}
+            self.assertEqual(self.bs.analytics_script_html(cfg), "", code)
+        self.assertEqual(self.bs.analytics_script_html({"enabled": True, "provider": "unknown", "cloudflare_web_analytics": {"beacon_token": "a1b2c3d4e5f60718"}}), "")
+
+    def test_enabled_with_real_value_injects_expected_script(self):
+        cf = {"enabled": True, "provider": "cloudflare_web_analytics", "cloudflare_web_analytics": {"beacon_token": "a1b2c3d4e5f60718293a4b5c6d7e8f90"}}
+        tag = self.bs.analytics_script_html(cf)
+        self.assertIn("https://static.cloudflareinsights.com/beacon.min.js", tag)
+        self.assertIn('data-cf-beacon=\'{"token": "a1b2c3d4e5f60718293a4b5c6d7e8f90"}\'', tag)
+        self.assertTrue(tag.startswith("<script") and tag.endswith("</script>"))
+        gc = {"enabled": True, "provider": "goatcounter", "goatcounter": {"site_code": "aipricing"}}
+        tag2 = self.bs.analytics_script_html(gc)
+        self.assertIn('data-goatcounter="https://aipricing.goatcounter.com/count"', tag2)
+        self.assertIn("https://gc.zgo.at/count.js", tag2)
+        head = self.bs.render_head_seo(
+            sites_cfg=load("config/sites.json"), canonical_url="https://example.org/", title="t", description="d", analytics_cfg=cf
+        )
+        self.assertIn("cloudflareinsights", head)
+
+    def test_generated_pages_ship_no_analytics_script_while_disabled(self):
+        targets = [ROOT / "index.html"] + [ROOT / "sites" / s / "index.html" for s in ["llm-pricing", "free-tiers", "gpu-rates"]]
+        for p in targets:
+            text = p.read_text(encoding="utf-8")
+            for needle in ["cloudflareinsights", "beacon.min.js", "goatcounter", "gc.zgo.at", "data-cf-beacon"]:
+                self.assertNotIn(needle, text, f"{p} leaked {needle}")
+        head = self.bs.render_head_seo(
+            sites_cfg=load("config/sites.json"), canonical_url="https://example.org/", title="t", description="d", analytics_cfg=self.cfg
+        )
+        self.assertNotIn("<script", head)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "enabled": false,
+  "provider": "cloudflare_web_analytics",
+  "note": "Visitor analytics is OFF. No script is injected into any page until enabled=true AND the selected provider has a real credential. To enable Cloudflare Web Analytics: paste the site's beacon token into cloudflare_web_analytics.beacon_token and set enabled=true. To use GoatCounter instead: set provider=\"goatcounter\", fill goatcounter.site_code (the subdomain part of https://<site_code>.goatcounter.com), and set enabled=true. Then run python3 scripts/build_sites.py. Empty, placeholder (REPLACE_WITH / PLACEHOLDER / YOUR_ / TODO / CHANGEME) or malformed values are ignored and no script is injected.",
+  "cloudflare_web_analytics": {
+    "beacon_token": "",
+    "script_url": "https://static.cloudflareinsights.com/beacon.min.js",
+    "docs": "https://developers.cloudflare.com/web-analytics/"
+  },
+  "goatcounter": {
+    "site_code": "",
+    "script_url": "https://gc.zgo.at/count.js",
+    "docs": "https://www.goatcounter.com/help/start"
+  }
+}

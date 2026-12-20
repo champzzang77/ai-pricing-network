@@ -4,7 +4,7 @@
   "title": "GPU Cloud & Inference Rate Comparison",
   "description": "Machine-readable index of GPU cloud hourly rates (USD per GPU-hour) from Vast.ai, RunPod, Lambda, DigitalOcean and CoreWeave, with VRAM, billing type, plan, source URL and collection time. No prices are estimated.",
   "canonical_url": "https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/",
-  "generated_at": "2026-12-19T23:51:19Z",
+  "generated_at": "2026-12-20T00:00:15Z",
   "collected_at": "2026-12-19T23:36:20Z",
   "currency": "USD",
   "unit": "USD per GPU per hour (price_per_gpu_hour_usd); price_per_hour_usd is the full-instance hourly price when instance-billed",
@@ -3274,6 +3274,7 @@
   "links": {
     "html": "https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/index.html",
     "data_json": "https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/data.json",
+    "data_csv": "https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/data.csv",
     "llms_txt": "https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/llms.txt",
     "index_md": "https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/index.md",
     "redirect_base": "https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/go/{provider}/"
