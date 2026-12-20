@@ -346,8 +346,157 @@
         "free_flag": []
       },
       "compared_against": "2026-12-20T07:22:18Z"
+    },
+    {
+      "run_id": "2026-12-20T19:22:44Z",
+      "baseline_snapshot_created": false,
+      "type": "price_diff",
+      "changed": true,
+      "summary": {
+        "models_compared": 451,
+        "added": 0,
+        "removed": 0,
+        "price_changes": 21,
+        "context_changes": 0,
+        "free_flag_changes": 0
+      },
+      "changes": {
+        "price": [
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1214:batch",
+            "field": "input_per_1m",
+            "old": 0.05,
+            "new": 0.045
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1214:batch",
+            "field": "output_per_1m",
+            "old": 0.15,
+            "new": 0.2
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1214:batch",
+            "field": "cache_read_per_1m",
+            "old": 0.0,
+            "new": 0.002
+          },
+          {
+            "id": "google/gemma-3-4b-it",
+            "field": "input_per_1m",
+            "old": 0.05,
+            "new": 0.04
+          },
+          {
+            "id": "google/gemma-3-4b-it",
+            "field": "output_per_1m",
+            "old": 0.1,
+            "new": 0.05
+          },
+          {
+            "id": "google/gemma-3-4b-it",
+            "field": "cache_read_per_1m",
+            "old": null,
+            "new": 0.02
+          },
+          {
+            "id": "minimax/minimax-m3.1-flash",
+            "field": "input_per_1m",
+            "old": 0.15,
+            "new": 0.075
+          },
+          {
+            "id": "minimax/minimax-m3.1-flash",
+            "field": "output_per_1m",
+            "old": 0.6,
+            "new": 0.3
+          },
+          {
+            "id": "minimax/minimax-m3.1-flash",
+            "field": "cache_read_per_1m",
+            "old": 0.015,
+            "new": 0.0075
+          },
+          {
+            "id": "qwen/qwen3.5-9b",
+            "field": "input_per_1m",
+            "old": 0.085,
+            "new": 0.071
+          },
+          {
+            "id": "qwen/qwen3.5-9b",
+            "field": "output_per_1m",
+            "old": 0.125,
+            "new": 0.105
+          },
+          {
+            "id": "qwen/qwen3.5-9b",
+            "field": "cache_read_per_1m",
+            "old": 0.0765,
+            "new": 0.064
+          },
+          {
+            "id": "qwen/qwen3.6-35b-a3b",
+            "field": "input_per_1m",
+            "old": 0.117,
+            "new": 0.12
+          },
+          {
+            "id": "qwen/qwen3.6-35b-a3b",
+            "field": "output_per_1m",
+            "old": 0.878,
+            "new": 0.9
+          },
+          {
+            "id": "qwen/qwen3.6-35b-a3b",
+            "field": "cache_read_per_1m",
+            "old": 0.105,
+            "new": 0.108
+          },
+          {
+            "id": "z-ai/glm-5.1",
+            "field": "input_per_1m",
+            "old": 0.94,
+            "new": 0.966
+          },
+          {
+            "id": "z-ai/glm-5.1",
+            "field": "output_per_1m",
+            "old": 2.95,
+            "new": 3.036
+          },
+          {
+            "id": "z-ai/glm-5.1",
+            "field": "cache_read_per_1m",
+            "old": 0.17014,
+            "new": 0.1794
+          },
+          {
+            "id": "z-ai/glm-5.1:tee",
+            "field": "input_per_1m",
+            "old": 0.94,
+            "new": 1.25
+          },
+          {
+            "id": "z-ai/glm-5.1:tee",
+            "field": "output_per_1m",
+            "old": 2.95,
+            "new": 4.0
+          },
+          {
+            "id": "z-ai/glm-5.1:tee",
+            "field": "cache_read_per_1m",
+            "old": 0.17014,
+            "new": 0.2
+          }
+        ],
+        "added": [],
+        "removed": [],
+        "context": [],
+        "free_flag": []
+      },
+      "compared_against": "2026-12-20T13:22:39Z"
     }
   ],
-  "updated_at": "2026-12-20T13:22:39Z",
+  "updated_at": "2026-12-20T19:22:44Z",
   "note": "Each run compares normalized prices/context/free flags by canonical model id against data/snapshots/latest.json (alias entries starting with '~' are excluded from diffs). The first entry is the baseline snapshot."
 }

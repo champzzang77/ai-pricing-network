@@ -2,7 +2,7 @@
 > Open, machine-readable pricing data for AI models, free tiers, and compute.
 
 Canonical: https://champzzang77.github.io/ai-pricing-network/
-Data source: OpenRouter Models API (https://openrouter.ai/api/v1/models) — fetched 2026-12-20T13:22:39Z
+Data source: OpenRouter Models API (https://openrouter.ai/api/v1/models) — fetched 2026-12-20T19:22:44Z
 Refresh: automatic every 6 hours via GitHub Actions (cron '0 */6 * * *' UTC): fetch → diff → rebuild → deploy.
 Unit: USD per 1,000,000 tokens unless a field name says per_request.
 No prices are estimated; all LLM price values come from the live API response.
@@ -29,8 +29,8 @@ No prices are estimated; all LLM price values come from the live API response.
 - Free entries: 15 (13 canonical)
 - Models with tiered/time price overrides: 80
 - Provider endpoints cached for 10 featured models
-- GPU cloud rates: LIVE DATA — 127 verified rows from 5 providers (42 GPU models), collected 2026-12-20T13:22:52Z (status: live)
-- Diff log runs recorded: 5 (latest: price_diff)
+- GPU cloud rates: LIVE DATA — 126 verified rows from 5 providers (41 GPU models), collected 2026-12-20T19:22:56Z (status: live)
+- Diff log runs recorded: 6 (latest: price_diff)
 
 ## Usage notes
 - Start with a site's llms.txt or data.json; the LLM Pricing site is the main catalog.

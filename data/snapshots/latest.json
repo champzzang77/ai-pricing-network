@@ -1,5 +1,5 @@
 {
-  "captured_at": "2026-12-20T13:22:39Z",
+  "captured_at": "2026-12-20T19:22:44Z",
   "count": 451,
   "models": {
     "prime-intellect/intellect-4": {
@@ -201,11 +201,11 @@
       "is_free": false,
       "is_variable_priced": false,
       "context_length": 1048576,
-      "max_completion_tokens": 384000,
+      "max_completion_tokens": 943718,
       "price": {
-        "input_per_1m": 0.05,
-        "output_per_1m": 0.15,
-        "cache_read_per_1m": 0.0,
+        "input_per_1m": 0.045,
+        "output_per_1m": 0.2,
+        "cache_read_per_1m": 0.002,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -1307,9 +1307,9 @@
       "context_length": 1048576,
       "max_completion_tokens": 524288,
       "price": {
-        "input_per_1m": 0.15,
-        "output_per_1m": 0.6,
-        "cache_read_per_1m": 0.015,
+        "input_per_1m": 0.075,
+        "output_per_1m": 0.3,
+        "cache_read_per_1m": 0.0075,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -3947,9 +3947,9 @@
       "context_length": 262144,
       "max_completion_tokens": 65536,
       "price": {
-        "input_per_1m": 0.117,
-        "output_per_1m": 0.878,
-        "cache_read_per_1m": 0.105,
+        "input_per_1m": 0.12,
+        "output_per_1m": 0.9,
+        "cache_read_per_1m": 0.108,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -4153,11 +4153,11 @@
       "is_free": false,
       "is_variable_priced": false,
       "context_length": 204800,
-      "max_completion_tokens": 65535,
+      "max_completion_tokens": 128000,
       "price": {
-        "input_per_1m": 0.94,
-        "output_per_1m": 2.95,
-        "cache_read_per_1m": 0.17014,
+        "input_per_1m": 0.966,
+        "output_per_1m": 3.036,
+        "cache_read_per_1m": 0.1794,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -4171,9 +4171,9 @@
       "context_length": 202752,
       "max_completion_tokens": 65535,
       "price": {
-        "input_per_1m": 0.94,
-        "output_per_1m": 2.95,
-        "cache_read_per_1m": 0.17014,
+        "input_per_1m": 1.25,
+        "output_per_1m": 4.0,
+        "cache_read_per_1m": 0.2,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -4539,9 +4539,9 @@
       "context_length": 262144,
       "max_completion_tokens": 40960,
       "price": {
-        "input_per_1m": 0.085,
-        "output_per_1m": 0.125,
-        "cache_read_per_1m": 0.0765,
+        "input_per_1m": 0.071,
+        "output_per_1m": 0.105,
+        "cache_read_per_1m": 0.064,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -6425,11 +6425,11 @@
       "is_free": false,
       "is_variable_priced": false,
       "context_length": 131072,
-      "max_completion_tokens": 16384,
+      "max_completion_tokens": 117964,
       "price": {
-        "input_per_1m": 0.05,
-        "output_per_1m": 0.1,
-        "cache_read_per_1m": null,
+        "input_per_1m": 0.04,
+        "output_per_1m": 0.05,
+        "cache_read_per_1m": 0.02,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
