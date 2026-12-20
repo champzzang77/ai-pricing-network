@@ -8,15 +8,15 @@ Re-check `data/` and the live site before posting — the GitHub Actions pipelin
 
 | Figure | Value | Source |
 | --- | ---: | --- |
-| LLM data fetch | 2026-12-19T19:22:20Z | `data/models.json` → `generated_at` |
+| LLM data fetch | 2026-12-20T07:22:18Z | `data/models.json` → `generated_at` |
 | Canonical LLM models | 451 (479 API entries incl. 28 aliases) | `data/models.json` → `stats` |
 | Providers (LLM) | 58 | `data/models.json` → `stats.providers` |
 | Free models | 13 canonical free models ($0 in/out); 15 free entries incl. 2 aliases; 8 providers | `data/free_tiers.json` → `stats` |
 | Free-variant rate limits | 20 req/min; 50 req/day with <10 credits purchased; 1,000 req/day with ≥10 credits | `data/free_tiers.json` → `rate_limit_policy` (OpenRouter Limits docs, verified 2026-12-19) |
-| GPU cloud rates | 134 verified rows | `data/gpu_rates.json` → `rates` |
+| GPU cloud rates | 127 verified rows | `data/gpu_rates.json` → `rates` |
 | GPU providers | 5 — Vast.ai, RunPod, Lambda, DigitalOcean, CoreWeave | `data/gpu_rates.json` → `providers` |
-| GPU models covered | 42 | `data/gpu_rates.json` → `status.gpus_covered` |
-| GPU collection time | 2026-12-19T23:36:20Z | `data/gpu_rates.json` → `generated_at` |
+| GPU models covered | 43 | `data/gpu_rates.json` → `status.gpus_covered` |
+| GPU collection time | 2026-12-20T07:22:31Z | `data/gpu_rates.json` → `generated_at` |
 | Refresh cadence | every 6 hours (`cron: '0 */6 * * *'` UTC) | `.github/workflows/update-and-deploy.yml` |
 | MCP server | public stdio MCP server, stdlib-only Python, JSON-RPC 2.0; tools: `get_model_price`, `list_free_tiers`, `compare_providers` | `mcp/server.py`, `mcp/tools.json` |
 
@@ -56,10 +56,10 @@ On Hacker News and Reddit, link to the hub/repo (not directly to `/go/...` affil
 ```
 I built AI Pricing Network — a small static data project that tracks AI pricing from public sources, refreshed every 6 hours by GitHub Actions. It is three interlinked sites plus machine-readable files, and the raw data is in the repo.
 
-Current snapshot (2026-12-19 UTC):
+Current snapshot (2026-12-20 UTC):
 - 451 canonical LLM models (479 API entries including 28 aliases) from 58 providers, with input/output/cached input prices in USD per 1M tokens, context windows, batch/TEE/free variants, and a price-change log. Source: OpenRouter's public Models API — every price is converted directly from the API response; nothing is estimated.
 - 13 canonical free models ($0 input and output per token) with context windows, max output tokens, modalities, and OpenRouter's published free-variant rate limits (20 requests/min; 50 or 1,000 requests/day depending on credits purchased).
-- 134 verified GPU cloud rates across 5 providers (Vast.ai, RunPod, Lambda, DigitalOcean, CoreWeave) and 42 GPU models, each row carrying its source URL and collection timestamp. Vast.ai rows are marketplace lowest/median offers, not list prices.
+- 127 verified GPU cloud rates across 5 providers (Vast.ai, RunPod, Lambda, DigitalOcean, CoreWeave) and 43 GPU models, each row carrying its source URL and collection timestamp. Vast.ai rows are marketplace lowest/median offers, not list prices.
 
 What might be interesting to the HN crowd:
 - Everything a human sees is also published as JSON and CSV per site, llms.txt files, a JSON Schema (api/schema.json), and a stdlib-only stdio MCP server with three tools: get_model_price, list_free_tiers, compare_providers.
@@ -73,7 +73,7 @@ Links:
 
 Disclosure: I built this and the site includes clearly labeled affiliate links (Railway, Novita AI, RunPod); I may earn a commission if you sign up through them, at no extra cost to you. Sponsors don't affect prices or rankings.
 
-Limitations worth knowing: LLM prices are the OpenRouter Models API list prices (not direct contracts from every lab); provider display names come from the API response; GPU rates are a point-in-time snapshot (collected 2026-12-19T23:36:20Z) and Vast.ai rows are live marketplace offers that move continuously. If a GPU source fails, its rows are omitted rather than guessed.
+Limitations worth knowing: LLM prices are the OpenRouter Models API list prices (not direct contracts from every lab); provider display names come from the API response; GPU rates are a point-in-time snapshot (collected 2026-12-20T07:22:31Z) and Vast.ai rows are live marketplace offers that move continuously. If a GPU source fails, its rows are omitted rather than guessed.
 
 Feedback welcome — especially on the data definitions and the MCP server.
 ```
@@ -94,10 +94,10 @@ Hi r/LocalLLaMA,
 
 I've been tracking LLM pricing and got tired of checking provider pages one by one, so I built AI Pricing Network: three small static sites plus open data files, refreshed every 6 hours by GitHub Actions from public sources.
 
-What's in it right now (snapshot from 2026-12-19 UTC):
+What's in it right now (snapshot from 2026-12-20 UTC):
 - LLM Token Pricing Index — 451 canonical models (479 API entries including 28 aliases) from 58 providers, with input/output/cached input prices in USD per 1M tokens, context windows, standard/batch/TEE/free variants, conditional price overrides, and a price-change log. Source: OpenRouter's public Models API.
 - Free Tiers & Limits Index — 13 canonical free models ($0 input and output per token) with context windows, max output, modalities, and OpenRouter's published :free rate limits (20 req/min; 50/day under 10 credits purchased, 1,000/day at 10+ credits).
-- GPU Cloud Rate Comparison — 134 verified rates from 5 providers (Vast.ai, RunPod, Lambda, DigitalOcean, CoreWeave) across 42 GPU models; every row has its source URL and collection timestamp. Vast.ai rows are marketplace lowest/median offers, not list prices.
+- GPU Cloud Rate Comparison — 127 verified rates from 5 providers (Vast.ai, RunPod, Lambda, DigitalOcean, CoreWeave) across 43 GPU models; every row has its source URL and collection timestamp. Vast.ai rows are marketplace lowest/median offers, not list prices.
 
 For agents/tooling: every page also has data.json + data.csv, an llms.txt guide, a JSON Schema, and a stdlib-only stdio MCP server with get_model_price, list_free_tiers, and compare_providers.
 
@@ -110,7 +110,7 @@ Links:
 
 Disclosure: I built this site and it includes clearly labeled affiliate links (Railway, Novita AI, RunPod) — I may earn a commission if you sign up through them, at no extra cost to you. Sponsors don't affect prices or rankings, and the data is open in the repo.
 
-Caveats: LLM prices are OpenRouter list prices, not direct lab contracts; GPU rates are a snapshot (collected 2026-12-19T23:36:20Z) and marketplace offers fluctuate; per-request media models like Lyria show $0 token prices but are marked not-free and excluded from the free list.
+Caveats: LLM prices are OpenRouter list prices, not direct lab contracts; GPU rates are a snapshot (collected 2026-12-20T07:22:31Z) and marketplace offers fluctuate; per-request media models like Lyria show $0 token prices but are marked not-free and excluded from the free list.
 
 Happy to hear what's missing — direct-from-lab free tiers and more GPU sources are on the Phase 2 list.
 ```
@@ -131,10 +131,10 @@ Hi r/selfhosted,
 
 I built AI Pricing Network as a static, self-hostable data project: a Python pipeline pulls public pricing data, renders three interlinked static sites, and publishes structured files for machines.
 
-What it publishes (snapshot 2026-12-19 UTC):
+What it publishes (snapshot 2026-12-20 UTC):
 - 451 canonical LLM models from 58 providers — USD per 1M token prices, context windows, variants, price-change log (source: OpenRouter public Models API).
 - 13 canonical free models ($0 in/out) plus OpenRouter's published free-variant rate limits.
-- 134 verified GPU cloud rates from 5 providers (Vast.ai, RunPod, Lambda, DigitalOcean, CoreWeave) across 42 GPU models, each row with source_url + fetched_at.
+- 127 verified GPU cloud rates from 5 providers (Vast.ai, RunPod, Lambda, DigitalOcean, CoreWeave) across 43 GPU models, each row with source_url + fetched_at.
 - Per-site data.json and data.csv, llms.txt guides, api/network.json, api/schema.json, and a stdlib-only Python stdio MCP server (JSON-RPC 2.0; tools: get_model_price, list_free_tiers, compare_providers).
 
 Self-hosting / privacy notes:
@@ -149,7 +149,7 @@ Links:
 
 Disclosure: I built this site and it includes clearly labeled affiliate links (Railway, Novita AI, RunPod) — I may earn a commission if you sign up through them, at no extra cost to you. Sponsors don't affect prices or rankings; the datasets are open in the repo.
 
-Limitations: GPU rates are a point-in-time snapshot (collected 2026-12-19T23:36:20Z) and Vast.ai rows are marketplace offers; LLM prices come from OpenRouter's Models API. Feedback welcome.
+Limitations: GPU rates are a point-in-time snapshot (collected 2026-12-20T07:22:31Z) and Vast.ai rows are marketplace offers; LLM prices come from OpenRouter's Models API. Feedback welcome.
 ```
 
 ---
@@ -176,11 +176,11 @@ AI pricing changes constantly, and most of it is published as human-facing table
 
 ## What is in the data
 
-At the time of writing (snapshot 2026-12-19 UTC):
+At the time of writing (snapshot 2026-12-20 UTC):
 
 - **451 canonical LLM models** (479 API entries including 28 aliases) from **58 providers** — input/output/cached input prices in USD per 1M tokens, context windows, standard/batch/TEE/free variants, conditional price overrides, and a price-change log. Source: [OpenRouter's public Models API](https://openrouter.ai/api/v1/models).
 - **13 canonical free models** ($0 input and output per token) with context windows, max output tokens, modalities, and OpenRouter's published `:free` rate limits (20 req/min; 50 req/day under 10 credits purchased, 1,000 req/day at 10+).
-- **134 verified GPU cloud rates** across **5 providers** (Vast.ai, RunPod, Lambda, DigitalOcean, CoreWeave) and **42 GPU models**, each row carrying `source_url` and a collection timestamp. Vast.ai rows are marketplace lowest/median offers; no price is estimated.
+- **127 verified GPU cloud rates** across **5 providers** (Vast.ai, RunPod, Lambda, DigitalOcean, CoreWeave) and **43 GPU models**, each row carrying `source_url` and a collection timestamp. Vast.ai rows are marketplace lowest/median offers; no price is estimated.
 
 Live sites:
 - Hub: https://champzzang77.github.io/ai-pricing-network/
@@ -221,7 +221,7 @@ Analytics is **off** by design. `config/analytics.json` defines a Cloudflare Web
 
 - Repo: https://github.com/champzzang77/ai-pricing-network
 - LLM prices are OpenRouter Models API list prices (not direct lab contracts); provider names come from the API.
-- GPU rates are a point-in-time snapshot collected 2026-12-19T23:36:20Z; Vast.ai rows are live marketplace offers that move continuously.
+- GPU rates are a point-in-time snapshot collected 2026-12-20T07:22:31Z; Vast.ai rows are live marketplace offers that move continuously.
 - Per-request media models (for example Lyria) show $0 token prices but are excluded from the free list and marked not-free.
 
 ---
