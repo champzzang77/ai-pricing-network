@@ -4,7 +4,7 @@
   "title": "AI Free Tiers & Limits Index",
   "description": "Index of AI models that are free to call ($0 input and output per token) with context window, max output tokens, modality, and OpenRouter free-variant rate limits.",
   "canonical_url": "https://champzzang77.github.io/ai-pricing-network/sites/free-tiers/",
-  "generated_at": "2026-12-20T00:00:15Z",
+  "generated_at": "2026-12-20T00:14:15Z",
   "source": {
     "name": "OpenRouter Models API",
     "url": "https://openrouter.ai/api/v1/models",
