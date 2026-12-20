@@ -2,7 +2,7 @@
 
 > Models available at $0 per token on OpenRouter, with context limits, output limits, modalities, and the platform's free-variant rate limits.
 
-- Source: OpenRouter Models API — https://openrouter.ai/api/v1/models (fetched 2026-12-20T07:22:18Z)
+- Source: OpenRouter Models API — https://openrouter.ai/api/v1/models (fetched 2026-12-20T13:22:39Z)
 - Rate limits: https://openrouter.ai/docs/api_reference/limits (verified 2026-12-19)
 - Free canonical models: 13 · free alias entries: 2 · providers: 8
 

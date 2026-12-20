@@ -251,8 +251,103 @@
         "free_flag": []
       },
       "compared_against": "2026-12-20T01:22:49Z"
+    },
+    {
+      "run_id": "2026-12-20T13:22:39Z",
+      "baseline_snapshot_created": false,
+      "type": "price_diff",
+      "changed": true,
+      "summary": {
+        "models_compared": 451,
+        "added": 0,
+        "removed": 0,
+        "price_changes": 12,
+        "context_changes": 0,
+        "free_flag_changes": 0
+      },
+      "changes": {
+        "price": [
+          {
+            "id": "amazon/ergo-1.0",
+            "field": "input_per_1m",
+            "old": 0.78,
+            "new": 1.0
+          },
+          {
+            "id": "amazon/ergo-1.0",
+            "field": "output_per_1m",
+            "old": 2.34,
+            "new": 3.0
+          },
+          {
+            "id": "amazon/ergo-1.0",
+            "field": "cache_read_per_1m",
+            "old": 0.02574,
+            "new": 0.03
+          },
+          {
+            "id": "moonshotai/kimi-k2.5",
+            "field": "input_per_1m",
+            "old": 0.6,
+            "new": 0.5
+          },
+          {
+            "id": "moonshotai/kimi-k2.5",
+            "field": "output_per_1m",
+            "old": 3.0,
+            "new": 2.5
+          },
+          {
+            "id": "moonshotai/kimi-k2.5",
+            "field": "cache_read_per_1m",
+            "old": null,
+            "new": 0.15
+          },
+          {
+            "id": "qwen/qwen3.5-35b-a3b",
+            "field": "input_per_1m",
+            "old": 0.15,
+            "new": 0.065
+          },
+          {
+            "id": "qwen/qwen3.5-35b-a3b",
+            "field": "output_per_1m",
+            "old": 1.0,
+            "new": 0.75
+          },
+          {
+            "id": "qwen/qwen3.5-35b-a3b",
+            "field": "cache_read_per_1m",
+            "old": 0.05,
+            "new": 0.0325
+          },
+          {
+            "id": "qwen/qwen3.6-35b-a3b",
+            "field": "input_per_1m",
+            "old": 0.12,
+            "new": 0.117
+          },
+          {
+            "id": "qwen/qwen3.6-35b-a3b",
+            "field": "output_per_1m",
+            "old": 0.9,
+            "new": 0.878
+          },
+          {
+            "id": "qwen/qwen3.6-35b-a3b",
+            "field": "cache_read_per_1m",
+            "old": 0.108,
+            "new": 0.105
+          }
+        ],
+        "added": [],
+        "removed": [],
+        "context": [],
+        "free_flag": []
+      },
+      "compared_against": "2026-12-20T07:22:18Z"
     }
   ],
-  "updated_at": "2026-12-20T07:22:18Z",
+  "updated_at": "2026-12-20T13:22:39Z",
   "note": "Each run compares normalized prices/context/free flags by canonical model id against data/snapshots/latest.json (alias entries starting with '~' are excluded from diffs). The first entry is the baseline snapshot."
 }
