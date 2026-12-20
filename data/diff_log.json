@@ -229,8 +229,30 @@
         "free_flag": []
       },
       "compared_against": "2026-12-19T19:22:20Z"
+    },
+    {
+      "run_id": "2026-12-20T07:22:18Z",
+      "baseline_snapshot_created": false,
+      "type": "no_change",
+      "changed": false,
+      "summary": {
+        "models_compared": 451,
+        "added": 0,
+        "removed": 0,
+        "price_changes": 0,
+        "context_changes": 0,
+        "free_flag_changes": 0
+      },
+      "changes": {
+        "price": [],
+        "added": [],
+        "removed": [],
+        "context": [],
+        "free_flag": []
+      },
+      "compared_against": "2026-12-20T01:22:49Z"
     }
   ],
-  "updated_at": "2026-12-20T01:22:49Z",
+  "updated_at": "2026-12-20T07:22:18Z",
   "note": "Each run compares normalized prices/context/free flags by canonical model id against data/snapshots/latest.json (alias entries starting with '~' are excluded from diffs). The first entry is the baseline snapshot."
 }
