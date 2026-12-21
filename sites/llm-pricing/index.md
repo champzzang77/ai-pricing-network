@@ -3,8 +3,8 @@
 > Input, output, and cache token prices per 1M tokens for every model listed on OpenRouter — with a baseline snapshot for future price-change diffs.
 
 - Source: OpenRouter Models API — https://openrouter.ai/api/v1/models
-- Fetched: 2026-12-21T07:22:17Z
-- Canonical models: 452 (API entries: 480, aliases: 28)
+- Fetched: 2026-12-21T13:22:28Z
+- Canonical models: 453 (API entries: 482, aliases: 29)
 - Providers: 58 · Free entries: 15 · Batch variants: 91
 - Unit: USD per 1M tokens
 
@@ -25,17 +25,17 @@
 | DeepSeek: DeepSeek V4 Pro 0423 | `deepseek/deepseek-v4-pro` | DeepSeek | $0.888188 | $1.51 | $0.20 | 1.05M | DeepSeek pro |
 | SpaceXSI: Grok 4.7 | `x-ai/grok-4.7` | SpaceXSI | $2.00 | $6.00 | $0.50 | 500K | xAI |
 | Qwen: Qwen3 Coder 480B A35B | `qwen/qwen3-coder` | Qwen | $0.30 | $1.00 | $0.10 | 262K | Qwen open-weight |
-| Z.ai: GLM 5.3 | `z-ai/glm-5.3` | Z.ai | $0.0697 | $1.40 | $0.0689 | 1.05M | Z.ai open-weight |
+| Z.ai: GLM 5.3 | `z-ai/glm-5.3` | Z.ai | $0.0774 | $1.55 | $0.0765 | 1.05M | Z.ai open-weight |
 | Mistral: Mistral 5 Flash | `mistralai/mistral-5-flash` | Mistral | $0.084 | $0.24 | $0.01 | 1.05M | Mistral |
-| MoonshotAI: Kimi K3.1 Pro | `moonshotai/kimi-k3.1-pro` | MoonshotAI | $0.207 | $8.10 | $0.155 | 1.05M | Moonshot |
+| MoonshotAI: Kimi K3.1 Pro | `moonshotai/kimi-k3.1-pro` | MoonshotAI | $0.2298 | $8.99 | $0.17205 | 1.05M | Moonshot |
 
 ## Change log
 
+- 2026-12-21T13:22:28Z — price_diff — models compared: 453, price changes: 15
 - 2026-12-21T07:22:17Z — price_diff — models compared: 452, price changes: 11
 - 2026-12-21T01:22:27Z — price_diff — models compared: 451, price changes: 30
 - 2026-12-20T19:22:44Z — price_diff — models compared: 451, price changes: 21
 - 2026-12-20T13:22:39Z — price_diff — models compared: 451, price changes: 12
-- 2026-12-20T07:22:18Z — no_change — models compared: 451, price changes: 0
 
 ## Files
 

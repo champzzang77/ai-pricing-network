@@ -2,15 +2,15 @@
 > Input, output, and cache token prices per 1M tokens for every model listed on OpenRouter — with a baseline snapshot for future price-change diffs.
 
 Canonical: https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/
-Source: OpenRouter Models API (https://openrouter.ai/api/v1/models) — fetched 2026-12-21T07:22:17Z
+Source: OpenRouter Models API (https://openrouter.ai/api/v1/models) — fetched 2026-12-21T13:22:28Z
 Unit: USD per 1,000,000 tokens. Currency: USD.
 No prices are estimated; all values come from the live API response.
 
 ## Key facts
-- Canonical models: 452 (API entries: 480; 28 alias entries start with '~')
+- Canonical models: 453 (API entries: 482; 29 alias entries start with '~')
 - Providers: 58
 - Free entries: 15 (13 canonical)
-- Variants (canonical): standard 335, batch 91, free 12, tee 14
+- Variants (canonical): standard 335, batch 91, free 12, tee 15
 - Models with tiered/time price overrides: 80
 
 ## Machine-readable files
@@ -34,9 +34,9 @@ No prices are estimated; all values come from the live API response.
 - deepseek/deepseek-v4-pro (DeepSeek: DeepSeek V4 Pro 0423): $0.888188 / $1.51 / $0.20, context 1,048,576 [DeepSeek pro]
 - x-ai/grok-4.7 (SpaceXSI: Grok 4.7): $2.00 / $6.00 / $0.50, context 500,000 [xAI]
 - qwen/qwen3-coder (Qwen: Qwen3 Coder 480B A35B): $0.30 / $1.00 / $0.10, context 262,144 [Qwen open-weight]
-- z-ai/glm-5.3 (Z.ai: GLM 5.3): $0.0697 / $1.40 / $0.0689, context 1,048,576 [Z.ai open-weight]
+- z-ai/glm-5.3 (Z.ai: GLM 5.3): $0.0774 / $1.55 / $0.0765, context 1,048,576 [Z.ai open-weight]
 - mistralai/mistral-5-flash (Mistral: Mistral 5 Flash): $0.084 / $0.24 / $0.01, context 1,048,576 [Mistral]
-- moonshotai/kimi-k3.1-pro (MoonshotAI: Kimi K3.1 Pro): $0.207 / $8.10 / $0.155, context 1,048,576 [Moonshot]
+- moonshotai/kimi-k3.1-pro (MoonshotAI: Kimi K3.1 Pro): $0.2298 / $8.99 / $0.17205, context 1,048,576 [Moonshot]
 
 ## Usage notes
 - Use exact IDs (e.g. openai/gpt-6.3-astra). ':batch' = batch pricing, ':tee' = TEE pricing, ':free' = free variant.

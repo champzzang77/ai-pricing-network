@@ -1,6 +1,6 @@
 {
-  "captured_at": "2026-12-21T07:22:17Z",
-  "count": 452,
+  "captured_at": "2026-12-21T13:22:28Z",
+  "count": 453,
   "models": {
     "prime-intellect/intellect-4": {
       "name": "Prime Intellect: INTELLECT-4",
@@ -1291,9 +1291,9 @@
       "context_length": 1048576,
       "max_completion_tokens": 943718,
       "price": {
-        "input_per_1m": 0.207,
-        "output_per_1m": 8.1,
-        "cache_read_per_1m": 0.155,
+        "input_per_1m": 0.2298,
+        "output_per_1m": 8.991,
+        "cache_read_per_1m": 0.17205,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -2587,9 +2587,9 @@
       "context_length": 1048576,
       "max_completion_tokens": 943718,
       "price": {
-        "input_per_1m": 0.0697,
-        "output_per_1m": 1.4,
-        "cache_read_per_1m": 0.0689,
+        "input_per_1m": 0.0774,
+        "output_per_1m": 1.554,
+        "cache_read_per_1m": 0.0765,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -2622,6 +2622,22 @@
         "input_per_1m": 0.0,
         "output_per_1m": 0.0,
         "cache_read_per_1m": null,
+        "cache_write_per_1m": null
+      },
+      "per_request_usd": null
+    },
+    "z-ai/glm-5.3:tee": {
+      "name": "Z.ai: GLM 5.3 (TEE)",
+      "provider": "z-ai",
+      "variant": "tee",
+      "is_free": false,
+      "is_variable_priced": false,
+      "context_length": 1048576,
+      "max_completion_tokens": 943718,
+      "price": {
+        "input_per_1m": 1.8,
+        "output_per_1m": 5.75,
+        "cache_read_per_1m": 0.45,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -2747,9 +2763,9 @@
       "context_length": 1048576,
       "max_completion_tokens": 393216,
       "price": {
-        "input_per_1m": 1.32,
-        "output_per_1m": 3.96,
-        "cache_read_per_1m": 0.044,
+        "input_per_1m": 0.66,
+        "output_per_1m": 1.98,
+        "cache_read_per_1m": 0.022,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -3963,9 +3979,9 @@
       "context_length": 262144,
       "max_completion_tokens": 65536,
       "price": {
-        "input_per_1m": 0.12,
-        "output_per_1m": 0.9,
-        "cache_read_per_1m": 0.108,
+        "input_per_1m": 0.117,
+        "output_per_1m": 0.878,
+        "cache_read_per_1m": 0.105,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -4555,9 +4571,9 @@
       "context_length": 262144,
       "max_completion_tokens": 40960,
       "price": {
-        "input_per_1m": 0.085,
-        "output_per_1m": 0.125,
-        "cache_read_per_1m": 0.0765,
+        "input_per_1m": 0.075,
+        "output_per_1m": 0.11,
+        "cache_read_per_1m": 0.067,
         "cache_write_per_1m": null
       },
       "per_request_usd": null

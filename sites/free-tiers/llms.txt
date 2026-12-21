@@ -2,7 +2,7 @@
 > Models available at $0 per token on OpenRouter, with context limits, output limits, modalities, and the platform's free-variant rate limits.
 
 Canonical: https://champzzang77.github.io/ai-pricing-network/sites/free-tiers/
-Source: OpenRouter Models API (https://openrouter.ai/api/v1/models) — fetched 2026-12-21T07:22:17Z
+Source: OpenRouter Models API (https://openrouter.ai/api/v1/models) — fetched 2026-12-21T13:22:28Z
 Rate-limit source: https://openrouter.ai/docs/api_reference/limits (verified 2026-12-19)
 Definition: is_free = id ends with ':free' OR $0 input+output with no per-request fee.
 
