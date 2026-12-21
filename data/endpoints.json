@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-20T19:22:44Z",
+  "generated_at": "2026-12-21T01:22:27Z",
   "source": {
     "name": "OpenRouter Model Endpoints API",
     "url_template": "https://openrouter.ai/api/v1/models/{model_id}/endpoints",
-    "fetched_at": "2026-12-20T19:22:44Z",
+    "fetched_at": "2026-12-21T01:22:27Z",
     "note": "Per-provider serving endpoints (provider_name, service_tier, quantization, uptime, per-1M prices) for featured models. Prices converted from USD/token to USD/1M tokens."
   },
   "models": {
@@ -123,7 +123,7 @@
             "overrides": []
           },
           "uptime_last_30m": 100,
-          "uptime_last_5m": null,
+          "uptime_last_5m": 100,
           "uptime_last_1d": 100,
           "latency_last_30m": null,
           "throughput_last_30m": null,
@@ -351,54 +351,6 @@
           "supports_implicit_caching": true
         },
         {
-          "provider_name": "Alibaba",
-          "tag": "alibaba",
-          "name": "Alibaba | deepseek/deepseek-v4.1-flash-20260910",
-          "service_tier": null,
-          "quantization": "unknown",
-          "status": 0,
-          "context_length": 1000000,
-          "max_completion_tokens": 393216,
-          "max_prompt_tokens": null,
-          "pricing": {
-            "input_per_1m": 0.09,
-            "output_per_1m": 0.36,
-            "cache_read_per_1m": 0.0018,
-            "cache_write_per_1m": null,
-            "web_search_per_request_usd": null,
-            "overrides": [
-              {
-                "condition": {
-                  "utc_start": 0,
-                  "utc_end": 1400
-                },
-                "pricing": {
-                  "input_per_1m": 0.18,
-                  "output_per_1m": 0.72,
-                  "cache_read_per_1m": 0.0036
-                }
-              },
-              {
-                "condition": {
-                  "utc_start": 1400,
-                  "utc_end": 0
-                },
-                "pricing": {
-                  "input_per_1m": 0.09,
-                  "output_per_1m": 0.36,
-                  "cache_read_per_1m": 0.0018
-                }
-              }
-            ]
-          },
-          "uptime_last_30m": 100,
-          "uptime_last_5m": 100,
-          "uptime_last_1d": 100,
-          "latency_last_30m": null,
-          "throughput_last_30m": null,
-          "supports_implicit_caching": true
-        },
-        {
           "provider_name": "InferenceNet",
           "tag": "inference-net/us",
           "name": "InferenceNet | deepseek/deepseek-v4.1-flash-20260910",
@@ -418,7 +370,7 @@
           },
           "uptime_last_30m": 100,
           "uptime_last_5m": 100,
-          "uptime_last_1d": 99.93055555555556,
+          "uptime_last_1d": 100,
           "latency_last_30m": null,
           "throughput_last_30m": null,
           "supports_implicit_caching": true
@@ -443,7 +395,7 @@
           },
           "uptime_last_30m": 100,
           "uptime_last_5m": 100,
-          "uptime_last_1d": 99.93055555555556,
+          "uptime_last_1d": 100,
           "latency_last_30m": null,
           "throughput_last_30m": null,
           "supports_implicit_caching": true
@@ -615,6 +567,54 @@
             "cache_write_per_1m": null,
             "web_search_per_request_usd": null,
             "overrides": []
+          },
+          "uptime_last_30m": 100,
+          "uptime_last_5m": 100,
+          "uptime_last_1d": 100,
+          "latency_last_30m": null,
+          "throughput_last_30m": null,
+          "supports_implicit_caching": true
+        },
+        {
+          "provider_name": "Alibaba",
+          "tag": "alibaba",
+          "name": "Alibaba | deepseek/deepseek-v4.1-flash-20260910",
+          "service_tier": null,
+          "quantization": "unknown",
+          "status": 0,
+          "context_length": 1000000,
+          "max_completion_tokens": 393216,
+          "max_prompt_tokens": null,
+          "pricing": {
+            "input_per_1m": 0.18,
+            "output_per_1m": 0.72,
+            "cache_read_per_1m": 0.0036,
+            "cache_write_per_1m": null,
+            "web_search_per_request_usd": null,
+            "overrides": [
+              {
+                "condition": {
+                  "utc_start": 0,
+                  "utc_end": 1400
+                },
+                "pricing": {
+                  "input_per_1m": 0.18,
+                  "output_per_1m": 0.72,
+                  "cache_read_per_1m": 0.0036
+                }
+              },
+              {
+                "condition": {
+                  "utc_start": 1400,
+                  "utc_end": 0
+                },
+                "pricing": {
+                  "input_per_1m": 0.09,
+                  "output_per_1m": 0.36,
+                  "cache_read_per_1m": 0.0018
+                }
+              }
+            ]
           },
           "uptime_last_30m": 100,
           "uptime_last_5m": 100,
@@ -817,7 +817,7 @@
             "overrides": []
           },
           "uptime_last_30m": 100,
-          "uptime_last_5m": null,
+          "uptime_last_5m": 100,
           "uptime_last_1d": 100,
           "latency_last_30m": null,
           "throughput_last_30m": null,
@@ -893,7 +893,7 @@
           },
           "uptime_last_30m": 100,
           "uptime_last_5m": 100,
-          "uptime_last_1d": 99.27641099855282,
+          "uptime_last_1d": 99.14089347079039,
           "latency_last_30m": null,
           "throughput_last_30m": null,
           "supports_implicit_caching": true
@@ -916,7 +916,7 @@
             "web_search_per_request_usd": null,
             "overrides": []
           },
-          "uptime_last_30m": null,
+          "uptime_last_30m": 100,
           "uptime_last_5m": null,
           "uptime_last_1d": 100,
           "latency_last_30m": null,
@@ -991,7 +991,7 @@
             "web_search_per_request_usd": null,
             "overrides": []
           },
-          "uptime_last_30m": null,
+          "uptime_last_30m": 100,
           "uptime_last_5m": null,
           "uptime_last_1d": 100,
           "latency_last_30m": null,
@@ -1043,7 +1043,7 @@
           },
           "uptime_last_30m": 100,
           "uptime_last_5m": 100,
-          "uptime_last_1d": 99.92044550517105,
+          "uptime_last_1d": 100,
           "latency_last_30m": null,
           "throughput_last_30m": null,
           "supports_implicit_caching": true
@@ -1067,7 +1067,7 @@
             "overrides": []
           },
           "uptime_last_30m": 100,
-          "uptime_last_5m": 100,
+          "uptime_last_5m": null,
           "uptime_last_1d": 100,
           "latency_last_30m": null,
           "throughput_last_30m": null,
@@ -1152,7 +1152,7 @@
           "name": "Google | google/gemini-3.8-flash-20260902",
           "service_tier": "flex",
           "quantization": "unknown",
-          "status": 0,
+          "status": -2,
           "context_length": 1048576,
           "max_completion_tokens": 65536,
           "max_prompt_tokens": null,
@@ -1164,9 +1164,9 @@
             "web_search_per_request_usd": 0.014,
             "overrides": []
           },
-          "uptime_last_30m": 100,
+          "uptime_last_30m": 95.83333333333334,
           "uptime_last_5m": 100,
-          "uptime_last_1d": 95.83778014941302,
+          "uptime_last_1d": 95.98130841121495,
           "latency_last_30m": null,
           "throughput_last_30m": null,
           "supports_implicit_caching": false
@@ -1241,7 +1241,7 @@
           },
           "uptime_last_30m": null,
           "uptime_last_5m": null,
-          "uptime_last_1d": 98.9010989010989,
+          "uptime_last_1d": 100,
           "latency_last_30m": null,
           "throughput_last_30m": null,
           "supports_implicit_caching": false
@@ -1387,7 +1387,7 @@
             "web_search_per_request_usd": 0.014,
             "overrides": []
           },
-          "uptime_last_30m": null,
+          "uptime_last_30m": 100,
           "uptime_last_5m": null,
           "uptime_last_1d": 100,
           "latency_last_30m": null,
@@ -1412,7 +1412,7 @@
             "web_search_per_request_usd": 0.014,
             "overrides": []
           },
-          "uptime_last_30m": 100,
+          "uptime_last_30m": null,
           "uptime_last_5m": null,
           "uptime_last_1d": 100,
           "latency_last_30m": null,
@@ -1474,7 +1474,7 @@
           },
           "uptime_last_30m": 100,
           "uptime_last_5m": 100,
-          "uptime_last_1d": 98.64661654135338,
+          "uptime_last_1d": 98.86363636363636,
           "latency_last_30m": null,
           "throughput_last_30m": null,
           "supports_implicit_caching": false
@@ -1548,7 +1548,7 @@
           },
           "uptime_last_30m": 100,
           "uptime_last_5m": 100,
-          "uptime_last_1d": 99.84555984555985,
+          "uptime_last_1d": 99.84313725490196,
           "latency_last_30m": null,
           "throughput_last_30m": null,
           "supports_implicit_caching": false
@@ -1658,7 +1658,7 @@
             ]
           },
           "uptime_last_30m": 100,
-          "uptime_last_5m": 100,
+          "uptime_last_5m": null,
           "uptime_last_1d": 100,
           "latency_last_30m": null,
           "throughput_last_30m": null,
@@ -1693,7 +1693,7 @@
           "name": "Google | openai/gpt-6.3-astra-20261211",
           "service_tier": null,
           "quantization": "unknown",
-          "status": -5,
+          "status": 0,
           "context_length": 1050000,
           "max_completion_tokens": 128000,
           "max_prompt_tokens": null,
@@ -1717,9 +1717,9 @@
               }
             ]
           },
-          "uptime_last_30m": 33.33333333333333,
+          "uptime_last_30m": 100,
           "uptime_last_5m": null,
-          "uptime_last_1d": 96.01873536299766,
+          "uptime_last_1d": 96.51474530831099,
           "latency_last_30m": null,
           "throughput_last_30m": null,
           "supports_implicit_caching": false
@@ -1755,7 +1755,7 @@
             ]
           },
           "uptime_last_30m": 100,
-          "uptime_last_5m": 100,
+          "uptime_last_5m": null,
           "uptime_last_1d": 100,
           "latency_last_30m": null,
           "throughput_last_30m": null,
@@ -1792,7 +1792,7 @@
             ]
           },
           "uptime_last_30m": 100,
-          "uptime_last_5m": 100,
+          "uptime_last_5m": null,
           "uptime_last_1d": 100,
           "latency_last_30m": null,
           "throughput_last_30m": null,
@@ -1915,7 +1915,7 @@
           },
           "uptime_last_30m": 100,
           "uptime_last_5m": 100,
-          "uptime_last_1d": 99.9227202472952,
+          "uptime_last_1d": 99.9231950844854,
           "latency_last_30m": null,
           "throughput_last_30m": null,
           "supports_implicit_caching": true
@@ -1975,7 +1975,7 @@
           },
           "uptime_last_30m": null,
           "uptime_last_5m": null,
-          "uptime_last_1d": 94.9579831932773,
+          "uptime_last_1d": 94.87179487179486,
           "latency_last_30m": null,
           "throughput_last_30m": null,
           "supports_implicit_caching": false
@@ -2012,7 +2012,7 @@
           },
           "uptime_last_30m": 100,
           "uptime_last_5m": 100,
-          "uptime_last_1d": 99.02234636871509,
+          "uptime_last_1d": 98.73772791023842,
           "latency_last_30m": null,
           "throughput_last_30m": null,
           "supports_implicit_caching": false
@@ -2048,7 +2048,7 @@
           },
           "uptime_last_30m": 100,
           "uptime_last_5m": 100,
-          "uptime_last_1d": 98.25662482566248,
+          "uptime_last_1d": 98.67411025819958,
           "latency_last_30m": null,
           "throughput_last_30m": null,
           "supports_implicit_caching": true
@@ -2084,7 +2084,7 @@
           },
           "uptime_last_30m": 100,
           "uptime_last_5m": 100,
-          "uptime_last_1d": 98.75,
+          "uptime_last_1d": 99.09722222222223,
           "latency_last_30m": null,
           "throughput_last_30m": null,
           "supports_implicit_caching": true
@@ -2156,7 +2156,7 @@
           },
           "uptime_last_30m": null,
           "uptime_last_5m": null,
-          "uptime_last_1d": null,
+          "uptime_last_1d": 100,
           "latency_last_30m": null,
           "throughput_last_30m": null,
           "supports_implicit_caching": true
@@ -2172,10 +2172,10 @@
         "endpoints": 53,
         "providers": 33,
         "min_input_per_1m": 0.0697,
-        "max_input_per_1m": 2.73,
+        "max_input_per_1m": 2.1,
         "median_input_per_1m": 1.0,
         "min_output_per_1m": 1.1,
-        "max_output_per_1m": 8.58,
+        "max_output_per_1m": 6.6,
         "cheapest_endpoint": {
           "provider_name": "Wafer",
           "service_tier": null,
@@ -2204,7 +2204,7 @@
           },
           "uptime_last_30m": 100,
           "uptime_last_5m": 100,
-          "uptime_last_1d": 100,
+          "uptime_last_1d": 99.93055555555556,
           "latency_last_30m": null,
           "throughput_last_30m": null,
           "supports_implicit_caching": true
@@ -2254,7 +2254,7 @@
           },
           "uptime_last_30m": 100,
           "uptime_last_5m": 100,
-          "uptime_last_1d": 100,
+          "uptime_last_1d": 99.93055555555556,
           "latency_last_30m": null,
           "throughput_last_30m": null,
           "supports_implicit_caching": true
@@ -2277,8 +2277,8 @@
             "web_search_per_request_usd": null,
             "overrides": []
           },
-          "uptime_last_30m": null,
-          "uptime_last_5m": null,
+          "uptime_last_30m": 100,
+          "uptime_last_5m": 100,
           "uptime_last_1d": 100,
           "latency_last_30m": null,
           "throughput_last_30m": null,
@@ -2428,7 +2428,7 @@
             "overrides": []
           },
           "uptime_last_30m": 100,
-          "uptime_last_5m": 100,
+          "uptime_last_5m": null,
           "uptime_last_1d": 100,
           "latency_last_30m": null,
           "throughput_last_30m": null,
@@ -2579,7 +2579,7 @@
           },
           "uptime_last_30m": 100,
           "uptime_last_5m": 100,
-          "uptime_last_1d": 100,
+          "uptime_last_1d": 99.85390796201608,
           "latency_last_30m": null,
           "throughput_last_30m": null,
           "supports_implicit_caching": true
@@ -2728,8 +2728,8 @@
             "overrides": []
           },
           "uptime_last_30m": 0,
-          "uptime_last_5m": null,
-          "uptime_last_1d": 99.2018244013683,
+          "uptime_last_5m": 0,
+          "uptime_last_1d": 92.9453262786596,
           "latency_last_30m": null,
           "throughput_last_30m": null,
           "supports_implicit_caching": true
@@ -2879,7 +2879,7 @@
           },
           "uptime_last_30m": 100,
           "uptime_last_5m": 100,
-          "uptime_last_1d": 99.23469387755102,
+          "uptime_last_1d": 99.3517017828201,
           "latency_last_30m": null,
           "throughput_last_30m": null,
           "supports_implicit_caching": true
@@ -2902,7 +2902,7 @@
             "web_search_per_request_usd": null,
             "overrides": []
           },
-          "uptime_last_30m": 100,
+          "uptime_last_30m": null,
           "uptime_last_5m": null,
           "uptime_last_1d": 100,
           "latency_last_30m": null,
@@ -3085,6 +3085,31 @@
           "supports_implicit_caching": true
         },
         {
+          "provider_name": "BaseTen",
+          "tag": "baseten/fp4/us",
+          "name": "BaseTen | z-ai/glm-5.3-20260816",
+          "service_tier": null,
+          "quantization": "fp4",
+          "status": 0,
+          "context_length": 1048576,
+          "max_completion_tokens": 262144,
+          "max_prompt_tokens": null,
+          "pricing": {
+            "input_per_1m": 1.4,
+            "output_per_1m": 4.4,
+            "cache_read_per_1m": 0.14,
+            "cache_write_per_1m": null,
+            "web_search_per_request_usd": null,
+            "overrides": []
+          },
+          "uptime_last_30m": 100,
+          "uptime_last_5m": 100,
+          "uptime_last_1d": 100,
+          "latency_last_30m": null,
+          "throughput_last_30m": null,
+          "supports_implicit_caching": true
+        },
+        {
           "provider_name": "Nebius",
           "tag": "nebius/fp4",
           "name": "Nebius | z-ai/glm-5.3-20260816",
@@ -3127,7 +3152,7 @@
             "web_search_per_request_usd": null,
             "overrides": []
           },
-          "uptime_last_30m": 100,
+          "uptime_last_30m": null,
           "uptime_last_5m": null,
           "uptime_last_1d": 100,
           "latency_last_30m": null,
@@ -3154,6 +3179,31 @@
           },
           "uptime_last_30m": 100,
           "uptime_last_5m": 100,
+          "uptime_last_1d": 100,
+          "latency_last_30m": null,
+          "throughput_last_30m": null,
+          "supports_implicit_caching": true
+        },
+        {
+          "provider_name": "BaseTen",
+          "tag": "baseten/fp4",
+          "name": "BaseTen | z-ai/glm-5.3-20260816",
+          "service_tier": null,
+          "quantization": "fp4",
+          "status": 0,
+          "context_length": 1048576,
+          "max_completion_tokens": 262144,
+          "max_prompt_tokens": null,
+          "pricing": {
+            "input_per_1m": 1.4,
+            "output_per_1m": 4.4,
+            "cache_read_per_1m": 0.14,
+            "cache_write_per_1m": null,
+            "web_search_per_request_usd": null,
+            "overrides": []
+          },
+          "uptime_last_30m": null,
+          "uptime_last_5m": null,
           "uptime_last_1d": 100,
           "latency_last_30m": null,
           "throughput_last_30m": null,
@@ -3227,7 +3277,7 @@
             "web_search_per_request_usd": null,
             "overrides": []
           },
-          "uptime_last_30m": null,
+          "uptime_last_30m": 100,
           "uptime_last_5m": null,
           "uptime_last_1d": 100,
           "latency_last_30m": null,
@@ -3279,7 +3329,7 @@
           },
           "uptime_last_30m": 100,
           "uptime_last_5m": 100,
-          "uptime_last_1d": 99.78494623655914,
+          "uptime_last_1d": 98.36888331242159,
           "latency_last_30m": null,
           "throughput_last_30m": null,
           "supports_implicit_caching": false
@@ -3298,56 +3348,6 @@
             "input_per_1m": 1.68,
             "output_per_1m": 5.28,
             "cache_read_per_1m": 0.336,
-            "cache_write_per_1m": null,
-            "web_search_per_request_usd": null,
-            "overrides": []
-          },
-          "uptime_last_30m": 100,
-          "uptime_last_5m": 100,
-          "uptime_last_1d": 100,
-          "latency_last_30m": null,
-          "throughput_last_30m": null,
-          "supports_implicit_caching": true
-        },
-        {
-          "provider_name": "BaseTen",
-          "tag": "baseten/fp4/us",
-          "name": "BaseTen | z-ai/glm-5.3-20260816",
-          "service_tier": null,
-          "quantization": "fp4",
-          "status": 0,
-          "context_length": 1048576,
-          "max_completion_tokens": 262144,
-          "max_prompt_tokens": null,
-          "pricing": {
-            "input_per_1m": 1.82,
-            "output_per_1m": 5.72,
-            "cache_read_per_1m": 0.182,
-            "cache_write_per_1m": null,
-            "web_search_per_request_usd": null,
-            "overrides": []
-          },
-          "uptime_last_30m": 100,
-          "uptime_last_5m": 100,
-          "uptime_last_1d": 100,
-          "latency_last_30m": null,
-          "throughput_last_30m": null,
-          "supports_implicit_caching": true
-        },
-        {
-          "provider_name": "BaseTen",
-          "tag": "baseten/fp4",
-          "name": "BaseTen | z-ai/glm-5.3-20260816",
-          "service_tier": null,
-          "quantization": "fp4",
-          "status": 0,
-          "context_length": 1048576,
-          "max_completion_tokens": 262144,
-          "max_prompt_tokens": null,
-          "pricing": {
-            "input_per_1m": 1.82,
-            "output_per_1m": 5.72,
-            "cache_read_per_1m": 0.182,
             "cache_write_per_1m": null,
             "web_search_per_request_usd": null,
             "overrides": []
@@ -3452,9 +3452,9 @@
             "web_search_per_request_usd": null,
             "overrides": []
           },
-          "uptime_last_30m": 100,
-          "uptime_last_5m": 100,
-          "uptime_last_1d": 99.67948717948718,
+          "uptime_last_30m": null,
+          "uptime_last_5m": null,
+          "uptime_last_1d": 99.71711456859971,
           "latency_last_30m": null,
           "throughput_last_30m": null,
           "supports_implicit_caching": true
@@ -3470,9 +3470,9 @@
           "max_completion_tokens": 262144,
           "max_prompt_tokens": null,
           "pricing": {
-            "input_per_1m": 2.73,
-            "output_per_1m": 8.58,
-            "cache_read_per_1m": 0.273,
+            "input_per_1m": 2.1,
+            "output_per_1m": 6.6,
+            "cache_read_per_1m": 0.21,
             "cache_write_per_1m": null,
             "web_search_per_request_usd": null,
             "overrides": []
@@ -3495,9 +3495,9 @@
           "max_completion_tokens": 262144,
           "max_prompt_tokens": null,
           "pricing": {
-            "input_per_1m": 2.73,
-            "output_per_1m": 8.58,
-            "cache_read_per_1m": 0.273,
+            "input_per_1m": 2.1,
+            "output_per_1m": 6.6,
+            "cache_read_per_1m": 0.21,
             "cache_write_per_1m": null,
             "web_search_per_request_usd": null,
             "overrides": []

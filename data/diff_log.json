@@ -495,8 +495,211 @@
         "free_flag": []
       },
       "compared_against": "2026-12-20T13:22:39Z"
+    },
+    {
+      "run_id": "2026-12-21T01:22:27Z",
+      "baseline_snapshot_created": false,
+      "type": "price_diff",
+      "changed": true,
+      "summary": {
+        "models_compared": 451,
+        "added": 0,
+        "removed": 0,
+        "price_changes": 30,
+        "context_changes": 0,
+        "free_flag_changes": 0
+      },
+      "changes": {
+        "price": [
+          {
+            "id": "deepseek/deepseek-v4-pro-0813",
+            "field": "input_per_1m",
+            "old": 0.66,
+            "new": 1.32
+          },
+          {
+            "id": "deepseek/deepseek-v4-pro-0813",
+            "field": "output_per_1m",
+            "old": 1.98,
+            "new": 3.96
+          },
+          {
+            "id": "deepseek/deepseek-v4-pro-0813",
+            "field": "cache_read_per_1m",
+            "old": 0.022,
+            "new": 0.044
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash",
+            "field": "input_per_1m",
+            "old": 0.05,
+            "new": 0.13
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash",
+            "field": "output_per_1m",
+            "old": 0.48,
+            "new": 0.59
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash",
+            "field": "cache_read_per_1m",
+            "old": 0.018,
+            "new": 0.002
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1214:batch",
+            "field": "output_per_1m",
+            "old": 0.2,
+            "new": 0.164
+          },
+          {
+            "id": "google/gemma-3-27b-it",
+            "field": "output_per_1m",
+            "old": 0.45,
+            "new": 0.16
+          },
+          {
+            "id": "google/gemma-3-27b-it",
+            "field": "cache_read_per_1m",
+            "old": 0.04,
+            "new": null
+          },
+          {
+            "id": "google/gemma-3-4b-it",
+            "field": "input_per_1m",
+            "old": 0.04,
+            "new": 0.05
+          },
+          {
+            "id": "google/gemma-3-4b-it",
+            "field": "output_per_1m",
+            "old": 0.05,
+            "new": 0.1
+          },
+          {
+            "id": "google/gemma-3-4b-it",
+            "field": "cache_read_per_1m",
+            "old": 0.02,
+            "new": null
+          },
+          {
+            "id": "minimax/minimax-m3.1-flash",
+            "field": "input_per_1m",
+            "old": 0.075,
+            "new": 0.15
+          },
+          {
+            "id": "minimax/minimax-m3.1-flash",
+            "field": "output_per_1m",
+            "old": 0.3,
+            "new": 0.6
+          },
+          {
+            "id": "minimax/minimax-m3.1-flash",
+            "field": "cache_read_per_1m",
+            "old": 0.0075,
+            "new": 0.015
+          },
+          {
+            "id": "moonshotai/kimi-k2.5",
+            "field": "input_per_1m",
+            "old": 0.5,
+            "new": 0.6
+          },
+          {
+            "id": "moonshotai/kimi-k2.5",
+            "field": "output_per_1m",
+            "old": 2.5,
+            "new": 3.0
+          },
+          {
+            "id": "moonshotai/kimi-k2.5",
+            "field": "cache_read_per_1m",
+            "old": 0.15,
+            "new": 0.1
+          },
+          {
+            "id": "nvidia/nemotron-3.5-lightning",
+            "field": "input_per_1m",
+            "old": 0.02,
+            "new": 0.025
+          },
+          {
+            "id": "nvidia/nemotron-3.5-lightning",
+            "field": "output_per_1m",
+            "old": 0.096,
+            "new": 0.1
+          },
+          {
+            "id": "nvidia/nemotron-3.5-lightning",
+            "field": "cache_read_per_1m",
+            "old": 0.01,
+            "new": 0.005
+          },
+          {
+            "id": "qwen/qwen3-235b-a22b-2507",
+            "field": "input_per_1m",
+            "old": 0.09,
+            "new": 0.14
+          },
+          {
+            "id": "qwen/qwen3-235b-a22b-2507",
+            "field": "output_per_1m",
+            "old": 0.55,
+            "new": 0.8
+          },
+          {
+            "id": "qwen/qwen3-235b-a22b-2507",
+            "field": "cache_read_per_1m",
+            "old": null,
+            "new": 0.05
+          },
+          {
+            "id": "qwen/qwen3.5-9b",
+            "field": "input_per_1m",
+            "old": 0.071,
+            "new": 0.085
+          },
+          {
+            "id": "qwen/qwen3.5-9b",
+            "field": "output_per_1m",
+            "old": 0.105,
+            "new": 0.125
+          },
+          {
+            "id": "qwen/qwen3.5-9b",
+            "field": "cache_read_per_1m",
+            "old": 0.064,
+            "new": 0.0765
+          },
+          {
+            "id": "qwen/qwen3.6-35b-a3b",
+            "field": "input_per_1m",
+            "old": 0.12,
+            "new": 0.117
+          },
+          {
+            "id": "qwen/qwen3.6-35b-a3b",
+            "field": "output_per_1m",
+            "old": 0.9,
+            "new": 0.878
+          },
+          {
+            "id": "qwen/qwen3.6-35b-a3b",
+            "field": "cache_read_per_1m",
+            "old": 0.108,
+            "new": 0.105
+          }
+        ],
+        "added": [],
+        "removed": [],
+        "context": [],
+        "free_flag": []
+      },
+      "compared_against": "2026-12-20T19:22:44Z"
     }
   ],
-  "updated_at": "2026-12-20T19:22:44Z",
+  "updated_at": "2026-12-21T01:22:27Z",
   "note": "Each run compares normalized prices/context/free flags by canonical model id against data/snapshots/latest.json (alias entries starting with '~' are excluded from diffs). The first entry is the baseline snapshot."
 }
