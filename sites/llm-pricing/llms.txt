@@ -2,15 +2,15 @@
 > Input, output, and cache token prices per 1M tokens for every model listed on OpenRouter — with a baseline snapshot for future price-change diffs.
 
 Canonical: https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/
-Source: OpenRouter Models API (https://openrouter.ai/api/v1/models) — fetched 2026-12-21T13:22:28Z
+Source: OpenRouter Models API (https://openrouter.ai/api/v1/models) — fetched 2026-12-21T19:22:22Z
 Unit: USD per 1,000,000 tokens. Currency: USD.
 No prices are estimated; all values come from the live API response.
 
 ## Key facts
-- Canonical models: 453 (API entries: 482; 29 alias entries start with '~')
-- Providers: 58
+- Canonical models: 455 (API entries: 485; 30 alias entries start with '~')
+- Providers: 59
 - Free entries: 15 (13 canonical)
-- Variants (canonical): standard 335, batch 91, free 12, tee 15
+- Variants (canonical): standard 336, batch 91, free 12, tee 16
 - Models with tiered/time price overrides: 80
 
 ## Machine-readable files
@@ -31,7 +31,7 @@ No prices are estimated; all values come from the live API response.
 - google/gemini-3.8-flash (Google: Gemini 3.8 Flash): $0.825 / $4.12 / $0.0825, context 1,048,576 [Google flash]
 - google/gemini-3.5-flash-lite (Google: Gemini 3.5 Flash Lite): $0.30 / $2.50 / $0.03, context 1,048,576 [Google lite]
 - deepseek/deepseek-v4.1-flash (DeepSeek: DeepSeek V4.1 Flash): $0.13 / $0.59 / $0.002, context 1,048,576 [DeepSeek value]
-- deepseek/deepseek-v4-pro (DeepSeek: DeepSeek V4 Pro 0423): $0.888188 / $1.51 / $0.20, context 1,048,576 [DeepSeek pro]
+- deepseek/deepseek-v4-pro (DeepSeek: DeepSeek V4 Pro 0423): $0.81641 / $1.54 / $0.20, context 1,048,576 [DeepSeek pro]
 - x-ai/grok-4.7 (SpaceXSI: Grok 4.7): $2.00 / $6.00 / $0.50, context 500,000 [xAI]
 - qwen/qwen3-coder (Qwen: Qwen3 Coder 480B A35B): $0.30 / $1.00 / $0.10, context 262,144 [Qwen open-weight]
 - z-ai/glm-5.3 (Z.ai: GLM 5.3): $0.0774 / $1.55 / $0.0765, context 1,048,576 [Z.ai open-weight]

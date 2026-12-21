@@ -1,7 +1,23 @@
 {
-  "captured_at": "2026-12-21T13:22:28Z",
-  "count": 453,
+  "captured_at": "2026-12-21T19:22:22Z",
+  "count": 455,
   "models": {
+    "subquadratic/subq-savant-1.5": {
+      "name": "Subquadratic: SubQ Savant 1.5",
+      "provider": "subquadratic",
+      "variant": null,
+      "is_free": false,
+      "is_variable_priced": false,
+      "context_length": 4194304,
+      "max_completion_tokens": 32768,
+      "price": {
+        "input_per_1m": 0.05,
+        "output_per_1m": 0.25,
+        "cache_read_per_1m": 0.005,
+        "cache_write_per_1m": null
+      },
+      "per_request_usd": null
+    },
     "prime-intellect/intellect-4": {
       "name": "Prime Intellect: INTELLECT-4",
       "provider": "prime-intellect",
@@ -204,7 +220,7 @@
       "max_completion_tokens": 943718,
       "price": {
         "input_per_1m": 0.045,
-        "output_per_1m": 0.191,
+        "output_per_1m": 0.196,
         "cache_read_per_1m": 0.002,
         "cache_write_per_1m": null
       },
@@ -345,7 +361,7 @@
       "is_free": false,
       "is_variable_priced": false,
       "context_length": 1048576,
-      "max_completion_tokens": 524288,
+      "max_completion_tokens": 943718,
       "price": {
         "input_per_1m": 0.8,
         "output_per_1m": 3.1,
@@ -1314,6 +1330,22 @@
       },
       "per_request_usd": null
     },
+    "moonshotai/kimi-k3.1-pro:tee": {
+      "name": "MoonshotAI: Kimi K3.1 Pro (TEE)",
+      "provider": "moonshotai",
+      "variant": "tee",
+      "is_free": false,
+      "is_variable_priced": false,
+      "context_length": 1048576,
+      "max_completion_tokens": 943718,
+      "price": {
+        "input_per_1m": 4.0,
+        "output_per_1m": 20.0,
+        "cache_read_per_1m": 0.4,
+        "cache_write_per_1m": null
+      },
+      "per_request_usd": null
+    },
     "minimax/minimax-m3.1-flash": {
       "name": "MiniMax: MiniMax M3.1 Flash",
       "provider": "minimax",
@@ -1323,9 +1355,9 @@
       "context_length": 1048576,
       "max_completion_tokens": 524288,
       "price": {
-        "input_per_1m": 0.15,
-        "output_per_1m": 0.6,
-        "cache_read_per_1m": 0.015,
+        "input_per_1m": 0.075,
+        "output_per_1m": 0.3,
+        "cache_read_per_1m": 0.0075,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -3979,9 +4011,9 @@
       "context_length": 262144,
       "max_completion_tokens": 65536,
       "price": {
-        "input_per_1m": 0.117,
-        "output_per_1m": 0.878,
-        "cache_read_per_1m": 0.105,
+        "input_per_1m": 0.12,
+        "output_per_1m": 0.9,
+        "cache_read_per_1m": 0.108,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -4091,8 +4123,8 @@
       "context_length": 1048576,
       "max_completion_tokens": 393216,
       "price": {
-        "input_per_1m": 0.888188,
-        "output_per_1m": 1.5082,
+        "input_per_1m": 0.81641,
+        "output_per_1m": 1.544,
         "cache_read_per_1m": 0.2,
         "cache_write_per_1m": null
       },
@@ -4219,9 +4251,9 @@
       "context_length": 262144,
       "max_completion_tokens": 235929,
       "price": {
-        "input_per_1m": 0.075,
-        "output_per_1m": 0.225,
-        "cache_read_per_1m": 0.0375,
+        "input_per_1m": 0.06375,
+        "output_per_1m": 0.19125,
+        "cache_read_per_1m": 0.031875,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -4571,9 +4603,9 @@
       "context_length": 262144,
       "max_completion_tokens": 40960,
       "price": {
-        "input_per_1m": 0.075,
-        "output_per_1m": 0.11,
-        "cache_read_per_1m": 0.067,
+        "input_per_1m": 0.081,
+        "output_per_1m": 0.119,
+        "cache_read_per_1m": 0.073,
         "cache_write_per_1m": null
       },
       "per_request_usd": null

@@ -2,15 +2,15 @@
   "schema_version": "1.0",
   "name": "AI Pricing Network",
   "tagline": "Open, machine-readable pricing data for AI models, free tiers, and compute.",
-  "generated_at": "2026-12-21T13:22:50Z",
+  "generated_at": "2026-12-21T19:22:47Z",
   "source": {
     "name": "OpenRouter Models API",
     "url": "https://openrouter.ai/api/v1/models",
-    "fetched_at": "2026-12-21T13:22:28Z",
+    "fetched_at": "2026-12-21T19:22:22Z",
     "http_status": 200,
     "source_mode": "live network fetch",
-    "entries_returned": 482,
-    "total_count_field": 482,
+    "entries_returned": 485,
+    "total_count_field": 485,
     "conversion": "OpenRouter pricing values are USD per token; multiplied by 1,000,000 and rounded to 6 decimals. raw_per_token keeps the original strings.",
     "notes": [
       "No prices are synthesized or estimated. Every number comes from the API response or official OpenRouter docs.",
@@ -21,23 +21,23 @@
     ]
   },
   "stats": {
-    "api_entries_total": 482,
-    "entries_total": 482,
-    "canonical_models": 453,
-    "alias_entries": 29,
-    "providers": 58,
+    "api_entries_total": 485,
+    "entries_total": 485,
+    "canonical_models": 455,
+    "alias_entries": 30,
+    "providers": 59,
     "free_entries": 15,
     "free_canonical_models": 13,
     "free_alias_entries": 2,
     "zero_priced_but_not_free": 3,
     "variable_priced_canonical": 8,
     "variants_canonical": {
-      "standard": 335,
+      "standard": 336,
       "free": 12,
       "batch": 91,
-      "tee": 15
+      "tee": 16
     },
-    "open_weight_canonical": 195,
+    "open_weight_canonical": 196,
     "models_with_price_overrides": 80
   },
   "free_tier_stats": {
@@ -49,8 +49,8 @@
   "endpoints_cached_models": 10,
   "diff_log": {
     "created_at": "2026-12-19T12:47:18Z",
-    "updated_at": "2026-12-21T13:22:28Z",
-    "entries": 9,
+    "updated_at": "2026-12-21T19:22:22Z",
+    "entries": 10,
     "latest_type": "price_diff"
   },
   "sites": {
@@ -62,23 +62,23 @@
       "llms_txt_url": "https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/llms.txt",
       "index_md_url": "https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/index.md",
       "stats": {
-        "api_entries_total": 482,
-        "entries_total": 482,
-        "canonical_models": 453,
-        "alias_entries": 29,
-        "providers": 58,
+        "api_entries_total": 485,
+        "entries_total": 485,
+        "canonical_models": 455,
+        "alias_entries": 30,
+        "providers": 59,
         "free_entries": 15,
         "free_canonical_models": 13,
         "free_alias_entries": 2,
         "zero_priced_but_not_free": 3,
         "variable_priced_canonical": 8,
         "variants_canonical": {
-          "standard": 335,
+          "standard": 336,
           "free": 12,
           "batch": 91,
-          "tee": 15
+          "tee": 16
         },
-        "open_weight_canonical": 195,
+        "open_weight_canonical": 196,
         "models_with_price_overrides": 80
       },
       "featured_model_ids": [
@@ -123,18 +123,18 @@
       "index_md_url": "https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/index.md",
       "stats": {
         "collection_status": "live",
-        "rates_collected": 118,
+        "rates_collected": 119,
         "providers_collected": 5,
-        "gpus_covered": 38,
+        "gpus_covered": 37,
         "sources_attempted": 5,
         "sources_verified": 5,
         "providers_unavailable": [],
-        "min_price_per_gpu_hour_usd": 0.1296,
+        "min_price_per_gpu_hour_usd": 0.13,
         "max_price_per_gpu_hour_usd": 18.8,
-        "collected_at": "2026-12-21T13:22:41Z",
+        "collected_at": "2026-12-21T19:22:37Z",
         "note": "Every rate was read from the provider's public API or official pricing page during collection; each row carries source_url, fetched_at/collected_at, and status=verified. Vast.ai rows are lowest and median per-GPU hourly rates over the offers returned by the public marketplace API. No price is estimated or synthesized; sources that could not be fetched are listed in unavailable."
       },
-      "collected_at": "2026-12-21T13:22:41Z",
+      "collected_at": "2026-12-21T19:22:37Z",
       "sources_verified": 5,
       "providers": [
         "Vast.ai",
