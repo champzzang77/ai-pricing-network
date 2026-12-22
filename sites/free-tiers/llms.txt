@@ -2,12 +2,12 @@
 > Models available at $0 per token on OpenRouter, with context limits, output limits, modalities, and the platform's free-variant rate limits.
 
 Canonical: https://champzzang77.github.io/ai-pricing-network/sites/free-tiers/
-Source: OpenRouter Models API (https://openrouter.ai/api/v1/models) — fetched 2026-12-22T13:22:37Z
+Source: OpenRouter Models API (https://openrouter.ai/api/v1/models) — fetched 2026-12-22T19:22:33Z
 Rate-limit source: https://openrouter.ai/docs/api_reference/limits (verified 2026-12-19)
 Definition: is_free = id ends with ':free' OR $0 input+output with no per-request fee.
 
 ## Key facts
-- Free canonical models: 14 (aliases: 2; total free entries: 16)
+- Free canonical models: 13 (aliases: 2; total free entries: 15)
 - Providers with free models: 9
 - Largest free context: 1,048,576 tokens
 - OpenRouter :free limits: 20 requests/min; 50 requests/day with <10 credits purchased; 1,000 requests/day with >=10 credits.
@@ -32,7 +32,6 @@ Definition: is_free = id ends with ':free' OR $0 input+output with no per-reques
 - recursive/flint-v1.1:free (Recursive: Flint 1.1 (free)): context 262,144, max_out 235,929, open_weight=true
 - nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free (NVIDIA: Nemotron 3 Nano Omni (free)): context 256,000, max_out 65,536, open_weight=true
 - openrouter/free (Free Models Router): context 200,000, max_out —, open_weight=false
-- scaledown/toolcall-fast:free (ScaleDown: Toolcall Fast (free)): context 100,000, max_out 90,000, open_weight=false
 
 ## Network sites
 - [LLM Token Pricing Index & Change Log](https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/index.html): Machine-readable index of LLM API token prices (USD per 1M tokens), context windows, variants, and price-change log. Data is refreshed from the public OpenRouter Models API. (data: https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/data.json)

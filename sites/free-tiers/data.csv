@@ -12,6 +12,5 @@ liquid/lfm-3-1.7b:free,LiquidAI: LFM3-1.7B (free),liquid,LiquidAI,False,,262144,
 recursive/flint-v1.1:free,Recursive: Flint 1.1 (free),recursive,Recursive,False,,262144,235929,text,text,True,openrouter_free_variant,2026-12-02T21:54:25Z,https://openrouter.ai/recursive/flint-v1.1:free
 nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free,NVIDIA: Nemotron 3 Nano Omni (free),nvidia,NVIDIA,False,,256000,65536,text+audio+image+video,text,True,openrouter_free_variant,2026-04-28T16:18:15Z,https://openrouter.ai/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
 openrouter/free,Free Models Router,openrouter,OpenRouter,False,,200000,,text+image,text,False,openrouter_free_router,2026-02-01T03:43:47Z,https://openrouter.ai/openrouter/free
-scaledown/toolcall-fast:free,ScaleDown: Toolcall Fast (free),scaledown,ScaleDown,False,,100000,90000,text,text,False,openrouter_free_variant,2026-12-15T17:48:18Z,https://openrouter.ai/scaledown/toolcall-fast:free
 ~z-ai/glm-latest:free,Z.ai: GLM Latest (free),z-ai,Z.ai,True,z-ai/glm-5.3,1048576,943718,text,text,False,openrouter_free_variant,2026-08-19T14:50:53Z,https://openrouter.ai/z-ai/glm-5.3
 ~recursive/flint-latest:free,Recursive: Flint Latest (free),recursive,Recursive,True,recursive/flint-v1.1,262144,235929,text,text,False,openrouter_free_variant,2026-12-02T23:07:27Z,https://openrouter.ai/recursive/flint-v1.1

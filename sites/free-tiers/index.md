@@ -2,9 +2,9 @@
 
 > Models available at $0 per token on OpenRouter, with context limits, output limits, modalities, and the platform's free-variant rate limits.
 
-- Source: OpenRouter Models API — https://openrouter.ai/api/v1/models (fetched 2026-12-22T13:22:37Z)
+- Source: OpenRouter Models API — https://openrouter.ai/api/v1/models (fetched 2026-12-22T19:22:33Z)
 - Rate limits: https://openrouter.ai/docs/api_reference/limits (verified 2026-12-19)
-- Free canonical models: 14 · free alias entries: 2 · providers: 9
+- Free canonical models: 13 · free alias entries: 2 · providers: 9
 
 ## Free-model rate limits (OpenRouter, :free variants)
 
@@ -30,7 +30,6 @@
 | Recursive: Flint 1.1 (free) | `recursive/flint-v1.1:free` | Recursive | 262K | 236K | yes | openrouter_free_variant |
 | NVIDIA: Nemotron 3 Nano Omni (free) | `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free` | NVIDIA | 256K | 66K | yes | openrouter_free_variant |
 | Free Models Router | `openrouter/free` | OpenRouter | 200K | — | no | openrouter_free_router |
-| ScaleDown: Toolcall Fast (free) | `scaledown/toolcall-fast:free` | ScaleDown | 100K | 90K | no | openrouter_free_variant |
 
 ## Files
 
