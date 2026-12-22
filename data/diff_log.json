@@ -1298,8 +1298,69 @@
         "free_flag": []
       },
       "compared_against": "2026-12-22T01:22:35Z"
+    },
+    {
+      "run_id": "2026-12-22T13:22:37Z",
+      "baseline_snapshot_created": false,
+      "type": "price_diff",
+      "changed": true,
+      "summary": {
+        "models_compared": 459,
+        "added": 1,
+        "removed": 0,
+        "price_changes": 6,
+        "context_changes": 0,
+        "free_flag_changes": 0
+      },
+      "changes": {
+        "price": [
+          {
+            "id": "amazon/ergo-1.0:batch",
+            "field": "input_per_1m",
+            "old": 0.4,
+            "new": 0.403
+          },
+          {
+            "id": "amazon/ergo-1.0:batch",
+            "field": "output_per_1m",
+            "old": 1.25,
+            "new": 1.225
+          },
+          {
+            "id": "deepseek/deepseek-v4-pro-0813",
+            "field": "input_per_1m",
+            "old": 1.32,
+            "new": 0.66
+          },
+          {
+            "id": "deepseek/deepseek-v4-pro-0813",
+            "field": "output_per_1m",
+            "old": 3.96,
+            "new": 1.98
+          },
+          {
+            "id": "deepseek/deepseek-v4-pro-0813",
+            "field": "cache_read_per_1m",
+            "old": 0.044,
+            "new": 0.022
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1214:batch",
+            "field": "output_per_1m",
+            "old": 0.16,
+            "new": 0.194
+          }
+        ],
+        "added": [
+          "particle-ai/particle-1:free"
+        ],
+        "removed": [],
+        "context": [],
+        "free_flag": []
+      },
+      "compared_against": "2026-12-22T07:22:30Z"
     }
   ],
-  "updated_at": "2026-12-22T07:22:30Z",
+  "updated_at": "2026-12-22T13:22:37Z",
   "note": "Each run compares normalized prices/context/free flags by canonical model id against data/snapshots/latest.json (alias entries starting with '~' are excluded from diffs). The first entry is the baseline snapshot."
 }

@@ -1,4 +1,5 @@
 id,name,provider,provider_name,is_alias,alias_of,context_length,max_completion_tokens,input_modalities,output_modalities,is_open_weight,rate_limit_group,created,openrouter_url
+particle-ai/particle-1:free,Particle AI: Particle-1 (free),particle-ai,Particle AI,False,,1048576,943718,text+image,text,False,openrouter_free_variant,2026-10-28T17:18:13Z,https://openrouter.ai/particle-ai/particle-1:free
 prime-intellect/intellect-4:free,Prime Intellect: INTELLECT-4 (free),prime-intellect,Prime Intellect,False,,1048576,131072,text,text,True,openrouter_free_variant,2026-12-19T02:07:52Z,https://openrouter.ai/prime-intellect/intellect-4:free
 z-ai/glm-5.3:free,Z.ai: GLM 5.3 (free),z-ai,Z.ai,False,,1048576,943718,text,text,True,openrouter_free_variant,2026-08-18T20:57:35Z,https://openrouter.ai/z-ai/glm-5.3:free
 nvidia/nemotron-3-ultra-550b-a55b:free,NVIDIA: Nemotron 3 Ultra (free),nvidia,NVIDIA,False,,1000000,65536,text,text,True,openrouter_free_variant,2026-06-04T05:33:28Z,https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free

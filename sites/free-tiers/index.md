@@ -2,9 +2,9 @@
 
 > Models available at $0 per token on OpenRouter, with context limits, output limits, modalities, and the platform's free-variant rate limits.
 
-- Source: OpenRouter Models API — https://openrouter.ai/api/v1/models (fetched 2026-12-22T07:22:30Z)
+- Source: OpenRouter Models API — https://openrouter.ai/api/v1/models (fetched 2026-12-22T13:22:37Z)
 - Rate limits: https://openrouter.ai/docs/api_reference/limits (verified 2026-12-19)
-- Free canonical models: 13 · free alias entries: 2 · providers: 8
+- Free canonical models: 14 · free alias entries: 2 · providers: 9
 
 ## Free-model rate limits (OpenRouter, :free variants)
 
@@ -17,6 +17,7 @@
 
 | Model | ID | Provider | Context | Max output | Open weights | Rate-limit group |
 | --- | --- | --- | ---: | ---: | --- | --- |
+| Particle AI: Particle-1 (free) | `particle-ai/particle-1:free` | Particle AI | 1.05M | 944K | no | openrouter_free_variant |
 | Prime Intellect: INTELLECT-4 (free) | `prime-intellect/intellect-4:free` | Prime Intellect | 1.05M | 131K | yes | openrouter_free_variant |
 | Z.ai: GLM 5.3 (free) | `z-ai/glm-5.3:free` | Z.ai | 1.05M | 944K | yes | openrouter_free_variant |
 | NVIDIA: Nemotron 3 Ultra (free) | `nvidia/nemotron-3-ultra-550b-a55b:free` | NVIDIA | 1.00M | 66K | yes | openrouter_free_variant |
