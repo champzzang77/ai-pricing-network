@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-21T19:22:22Z",
+  "generated_at": "2026-12-22T01:22:35Z",
   "source": {
     "name": "OpenRouter Models API",
     "url": "https://openrouter.ai/api/v1/models",
-    "fetched_at": "2026-12-21T19:22:22Z",
+    "fetched_at": "2026-12-22T01:22:35Z",
     "definition": "is_free = id ends with ':free', OR input & output price are $0 and no per-request fee is set (catches openrouter/free). Per-request-only media models (e.g. Lyria) are zero-priced per token but NOT counted as free."
   },
   "stats": {
@@ -66,7 +66,7 @@
       "created": "2026-12-19T02:07:52Z",
       "openrouter_url": "https://openrouter.ai/prime-intellect/intellect-4:free",
       "description": "INTELLECT-4 is a 284B-parameter Mixture-of-Experts model (13B active) from Prime Intellect, post-trained from DeepSeek-V4-Flash-Base for long-running agentic work. It is trained as a recursive language model: it acts by writing...",
-      "fetched_at": "2026-12-21T19:22:22Z"
+      "fetched_at": "2026-12-22T01:22:35Z"
     },
     {
       "id": "z-ai/glm-5.3:free",
@@ -95,7 +95,7 @@
       "created": "2026-08-18T20:57:35Z",
       "openrouter_url": "https://openrouter.ai/z-ai/glm-5.3:free",
       "description": "GLM-5.3 is a large-scale reasoning model from Z.ai, built for complex software engineering and long-horizon agent tasks. It supports text input and output with a 1M-token context window, and improves...",
-      "fetched_at": "2026-12-21T19:22:22Z"
+      "fetched_at": "2026-12-22T01:22:35Z"
     },
     {
       "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
@@ -124,7 +124,7 @@
       "created": "2026-06-04T05:33:28Z",
       "openrouter_url": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free",
       "description": "NVIDIA Nemotron 3 Ultra is an open frontier-reasoning and orchestration model from NVIDIA, with 55B active parameters out of 550B total (MoE). Built on a hybrid Transformer-Mamba mixture-of-experts architecture, it...",
-      "fetched_at": "2026-12-21T19:22:22Z"
+      "fetched_at": "2026-12-22T01:22:35Z"
     },
     {
       "id": "nvidia/nemotron-3.5-lightning:free",
@@ -153,7 +153,7 @@
       "created": "2026-08-11T12:52:31Z",
       "openrouter_url": "https://openrouter.ai/nvidia/nemotron-3.5-lightning:free",
       "description": "NVIDIA Nemotron 3.5 Lightning is an open mixture-of-experts model from NVIDIA, with 3B active parameters out of 30B total. It is suited for high-throughput agentic workloads and specialized tasks that...",
-      "fetched_at": "2026-12-21T19:22:22Z"
+      "fetched_at": "2026-12-22T01:22:35Z"
     },
     {
       "id": "nvidia/nemotron-3.5-super-vl:free",
@@ -184,7 +184,7 @@
       "created": "2026-10-15T15:04:22Z",
       "openrouter_url": "https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free",
       "description": "NVIDIA Nemotron 3.5 Super VL is an open multimodal mixture-of-experts model from NVIDIA, with 12B active parameters out of 120B total. It takes text, images, documents, GUI screenshots, and video...",
-      "fetched_at": "2026-12-21T19:22:22Z"
+      "fetched_at": "2026-12-22T01:22:35Z"
     },
     {
       "id": "scaledown/toolcall:free",
@@ -213,7 +213,7 @@
       "created": "2026-12-01T14:04:25Z",
       "openrouter_url": "https://openrouter.ai/scaledown/toolcall:free",
       "description": "Toolcall is a Constrained Decoding Model (CDM) from ScaleDown. ScaleDown Toolcall is constrained to the tools you supply, so it never generates text or content: it only returns the tool...",
-      "fetched_at": "2026-12-21T19:22:22Z"
+      "fetched_at": "2026-12-22T01:22:35Z"
     },
     {
       "id": "google/gemma-4-26b-a4b-it:free",
@@ -244,7 +244,7 @@
       "created": "2026-04-03T14:53:09Z",
       "openrouter_url": "https://openrouter.ai/google/gemma-4-26b-a4b-it:free",
       "description": "Gemma 4 26B A4B IT is an instruction-tuned Mixture-of-Experts (MoE) model from Google DeepMind. Despite 25.2B total parameters, only 3.8B activate per token during inference — delivering near-31B quality at...",
-      "fetched_at": "2026-12-21T19:22:22Z"
+      "fetched_at": "2026-12-22T01:22:35Z"
     },
     {
       "id": "google/gemma-4-31b-it:free",
@@ -275,7 +275,7 @@
       "created": "2026-04-02T16:48:06Z",
       "openrouter_url": "https://openrouter.ai/google/gemma-4-31b-it:free",
       "description": "Gemma 4 31B Instruct is Google DeepMind's 30.7B dense multimodal model supporting text and image input with text output. Features a 256K token context window, configurable thinking/reasoning mode, native function...",
-      "fetched_at": "2026-12-21T19:22:22Z"
+      "fetched_at": "2026-12-22T01:22:35Z"
     },
     {
       "id": "liquid/lfm-3-1.7b:free",
@@ -304,7 +304,7 @@
       "created": "2026-11-06T23:57:57Z",
       "openrouter_url": "https://openrouter.ai/liquid/lfm-3-1.7b:free",
       "description": "A compact 1.7B-parameter text model with a 256K-token context, post-trained for agents, tool calling, and structured outputs. It reasons before it answers. Prompts and outputs may be retained and used...",
-      "fetched_at": "2026-12-21T19:22:22Z"
+      "fetched_at": "2026-12-22T01:22:35Z"
     },
     {
       "id": "recursive/flint-v1.1:free",
@@ -333,7 +333,7 @@
       "created": "2026-12-02T21:54:25Z",
       "openrouter_url": "https://openrouter.ai/recursive/flint-v1.1:free",
       "description": "Flint 1.1 is an open-weight mixture-of-experts model from Recursive, with about 2.5B active parameters out of 39.8B total, built for coding agents. It improves agentic coding, multi-turn tool use, and...",
-      "fetched_at": "2026-12-21T19:22:22Z"
+      "fetched_at": "2026-12-22T01:22:35Z"
     },
     {
       "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
@@ -365,7 +365,7 @@
       "created": "2026-04-28T16:18:15Z",
       "openrouter_url": "https://openrouter.ai/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
       "description": "NVIDIA Nemotron™ 3 Nano Omni is a 30B-A3B open multimodal model designed to function as a perception and context sub-agent in enterprise agent systems. It accepts text, image, video, and...",
-      "fetched_at": "2026-12-21T19:22:22Z"
+      "fetched_at": "2026-12-22T01:22:35Z"
     },
     {
       "id": "openrouter/free",
@@ -395,7 +395,7 @@
       "created": "2026-02-01T03:43:47Z",
       "openrouter_url": "https://openrouter.ai/openrouter/free",
       "description": "The simplest way to get free inference. openrouter/free is a router that selects free models at random from the models available on OpenRouter. The router smartly filters for models that...",
-      "fetched_at": "2026-12-21T19:22:22Z"
+      "fetched_at": "2026-12-22T01:22:35Z"
     },
     {
       "id": "scaledown/toolcall-fast:free",
@@ -424,7 +424,7 @@
       "created": "2026-12-15T17:48:18Z",
       "openrouter_url": "https://openrouter.ai/scaledown/toolcall-fast:free",
       "description": "Toolcall-Fast is the same Constrained Decoding Model (CDM) as ScaleDown Toolcall, with input capped at 100k tokens so it responds with lower latency. It is constrained to the tools you...",
-      "fetched_at": "2026-12-21T19:22:22Z"
+      "fetched_at": "2026-12-22T01:22:35Z"
     },
     {
       "id": "~z-ai/glm-latest:free",
@@ -453,7 +453,7 @@
       "created": "2026-08-19T14:50:53Z",
       "openrouter_url": "https://openrouter.ai/z-ai/glm-5.3",
       "description": "This model always redirects to the latest GLM model from Z.ai.",
-      "fetched_at": "2026-12-21T19:22:22Z"
+      "fetched_at": "2026-12-22T01:22:35Z"
     },
     {
       "id": "~recursive/flint-latest:free",
@@ -482,7 +482,7 @@
       "created": "2026-12-02T23:07:27Z",
       "openrouter_url": "https://openrouter.ai/recursive/flint-v1.1",
       "description": "This model always redirects to the latest model in the Flint family.",
-      "fetched_at": "2026-12-21T19:22:22Z"
+      "fetched_at": "2026-12-22T01:22:35Z"
     }
   ],
   "sponsors": {

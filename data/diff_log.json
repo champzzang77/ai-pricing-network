@@ -1020,8 +1020,191 @@
         "free_flag": []
       },
       "compared_against": "2026-12-21T13:22:28Z"
+    },
+    {
+      "run_id": "2026-12-22T01:22:35Z",
+      "baseline_snapshot_created": false,
+      "type": "price_diff",
+      "changed": true,
+      "summary": {
+        "models_compared": 458,
+        "added": 3,
+        "removed": 0,
+        "price_changes": 26,
+        "context_changes": 0,
+        "free_flag_changes": 0
+      },
+      "changes": {
+        "price": [
+          {
+            "id": "amazon/ergo-1.0:batch",
+            "field": "input_per_1m",
+            "old": 0.5,
+            "new": 0.45
+          },
+          {
+            "id": "amazon/ergo-1.0:batch",
+            "field": "output_per_1m",
+            "old": 1.5,
+            "new": 1.35
+          },
+          {
+            "id": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+            "field": "input_per_1m",
+            "old": 0.2,
+            "new": 0.1
+          },
+          {
+            "id": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+            "field": "output_per_1m",
+            "old": 0.9,
+            "new": 0.45
+          },
+          {
+            "id": "deepseek/deepseek-v4-pro",
+            "field": "input_per_1m",
+            "old": 0.81641,
+            "new": 0.888188
+          },
+          {
+            "id": "deepseek/deepseek-v4-pro",
+            "field": "output_per_1m",
+            "old": 1.544,
+            "new": 1.5082
+          },
+          {
+            "id": "deepseek/deepseek-v4-pro-0813",
+            "field": "input_per_1m",
+            "old": 0.66,
+            "new": 1.32
+          },
+          {
+            "id": "deepseek/deepseek-v4-pro-0813",
+            "field": "output_per_1m",
+            "old": 1.98,
+            "new": 3.96
+          },
+          {
+            "id": "deepseek/deepseek-v4-pro-0813",
+            "field": "cache_read_per_1m",
+            "old": 0.022,
+            "new": 0.044
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1214",
+            "field": "output_per_1m",
+            "old": 0.6,
+            "new": 0.46
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1214",
+            "field": "cache_read_per_1m",
+            "old": 0.0165,
+            "new": 0.009
+          },
+          {
+            "id": "minimax/minimax-m3.1-flash",
+            "field": "input_per_1m",
+            "old": 0.075,
+            "new": 0.15
+          },
+          {
+            "id": "minimax/minimax-m3.1-flash",
+            "field": "output_per_1m",
+            "old": 0.3,
+            "new": 0.6
+          },
+          {
+            "id": "minimax/minimax-m3.1-flash",
+            "field": "cache_read_per_1m",
+            "old": 0.0075,
+            "new": 0.015
+          },
+          {
+            "id": "moonshotai/kimi-k2.7-code",
+            "field": "input_per_1m",
+            "old": 0.63,
+            "new": 0.8892
+          },
+          {
+            "id": "moonshotai/kimi-k2.7-code",
+            "field": "output_per_1m",
+            "old": 3.5,
+            "new": 4.3
+          },
+          {
+            "id": "moonshotai/kimi-k2.7-code",
+            "field": "cache_read_per_1m",
+            "old": 0.15,
+            "new": 0.2099
+          },
+          {
+            "id": "openai/gpt-oss-120b",
+            "field": "input_per_1m",
+            "old": 0.037,
+            "new": 0.09
+          },
+          {
+            "id": "openai/gpt-oss-120b",
+            "field": "output_per_1m",
+            "old": 0.17,
+            "new": 0.36
+          },
+          {
+            "id": "openai/gpt-oss-120b",
+            "field": "cache_read_per_1m",
+            "old": 0.0185,
+            "new": null
+          },
+          {
+            "id": "qwen/qwen3.5-9b",
+            "field": "input_per_1m",
+            "old": 0.081,
+            "new": 0.085
+          },
+          {
+            "id": "qwen/qwen3.5-9b",
+            "field": "output_per_1m",
+            "old": 0.119,
+            "new": 0.125
+          },
+          {
+            "id": "qwen/qwen3.5-9b",
+            "field": "cache_read_per_1m",
+            "old": 0.073,
+            "new": 0.0765
+          },
+          {
+            "id": "z-ai/glm-5.3-flash",
+            "field": "input_per_1m",
+            "old": 0.042,
+            "new": 0.11
+          },
+          {
+            "id": "z-ai/glm-5.3-flash",
+            "field": "output_per_1m",
+            "old": 0.184,
+            "new": 0.6
+          },
+          {
+            "id": "z-ai/glm-5.3-flash",
+            "field": "cache_read_per_1m",
+            "old": 0.041,
+            "new": 0.02
+          }
+        ],
+        "added": [
+          "anthropic/claude-opus-5.6",
+          "anthropic/claude-sonnet-5.6",
+          "openai/gpt-6.2-cyber"
+        ],
+        "removed": [],
+        "context": [],
+        "free_flag": []
+      },
+      "compared_against": "2026-12-21T19:22:22Z"
     }
   ],
-  "updated_at": "2026-12-21T19:22:22Z",
+  "updated_at": "2026-12-22T01:22:35Z",
   "note": "Each run compares normalized prices/context/free flags by canonical model id against data/snapshots/latest.json (alias entries starting with '~' are excluded from diffs). The first entry is the baseline snapshot."
 }
