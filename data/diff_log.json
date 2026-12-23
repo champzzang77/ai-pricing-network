@@ -1505,8 +1505,231 @@
         "free_flag": []
       },
       "compared_against": "2026-12-22T13:22:37Z"
+    },
+    {
+      "run_id": "2026-12-23T01:22:33Z",
+      "baseline_snapshot_created": false,
+      "type": "price_diff",
+      "changed": true,
+      "summary": {
+        "models_compared": 457,
+        "added": 0,
+        "removed": 1,
+        "price_changes": 33,
+        "context_changes": 0,
+        "free_flag_changes": 0
+      },
+      "changes": {
+        "price": [
+          {
+            "id": "amazon/ergo-1.0:batch",
+            "field": "input_per_1m",
+            "old": 0.47,
+            "new": 0.448
+          },
+          {
+            "id": "amazon/ergo-1.0:batch",
+            "field": "output_per_1m",
+            "old": 1.467,
+            "new": 1.357
+          },
+          {
+            "id": "deepseek/deepseek-v4-pro",
+            "field": "input_per_1m",
+            "old": 0.77416,
+            "new": 0.888188
+          },
+          {
+            "id": "deepseek/deepseek-v4-pro",
+            "field": "output_per_1m",
+            "old": 1.5734,
+            "new": 1.5082
+          },
+          {
+            "id": "deepseek/deepseek-v4-pro-0813",
+            "field": "input_per_1m",
+            "old": 0.66,
+            "new": 1.32
+          },
+          {
+            "id": "deepseek/deepseek-v4-pro-0813",
+            "field": "output_per_1m",
+            "old": 1.98,
+            "new": 3.96
+          },
+          {
+            "id": "deepseek/deepseek-v4-pro-0813",
+            "field": "cache_read_per_1m",
+            "old": 0.022,
+            "new": 0.044
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1214",
+            "field": "input_per_1m",
+            "old": 0.15,
+            "new": 0.3
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1214",
+            "field": "output_per_1m",
+            "old": 0.6,
+            "new": 1.2
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1214",
+            "field": "cache_read_per_1m",
+            "old": 0.003,
+            "new": 0.006
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1214:batch",
+            "field": "input_per_1m",
+            "old": 0.045,
+            "new": 0.04
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1214:batch",
+            "field": "output_per_1m",
+            "old": 0.147,
+            "new": 0.155
+          },
+          {
+            "id": "google/gemma-3-27b-it",
+            "field": "output_per_1m",
+            "old": 0.45,
+            "new": 0.16
+          },
+          {
+            "id": "google/gemma-3-27b-it",
+            "field": "cache_read_per_1m",
+            "old": 0.04,
+            "new": null
+          },
+          {
+            "id": "meta/muse-ember",
+            "field": "cache_write_per_1m",
+            "old": null,
+            "new": 0.125
+          },
+          {
+            "id": "minimax/minimax-m3.1-flash",
+            "field": "input_per_1m",
+            "old": 0.075,
+            "new": 0.15
+          },
+          {
+            "id": "minimax/minimax-m3.1-flash",
+            "field": "output_per_1m",
+            "old": 0.3,
+            "new": 0.6
+          },
+          {
+            "id": "minimax/minimax-m3.1-flash",
+            "field": "cache_read_per_1m",
+            "old": 0.0075,
+            "new": 0.015
+          },
+          {
+            "id": "openai/gpt-5.6-sol",
+            "field": "input_per_1m",
+            "old": 5.0,
+            "new": 5.5
+          },
+          {
+            "id": "openai/gpt-5.6-sol",
+            "field": "output_per_1m",
+            "old": 30.0,
+            "new": 33.0
+          },
+          {
+            "id": "openai/gpt-5.6-sol",
+            "field": "cache_read_per_1m",
+            "old": 0.5,
+            "new": 0.55
+          },
+          {
+            "id": "openai/gpt-5.6-sol",
+            "field": "cache_write_per_1m",
+            "old": 6.25,
+            "new": 6.875
+          },
+          {
+            "id": "qwen/qwen3-next-80b-a3b-instruct",
+            "field": "input_per_1m",
+            "old": 0.1,
+            "new": 0.09
+          },
+          {
+            "id": "qwen/qwen3-next-80b-a3b-instruct",
+            "field": "cache_read_per_1m",
+            "old": 0.07,
+            "new": null
+          },
+          {
+            "id": "qwen/qwen3.5-35b-a3b",
+            "field": "input_per_1m",
+            "old": 0.065,
+            "new": 0.15
+          },
+          {
+            "id": "qwen/qwen3.5-35b-a3b",
+            "field": "output_per_1m",
+            "old": 0.75,
+            "new": 1.0
+          },
+          {
+            "id": "qwen/qwen3.5-35b-a3b",
+            "field": "cache_read_per_1m",
+            "old": 0.0325,
+            "new": 0.05
+          },
+          {
+            "id": "z-ai/glm-5.1",
+            "field": "input_per_1m",
+            "old": 1.25,
+            "new": 0.966
+          },
+          {
+            "id": "z-ai/glm-5.1",
+            "field": "output_per_1m",
+            "old": 4.0,
+            "new": 3.036
+          },
+          {
+            "id": "z-ai/glm-5.1",
+            "field": "cache_read_per_1m",
+            "old": 0.2,
+            "new": 0.1794
+          },
+          {
+            "id": "z-ai/glm-5.2",
+            "field": "input_per_1m",
+            "old": 0.62,
+            "new": 0.61306
+          },
+          {
+            "id": "z-ai/glm-5.2",
+            "field": "output_per_1m",
+            "old": 2.42,
+            "new": 1.92676
+          },
+          {
+            "id": "z-ai/glm-5.2",
+            "field": "cache_read_per_1m",
+            "old": 0.14,
+            "new": 0.113854
+          }
+        ],
+        "added": [],
+        "removed": [
+          "scaledown/toolcall-fast"
+        ],
+        "context": [],
+        "free_flag": []
+      },
+      "compared_against": "2026-12-22T19:22:33Z"
     }
   ],
-  "updated_at": "2026-12-22T19:22:33Z",
+  "updated_at": "2026-12-23T01:22:33Z",
   "note": "Each run compares normalized prices/context/free flags by canonical model id against data/snapshots/latest.json (alias entries starting with '~' are excluded from diffs). The first entry is the baseline snapshot."
 }
