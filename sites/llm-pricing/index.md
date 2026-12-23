@@ -3,9 +3,9 @@
 > Input, output, and cache token prices per 1M tokens for every model listed on OpenRouter — with a baseline snapshot for future price-change diffs.
 
 - Source: OpenRouter Models API — https://openrouter.ai/api/v1/models
-- Fetched: 2026-12-23T01:22:33Z
-- Canonical models: 457 (API entries: 487, aliases: 30)
-- Providers: 58 · Free entries: 15 · Batch variants: 93
+- Fetched: 2026-12-23T07:22:39Z
+- Canonical models: 458 (API entries: 488, aliases: 30)
+- Providers: 58 · Free entries: 15 · Batch variants: 94
 - Unit: USD per 1M tokens
 
 ## Headline models
@@ -27,15 +27,15 @@
 | Qwen: Qwen3 Coder 480B A35B | `qwen/qwen3-coder` | Qwen | $0.30 | $1.00 | $0.10 | 262K | Qwen open-weight |
 | Z.ai: GLM 5.3 | `z-ai/glm-5.3` | Z.ai | $0.0774 | $1.55 | $0.0765 | 1.05M | Z.ai open-weight |
 | Mistral: Mistral 5 Flash | `mistralai/mistral-5-flash` | Mistral | $0.084 | $0.24 | $0.01 | 1.05M | Mistral |
-| MoonshotAI: Kimi K3.1 Pro | `moonshotai/kimi-k3.1-pro` | MoonshotAI | $0.2298 | $8.99 | $0.17205 | 1.05M | Moonshot |
+| MoonshotAI: Kimi K3.1 Pro | `moonshotai/kimi-k3.1-pro` | MoonshotAI | $1.41 | $7.09 | $0.141 | 1.05M | Moonshot |
 
 ## Change log
 
+- 2026-12-23T07:22:39Z — price_diff — models compared: 458, price changes: 21
 - 2026-12-23T01:22:33Z — price_diff — models compared: 457, price changes: 33
 - 2026-12-22T19:22:33Z — price_diff — models compared: 458, price changes: 19
 - 2026-12-22T13:22:37Z — price_diff — models compared: 459, price changes: 6
 - 2026-12-22T07:22:30Z — price_diff — models compared: 458, price changes: 12
-- 2026-12-22T01:22:35Z — price_diff — models compared: 458, price changes: 26
 
 ## Files
 

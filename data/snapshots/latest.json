@@ -1,6 +1,6 @@
 {
-  "captured_at": "2026-12-23T01:22:33Z",
-  "count": 457,
+  "captured_at": "2026-12-23T07:22:39Z",
+  "count": 458,
   "models": {
     "openai/gpt-6.2-cyber": {
       "name": "OpenAI: GPT-6.2 Cyber",
@@ -265,11 +265,11 @@
       "is_free": false,
       "is_variable_priced": false,
       "context_length": 1048576,
-      "max_completion_tokens": 393216,
+      "max_completion_tokens": 4096,
       "price": {
-        "input_per_1m": 0.3,
-        "output_per_1m": 1.2,
-        "cache_read_per_1m": 0.006,
+        "input_per_1m": 0.019,
+        "output_per_1m": 0.13,
+        "cache_read_per_1m": 0.0006,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -283,9 +283,9 @@
       "context_length": 1048576,
       "max_completion_tokens": 943718,
       "price": {
-        "input_per_1m": 0.04,
-        "output_per_1m": 0.155,
-        "cache_read_per_1m": 0.002,
+        "input_per_1m": 0.033,
+        "output_per_1m": 0.127,
+        "cache_read_per_1m": 0.001,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -351,6 +351,22 @@
         "output_per_1m": 7.5,
         "cache_read_per_1m": null,
         "cache_write_per_1m": null
+      },
+      "per_request_usd": null
+    },
+    "google/gemini-nano-banana-3:batch": {
+      "name": "Google: Nano Banana 3 (batch)",
+      "provider": "google",
+      "variant": "batch",
+      "is_free": false,
+      "is_variable_priced": false,
+      "context_length": 131072,
+      "max_completion_tokens": 65536,
+      "price": {
+        "input_per_1m": 0.75,
+        "output_per_1m": 3.75,
+        "cache_read_per_1m": 0.075,
+        "cache_write_per_1m": 0.0
       },
       "per_request_usd": null
     },
@@ -635,9 +651,9 @@
       "context_length": 1048576,
       "max_completion_tokens": 65536,
       "price": {
-        "input_per_1m": 0.02475,
-        "output_per_1m": 0.099,
-        "cache_read_per_1m": 0.01176,
+        "input_per_1m": 0.06,
+        "output_per_1m": 0.24,
+        "cache_read_per_1m": 0.012,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -1387,9 +1403,9 @@
       "context_length": 1048576,
       "max_completion_tokens": 943718,
       "price": {
-        "input_per_1m": 0.2298,
-        "output_per_1m": 8.991,
-        "cache_read_per_1m": 0.17205,
+        "input_per_1m": 1.41,
+        "output_per_1m": 7.087,
+        "cache_read_per_1m": 0.141,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -2587,9 +2603,9 @@
       "context_length": 1048576,
       "max_completion_tokens": 943718,
       "price": {
-        "input_per_1m": 0.11,
-        "output_per_1m": 0.6,
-        "cache_read_per_1m": 0.02,
+        "input_per_1m": 0.075,
+        "output_per_1m": 0.25,
+        "cache_read_per_1m": 0.015,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -3641,11 +3657,11 @@
       "is_free": false,
       "is_variable_priced": false,
       "context_length": 1048576,
-      "max_completion_tokens": 128000,
+      "max_completion_tokens": 943718,
       "price": {
-        "input_per_1m": 0.61306,
-        "output_per_1m": 1.92676,
-        "cache_read_per_1m": 0.113854,
+        "input_per_1m": 0.62,
+        "output_per_1m": 2.42,
+        "cache_read_per_1m": 0.14,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -4315,9 +4331,9 @@
       "context_length": 262144,
       "max_completion_tokens": 235929,
       "price": {
-        "input_per_1m": 0.06375,
-        "output_per_1m": 0.19125,
-        "cache_read_per_1m": 0.031875,
+        "input_per_1m": 0.075,
+        "output_per_1m": 0.225,
+        "cache_read_per_1m": 0.0375,
         "cache_write_per_1m": null
       },
       "per_request_usd": null

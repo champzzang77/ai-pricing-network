@@ -1,22 +1,22 @@
 # GPU Cloud & Inference Rate Comparison
 > Verified GPU cloud hourly rates (USD per GPU-hour) collected from public provider APIs and official pricing pages — every row carries a source URL and collection timestamp.
 
-STATUS: LIVE DATA — collected 2026-12-23T01:22:46Z (UTC) from 5/5 verified public sources.
+STATUS: LIVE DATA — collected 2026-12-23T07:22:52Z (UTC) from 5/5 verified public sources.
 Canonical: https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/
 Unit: USD per GPU per hour (price_per_gpu_hour_usd); price_per_hour_usd is the full-instance hourly price when instance-billed.
 Every row has source_url, fetched_at/collected_at, and status="verified". No price is estimated.
 
 ## Key facts
-- Verified rate rows: 117
+- Verified rate rows: 118
 - Providers: 5 (CoreWeave, DigitalOcean, Lambda, RunPod, Vast.ai)
-- GPU models covered: 36
+- GPU models covered: 35
 - Sources verified: 5 of 5 · unavailable: 0
 - Lowest observed $/GPU-hr: $0.13
-- Collection timestamp: 2026-12-23T01:22:46Z
+- Collection timestamp: 2026-12-23T07:22:52Z
 
 ## Sources
 - Vast.ai: verified — https://console.vast.ai/api/v0/bundles (24 rows) — Public marketplace search API: POST https://console.vast.ai/api/v0/bundles (no auth) — on-demand, verified, rentable offers per GPU model; lowest and median $/GPU-hour (dph_total / num_gpus).
-- RunPod: verified — https://www.runpod.io/pricing (31 rows) — Public GraphQL gpuTypes.lowestPrice (gpuCount=1, secureCloud true/false) + official pricing page JSON-LD (Secure Cloud list prices).
+- RunPod: verified — https://www.runpod.io/pricing (32 rows) — Public GraphQL gpuTypes.lowestPrice (gpuCount=1, secureCloud true/false) + official pricing page JSON-LD (Secure Cloud list prices).
 - Lambda: verified — https://lambda.ai/pricing (23 rows) — Official pricing page HTML — self-serve on-demand instances, PRICE/GPU/HR for 8x/4x/2x/1x plans.
 - DigitalOcean: verified — https://www.digitalocean.com/pricing/gpu-droplets (16 rows) — Official GPU Droplets pricing page — 12-month reserved, spot, and on-demand $/GPU/hour.
 - CoreWeave: verified — https://www.coreweave.com/pricing (23 rows) — Official pricing page HTML — on-demand and spot instance $/hour divided by GPU count per instance.
@@ -24,27 +24,26 @@ Every row has source_url, fetched_at/collected_at, and status="verified". No pri
 
 ## Cheapest verified rate per GPU model
 - RTX 3070: $0.13/GPU-hr — RunPod (On-demand, Community Cloud lowest) — https://api.runpod.io/graphql
-- RTX 3090: $0.1381/GPU-hr — Vast.ai (On-demand, Lowest offer) — https://console.vast.ai/api/v0/bundles
-- RTX A4500: $0.19/GPU-hr — RunPod (On-demand, Community Cloud lowest) — https://api.runpod.io/graphql
+- RTX 3090: $0.1563/GPU-hr — Vast.ai (On-demand, Lowest offer) — https://console.vast.ai/api/v0/bundles
 - RTX 2000 Ada: $0.24/GPU-hr — RunPod (On-demand, Secure Cloud lowest) — https://api.runpod.io/graphql
 - RTX A5000: $0.27/GPU-hr — RunPod (On-demand, Secure Cloud list price) — https://www.runpod.io/pricing
-- RTX 4090: $0.3744/GPU-hr — Vast.ai (On-demand, Lowest offer) — https://console.vast.ai/api/v0/bundles
+- RTX 4090: $0.2948/GPU-hr — Vast.ai (On-demand, Lowest offer) — https://console.vast.ai/api/v0/bundles
 - RTX 5090: $0.4477/GPU-hr — Vast.ai (On-demand, Lowest offer) — https://console.vast.ai/api/v0/bundles
-- L40: $0.5081/GPU-hr — Vast.ai (On-demand, Lowest offer) — https://console.vast.ai/api/v0/bundles
+- L40: $0.4685/GPU-hr — Vast.ai (On-demand, Lowest offer) — https://console.vast.ai/api/v0/bundles
 - RTX PRO 4000: $0.57/GPU-hr — RunPod (On-demand, Secure Cloud lowest) — https://api.runpod.io/graphql
-- L40S: $0.5748/GPU-hr — Vast.ai (On-demand, Lowest offer) — https://console.vast.ai/api/v0/bundles
 - A40: $0.59/GPU-hr — RunPod (On-demand, Secure Cloud lowest) — https://api.runpod.io/graphql
+- L40S: $0.603/GPU-hr — Vast.ai (On-demand, Lowest offer) — https://console.vast.ai/api/v0/bundles
 - Quadro RTX 6000: $0.69/GPU-hr — Lambda (On-demand, On-demand list) — https://lambda.ai/pricing
 - L4: $0.69/GPU-hr — RunPod (On-demand, Secure Cloud lowest) — https://api.runpod.io/graphql
 - RTX A6000: $0.69/GPU-hr — RunPod (On-demand, Secure Cloud lowest) — https://api.runpod.io/graphql
 - PRO 6000 MIG: $0.69/GPU-hr — RunPod (On-demand, Secure Cloud lowest) — https://api.runpod.io/graphql
 - RTX PRO 4500: $0.72/GPU-hr — RunPod (On-demand, Secure Cloud lowest) — https://api.runpod.io/graphql
 - RTX PRO 4500 SE: $0.72/GPU-hr — RunPod (On-demand, Secure Cloud lowest) — https://api.runpod.io/graphql
+- A100 SXM: $0.7389/GPU-hr — Vast.ai (On-demand, Lowest offer) — https://console.vast.ai/api/v0/bundles
+- RTX 6000 Ada: $0.74/GPU-hr — RunPod (On-demand, Community Cloud lowest) — https://api.runpod.io/graphql
 - RTX 4000 Ada: $0.76/GPU-hr — DigitalOcean (On-demand, On-demand list) — https://www.digitalocean.com/pricing/gpu-droplets
 - A100 PCIe: $0.7767/GPU-hr — Vast.ai (On-demand, Lowest offer) — https://console.vast.ai/api/v0/bundles
 - V100: $0.79/GPU-hr — Lambda (On-demand, On-demand list) — https://lambda.ai/pricing
-- A100 SXM: $0.9341/GPU-hr — Vast.ai (On-demand, Lowest offer) — https://console.vast.ai/api/v0/bundles
-- RTX 6000 Ada: $1.09/GPU-hr — RunPod (On-demand, Secure Cloud list price) — https://www.runpod.io/pricing
 - A10: $1.29/GPU-hr — Lambda (On-demand, On-demand list) — https://lambda.ai/pricing
 - A100: $1.38/GPU-hr — CoreWeave (Spot, Spot instance) — https://www.coreweave.com/pricing
 - RTX PRO 6000: $1.55/GPU-hr — CoreWeave (Spot, Spot instance) — https://www.coreweave.com/pricing
@@ -52,10 +51,10 @@ Every row has source_url, fetched_at/collected_at, and status="verified". No pri
 - MI300X: $1.91/GPU-hr — DigitalOcean (Reserved, 12-month reserved) — https://www.digitalocean.com/pricing/gpu-droplets
 - H100 PCIe: $2.53/GPU-hr — Vast.ai (On-demand, Lowest offer) — https://console.vast.ai/api/v0/bundles
 - GH200: $2.59/GPU-hr — Lambda (On-demand, On-demand list) — https://lambda.ai/pricing
+- H100 NVL: $2.59/GPU-hr — RunPod (On-demand, Community Cloud lowest) — https://api.runpod.io/graphql
 - MI325X: $2.88/GPU-hr — DigitalOcean (Reserved, 12-month reserved) — https://www.digitalocean.com/pricing/gpu-droplets
 - H200: $2.96/GPU-hr — CoreWeave (Spot, Spot instance) — https://www.coreweave.com/pricing
 - MI350X: $3.00/GPU-hr — DigitalOcean (Spot, Spot) — https://www.digitalocean.com/pricing/gpu-droplets
-- H100 NVL: $3.19/GPU-hr — RunPod (On-demand, Secure Cloud list price) — https://www.runpod.io/pricing
 - MI355X: $4.50/GPU-hr — DigitalOcean (Spot, Spot) — https://www.digitalocean.com/pricing/gpu-droplets
 - B200: $5.01/GPU-hr — CoreWeave (Spot, Spot instance) — https://www.coreweave.com/pricing
 - B300: $5.40/GPU-hr — CoreWeave (Spot, Spot instance) — https://www.coreweave.com/pricing
