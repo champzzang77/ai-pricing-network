@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "name": "AI Pricing Network",
   "tagline": "Open, machine-readable pricing data for AI models, free tiers, and compute.",
-  "generated_at": "2026-12-23T07:23:01Z",
+  "generated_at": "2026-12-23T13:23:10Z",
   "source": {
     "name": "OpenRouter Models API",
     "url": "https://openrouter.ai/api/v1/models",
-    "fetched_at": "2026-12-23T07:22:39Z",
+    "fetched_at": "2026-12-23T13:22:33Z",
     "http_status": 200,
     "source_mode": "live network fetch",
     "entries_returned": 488,
@@ -38,7 +38,7 @@
       "tee": 16
     },
     "open_weight_canonical": 193,
-    "models_with_price_overrides": 81
+    "models_with_price_overrides": 82
   },
   "free_tier_stats": {
     "free_entries": 15,
@@ -49,8 +49,8 @@
   "endpoints_cached_models": 10,
   "diff_log": {
     "created_at": "2026-12-19T12:47:18Z",
-    "updated_at": "2026-12-23T07:22:39Z",
-    "entries": 16,
+    "updated_at": "2026-12-23T13:22:33Z",
+    "entries": 17,
     "latest_type": "price_diff"
   },
   "sites": {
@@ -79,7 +79,7 @@
           "tee": 16
         },
         "open_weight_canonical": 193,
-        "models_with_price_overrides": 81
+        "models_with_price_overrides": 82
       },
       "featured_model_ids": [
         "mistralai/mistral-5-flash",
@@ -123,18 +123,18 @@
       "index_md_url": "https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/index.md",
       "stats": {
         "collection_status": "live",
-        "rates_collected": 118,
+        "rates_collected": 109,
         "providers_collected": 5,
-        "gpus_covered": 35,
+        "gpus_covered": 31,
         "sources_attempted": 5,
         "sources_verified": 5,
         "providers_unavailable": [],
-        "min_price_per_gpu_hour_usd": 0.13,
+        "min_price_per_gpu_hour_usd": 0.1615,
         "max_price_per_gpu_hour_usd": 18.8,
-        "collected_at": "2026-12-23T07:22:52Z",
+        "collected_at": "2026-12-23T13:22:48Z",
         "note": "Every rate was read from the provider's public API or official pricing page during collection; each row carries source_url, fetched_at/collected_at, and status=verified. Vast.ai rows are lowest and median per-GPU hourly rates over the offers returned by the public marketplace API. No price is estimated or synthesized; sources that could not be fetched are listed in unavailable."
       },
-      "collected_at": "2026-12-23T07:22:52Z",
+      "collected_at": "2026-12-23T13:22:48Z",
       "sources_verified": 5,
       "providers": [
         "Vast.ai",
