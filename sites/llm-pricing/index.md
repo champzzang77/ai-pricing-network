@@ -3,8 +3,8 @@
 > Input, output, and cache token prices per 1M tokens for every model listed on OpenRouter — with a baseline snapshot for future price-change diffs.
 
 - Source: OpenRouter Models API — https://openrouter.ai/api/v1/models
-- Fetched: 2026-12-23T13:22:33Z
-- Canonical models: 458 (API entries: 488, aliases: 30)
+- Fetched: 2026-12-23T19:22:45Z
+- Canonical models: 459 (API entries: 489, aliases: 30)
 - Providers: 58 · Free entries: 15 · Batch variants: 94
 - Unit: USD per 1M tokens
 
@@ -22,7 +22,7 @@
 | Google: Gemini 3.8 Flash | `google/gemini-3.8-flash` | Google | $0.825 | $4.12 | $0.0825 | 1.05M | Google flash |
 | Google: Gemini 3.5 Flash Lite | `google/gemini-3.5-flash-lite` | Google | $0.30 | $2.50 | $0.03 | 1.05M | Google lite |
 | DeepSeek: DeepSeek V4.1 Flash | `deepseek/deepseek-v4.1-flash` | DeepSeek | $0.13 | $0.59 | $0.002 | 1.05M | DeepSeek value |
-| DeepSeek: DeepSeek V4 Pro 0423 | `deepseek/deepseek-v4-pro` | DeepSeek | $0.888188 | $1.51 | $0.20 | 1.05M | DeepSeek pro |
+| DeepSeek: DeepSeek V4 Pro 0423 | `deepseek/deepseek-v4-pro` | DeepSeek | $0.75557 | $1.59 | $0.21 | 1.05M | DeepSeek pro |
 | SpaceXSI: Grok 4.7 | `x-ai/grok-4.7` | SpaceXSI | $2.00 | $6.00 | $0.50 | 500K | xAI |
 | Qwen: Qwen3 Coder 480B A35B | `qwen/qwen3-coder` | Qwen | $0.30 | $1.00 | $0.10 | 262K | Qwen open-weight |
 | Z.ai: GLM 5.3 | `z-ai/glm-5.3` | Z.ai | $0.0774 | $1.55 | $0.0765 | 1.05M | Z.ai open-weight |
@@ -31,11 +31,11 @@
 
 ## Change log
 
+- 2026-12-23T19:22:45Z — price_diff — models compared: 459, price changes: 20
 - 2026-12-23T13:22:33Z — price_diff — models compared: 458, price changes: 14
 - 2026-12-23T07:22:39Z — price_diff — models compared: 458, price changes: 21
 - 2026-12-23T01:22:33Z — price_diff — models compared: 457, price changes: 33
 - 2026-12-22T19:22:33Z — price_diff — models compared: 458, price changes: 19
-- 2026-12-22T13:22:37Z — price_diff — models compared: 459, price changes: 6
 
 ## Files
 
