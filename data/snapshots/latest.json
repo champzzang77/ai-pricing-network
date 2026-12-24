@@ -1,5 +1,5 @@
 {
-  "captured_at": "2026-12-24T13:22:39Z",
+  "captured_at": "2026-12-24T19:22:24Z",
   "count": 459,
   "models": {
     "tencent/hy4.1-flash": {
@@ -315,8 +315,8 @@
       "context_length": 1048576,
       "max_completion_tokens": 943718,
       "price": {
-        "input_per_1m": 0.03,
-        "output_per_1m": 0.115,
+        "input_per_1m": 0.025,
+        "output_per_1m": 0.15,
         "cache_read_per_1m": 0.001,
         "cache_write_per_1m": null
       },
@@ -473,7 +473,7 @@
       "is_free": false,
       "is_variable_priced": false,
       "context_length": 1048576,
-      "max_completion_tokens": 943718,
+      "max_completion_tokens": 524288,
       "price": {
         "input_per_1m": 0.8,
         "output_per_1m": 3.1,
@@ -1483,9 +1483,9 @@
       "context_length": 1048576,
       "max_completion_tokens": 524288,
       "price": {
-        "input_per_1m": 0.15,
-        "output_per_1m": 0.6,
-        "cache_read_per_1m": 0.015,
+        "input_per_1m": 0.075,
+        "output_per_1m": 0.3,
+        "cache_read_per_1m": 0.0075,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -3291,9 +3291,9 @@
       "context_length": 1048576,
       "max_completion_tokens": 65535,
       "price": {
-        "input_per_1m": 1.85,
-        "output_per_1m": 9.5,
-        "cache_read_per_1m": 0.140045,
+        "input_per_1m": 2.3,
+        "output_per_1m": 12.0,
+        "cache_read_per_1m": 0.17411,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -4219,8 +4219,8 @@
       "context_length": 1048576,
       "max_completion_tokens": 393216,
       "price": {
-        "input_per_1m": 0.89,
-        "output_per_1m": 1.5016,
+        "input_per_1m": 0.87894,
+        "output_per_1m": 1.5146,
         "cache_read_per_1m": 0.2,
         "cache_write_per_1m": null
       },
@@ -4347,9 +4347,9 @@
       "context_length": 262144,
       "max_completion_tokens": 235929,
       "price": {
-        "input_per_1m": 0.075,
-        "output_per_1m": 0.225,
-        "cache_read_per_1m": 0.0375,
+        "input_per_1m": 0.06375,
+        "output_per_1m": 0.19125,
+        "cache_read_per_1m": 0.031875,
         "cache_write_per_1m": null
       },
       "per_request_usd": null

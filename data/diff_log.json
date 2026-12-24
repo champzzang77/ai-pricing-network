@@ -2546,8 +2546,109 @@
         "free_flag": []
       },
       "compared_against": "2026-12-24T07:22:41Z"
+    },
+    {
+      "run_id": "2026-12-24T19:22:24Z",
+      "baseline_snapshot_created": false,
+      "type": "price_diff",
+      "changed": true,
+      "summary": {
+        "models_compared": 459,
+        "added": 0,
+        "removed": 0,
+        "price_changes": 13,
+        "context_changes": 0,
+        "free_flag_changes": 0
+      },
+      "changes": {
+        "price": [
+          {
+            "id": "deepseek/deepseek-v4-pro",
+            "field": "input_per_1m",
+            "old": 0.89,
+            "new": 0.87894
+          },
+          {
+            "id": "deepseek/deepseek-v4-pro",
+            "field": "output_per_1m",
+            "old": 1.5016,
+            "new": 1.5146
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1214:batch",
+            "field": "input_per_1m",
+            "old": 0.03,
+            "new": 0.025
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1214:batch",
+            "field": "output_per_1m",
+            "old": 0.115,
+            "new": 0.15
+          },
+          {
+            "id": "google/gemma-4-26b-a4b-it",
+            "field": "input_per_1m",
+            "old": 0.075,
+            "new": 0.06375
+          },
+          {
+            "id": "google/gemma-4-26b-a4b-it",
+            "field": "output_per_1m",
+            "old": 0.225,
+            "new": 0.19125
+          },
+          {
+            "id": "google/gemma-4-26b-a4b-it",
+            "field": "cache_read_per_1m",
+            "old": 0.0375,
+            "new": 0.031875
+          },
+          {
+            "id": "minimax/minimax-m3.1-flash",
+            "field": "input_per_1m",
+            "old": 0.15,
+            "new": 0.075
+          },
+          {
+            "id": "minimax/minimax-m3.1-flash",
+            "field": "output_per_1m",
+            "old": 0.6,
+            "new": 0.3
+          },
+          {
+            "id": "minimax/minimax-m3.1-flash",
+            "field": "cache_read_per_1m",
+            "old": 0.015,
+            "new": 0.0075
+          },
+          {
+            "id": "moonshotai/kimi-k3:tee",
+            "field": "input_per_1m",
+            "old": 1.85,
+            "new": 2.3
+          },
+          {
+            "id": "moonshotai/kimi-k3:tee",
+            "field": "output_per_1m",
+            "old": 9.5,
+            "new": 12.0
+          },
+          {
+            "id": "moonshotai/kimi-k3:tee",
+            "field": "cache_read_per_1m",
+            "old": 0.140045,
+            "new": 0.17411
+          }
+        ],
+        "added": [],
+        "removed": [],
+        "context": [],
+        "free_flag": []
+      },
+      "compared_against": "2026-12-24T13:22:39Z"
     }
   ],
-  "updated_at": "2026-12-24T13:22:39Z",
+  "updated_at": "2026-12-24T19:22:24Z",
   "note": "Each run compares normalized prices/context/free flags by canonical model id against data/snapshots/latest.json (alias entries starting with '~' are excluded from diffs). The first entry is the baseline snapshot."
 }

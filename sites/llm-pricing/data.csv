@@ -19,7 +19,7 @@ google/lyria-4,Google: Lyria 4,google,Google,standard,False,False,,1048576,65536
 juice/juice-1,MagicPath: Juice 1,juice,MagicPath,standard,False,False,,32000,28800,4.0,22.0,,,False,False,https://openrouter.ai/juice/juice-1
 scaledown/toolcall-fast,ScaleDown: Toolcall Fast,scaledown,ScaleDown,standard,False,False,,100000,90000,0.04,0.0,,,False,False,https://openrouter.ai/scaledown/toolcall-fast
 deepseek/deepseek-v4.1-flash-1214,DeepSeek: DeepSeek V4.1 Flash 1214,deepseek,DeepSeek,standard,False,False,,1048576,943718,0.02,0.1,0.018,,True,False,https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214
-deepseek/deepseek-v4.1-flash-1214:batch,DeepSeek: DeepSeek V4.1 Flash 1214 (batch),deepseek,DeepSeek,batch,False,False,,1048576,943718,0.03,0.115,0.001,,True,False,https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214:batch
+deepseek/deepseek-v4.1-flash-1214:batch,DeepSeek: DeepSeek V4.1 Flash 1214 (batch),deepseek,DeepSeek,batch,False,False,,1048576,943718,0.025,0.15,0.001,,True,False,https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214:batch
 deepseek/deepseek-v4.1-flash-1214:tee,DeepSeek: DeepSeek V4.1 Flash 1214 (TEE),deepseek,DeepSeek,tee,False,False,,1048576,65536,0.21,1.1,0.0021,,True,False,https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214:tee
 openai/gpt-6.3-astra,OpenAI: GPT-6.3 Astra,openai,OpenAI,standard,False,False,,1050000,128000,8.0,40.0,0.4,10.0,False,False,https://openrouter.ai/openai/gpt-6.3-astra
 openai/gpt-6.3-astra:batch,OpenAI: GPT-6.3 Astra (batch),openai,OpenAI,batch,False,False,,1050000,128000,4.0,20.0,0.2,5.0,False,False,https://openrouter.ai/openai/gpt-6.3-astra:batch
@@ -29,7 +29,7 @@ meta/muse-ember-1.1,Meta: Muse Ember 1.1,meta,Meta,standard,False,False,,1048576
 qwen/qwen4-35b-a3b,Qwen: Qwen4 35B A3B,qwen,Qwen,standard,False,False,,1048576,65536,0.02,0.15,,,True,False,https://openrouter.ai/qwen/qwen4-35b-a3b
 qwen/qwen4-35b-a3b:batch,Qwen: Qwen4 35B A3B (batch),qwen,Qwen,batch,False,False,,1048576,131072,0.03,0.18,0.002,,True,False,https://openrouter.ai/qwen/qwen4-35b-a3b:batch
 qwen/qwen4-35b-a3b:tee,Qwen: Qwen4 35B A3B (TEE),qwen,Qwen,tee,False,False,,1048576,235929,0.029,0.175,0.00145,,True,False,https://openrouter.ai/qwen/qwen4-35b-a3b:tee
-minimax/minimax-m4,MiniMax: MiniMax M4,minimax,MiniMax,standard,False,False,,1048576,943718,0.8,3.1,0.05,,False,False,https://openrouter.ai/minimax/minimax-m4
+minimax/minimax-m4,MiniMax: MiniMax M4,minimax,MiniMax,standard,False,False,,1048576,524288,0.8,3.1,0.05,,False,False,https://openrouter.ai/minimax/minimax-m4
 ~recursive/flint-latest:free,Recursive: Flint Latest (free),recursive,Recursive,free,True,True,recursive/flint-v1.1,262144,235929,0.0,0.0,,,False,False,https://openrouter.ai/recursive/flint-v1.1
 recursive/flint-v1.1:free,Recursive: Flint 1.1 (free),recursive,Recursive,free,True,False,,262144,235929,0.0,0.0,,,True,False,https://openrouter.ai/recursive/flint-v1.1:free
 z-ai/glm-5.4,Z.ai: GLM 5.4,z-ai,Z.ai,standard,False,False,,1048576,943718,1.4,4.4,0.26,,True,False,https://openrouter.ai/z-ai/glm-5.4
@@ -97,7 +97,7 @@ openai/gpt-6.1-terra:batch,OpenAI: GPT-6.1 Terra (batch),openai,OpenAI,batch,Fal
 moonshotai/kimi-k3.1-pro,MoonshotAI: Kimi K3.1 Pro,moonshotai,MoonshotAI,standard,False,False,,1048576,943718,0.3,8.0,0.15,,True,False,https://openrouter.ai/moonshotai/kimi-k3.1-pro
 moonshotai/kimi-k3.1-pro:batch,MoonshotAI: Kimi K3.1 Pro (batch),moonshotai,MoonshotAI,batch,False,False,,1048576,943718,0.372,5.583,0.1,,True,False,https://openrouter.ai/moonshotai/kimi-k3.1-pro:batch
 moonshotai/kimi-k3.1-pro:tee,MoonshotAI: Kimi K3.1 Pro (TEE),moonshotai,MoonshotAI,tee,False,False,,1048576,943718,4.0,20.0,0.4,,True,False,https://openrouter.ai/moonshotai/kimi-k3.1-pro:tee
-minimax/minimax-m3.1-flash,MiniMax: MiniMax M3.1 Flash,minimax,MiniMax,standard,False,False,,1048576,524288,0.15,0.6,0.015,,True,False,https://openrouter.ai/minimax/minimax-m3.1-flash
+minimax/minimax-m3.1-flash,MiniMax: MiniMax M3.1 Flash,minimax,MiniMax,standard,False,False,,1048576,524288,0.075,0.3,0.0075,,True,False,https://openrouter.ai/minimax/minimax-m3.1-flash
 deepseek/deepseek-v4.1-flash-1017,DeepSeek: DeepSeek V4.1 Flash 1017,deepseek,DeepSeek,standard,False,False,,1048576,393216,0.098,0.294,0.0029,,True,False,https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017
 deepseek/deepseek-v4.1-flash-1017:batch,DeepSeek: DeepSeek V4.1 Flash 1017 (batch),deepseek,DeepSeek,batch,False,False,,1048576,943718,0.035,0.149,0.0029,,True,False,https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017:batch
 deepseek/deepseek-v4.1-flash-1017:tee,DeepSeek: DeepSeek V4.1 Flash 1017 (TEE),deepseek,DeepSeek,tee,False,False,,1048576,65536,0.21,1.1,0.0021,,True,False,https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017:tee
@@ -224,7 +224,7 @@ google/gemini-3.5-flash-lite:batch,Google: Gemini 3.5 Flash Lite (batch),google,
 thinkingmachines/inkling,Thinking Machines: Inkling,thinkingmachines,Thinking Machines,standard,False,False,,1048576,262144,1.2,5.0,0.27,,True,False,https://openrouter.ai/thinkingmachines/inkling
 moonshotai/kimi-k3,MoonshotAI: Kimi K3,moonshotai,MoonshotAI,standard,False,False,,1048576,943718,0.192,15.9,0.182,,True,False,https://openrouter.ai/moonshotai/kimi-k3
 moonshotai/kimi-k3:batch,MoonshotAI: Kimi K3 (batch),moonshotai,MoonshotAI,batch,False,False,,1048576,16384,2.28,11.4,0.228,,True,False,https://openrouter.ai/moonshotai/kimi-k3:batch
-moonshotai/kimi-k3:tee,MoonshotAI: Kimi K3 (TEE),moonshotai,MoonshotAI,tee,False,False,,1048576,65535,1.85,9.5,0.140045,,True,False,https://openrouter.ai/moonshotai/kimi-k3:tee
+moonshotai/kimi-k3:tee,MoonshotAI: Kimi K3 (TEE),moonshotai,MoonshotAI,tee,False,False,,1048576,65535,2.3,12.0,0.17411,,True,False,https://openrouter.ai/moonshotai/kimi-k3:tee
 meta/muse-spark-1.1,Meta: Muse Spark 1.1,meta,Meta,standard,False,False,,1048576,943718,1.25,4.25,0.15,,False,False,https://openrouter.ai/meta/muse-spark-1.1
 openai/gpt-5.6-luna-pro,OpenAI: GPT-5.6 Luna Pro,openai,OpenAI,standard,False,False,,1050000,128000,0.2,1.2,0.02,0.25,False,False,https://openrouter.ai/openai/gpt-5.6-luna-pro
 openai/gpt-5.6-luna-pro:batch,OpenAI: GPT-5.6 Luna Pro (batch),openai,OpenAI,batch,False,False,,1050000,128000,0.1,0.6,0.01,0.125,False,False,https://openrouter.ai/openai/gpt-5.6-luna-pro:batch
@@ -279,7 +279,7 @@ nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free,NVIDIA: Nemotron 3 Nano Omni 
 ~openai/gpt-mini-latest,OpenAI: GPT Mini Latest,openai,OpenAI,standard,False,True,openai/gpt-5.4-mini,400000,128000,0.75,4.5,0.075,,False,False,https://openrouter.ai/openai/gpt-5.4-mini
 ~google/gemini-pro-latest,Google: Gemini Pro Latest,google,Google,standard,False,True,google/gemini-4-carbon,1048576,943718,4.0,20.0,0.2,,False,False,https://openrouter.ai/google/gemini-4-carbon
 ~moonshotai/kimi-latest,MoonshotAI: Kimi Latest,moonshotai,MoonshotAI,standard,False,True,moonshotai/kimi-k3,1048576,943718,0.192,15.9,0.182,,False,False,https://openrouter.ai/moonshotai/kimi-k3
-~moonshotai/kimi-latest:tee,MoonshotAI: Kimi Latest (TEE),moonshotai,MoonshotAI,tee,False,True,moonshotai/kimi-k3,1048576,65535,1.85,9.5,0.140045,,False,False,https://openrouter.ai/moonshotai/kimi-k3
+~moonshotai/kimi-latest:tee,MoonshotAI: Kimi Latest (TEE),moonshotai,MoonshotAI,tee,False,True,moonshotai/kimi-k3,1048576,65535,2.3,12.0,0.17411,,False,False,https://openrouter.ai/moonshotai/kimi-k3
 ~google/gemini-flash-latest,Google: Gemini Flash Latest,google,Google,standard,False,True,google/gemini-helium,1048576,65536,1.5,7.5,0.075,,False,False,https://openrouter.ai/google/gemini-helium
 ~anthropic/claude-sonnet-latest,Anthropic: Claude Sonnet Latest,anthropic,Anthropic,standard,False,True,anthropic/claude-sonnet-5.6,1000000,128000,2.0,10.0,0.1,2.5,False,False,https://openrouter.ai/anthropic/claude-sonnet-5.6
 qwen/qwen3.5-plus-20260420,Qwen: Qwen3.5 Plus 2026-04-20,qwen,Qwen,standard,False,False,,1000000,65536,0.3,1.8,,0.375,False,False,https://openrouter.ai/qwen/qwen3.5-plus-20260420
@@ -291,7 +291,7 @@ openai/gpt-5.5-pro,OpenAI: GPT-5.5 Pro,openai,OpenAI,standard,False,False,,10500
 openai/gpt-5.5-pro:batch,OpenAI: GPT-5.5 Pro (batch),openai,OpenAI,batch,False,False,,1050000,128000,15.0,90.0,,,False,False,https://openrouter.ai/openai/gpt-5.5-pro:batch
 openai/gpt-5.5,OpenAI: GPT-5.5,openai,OpenAI,standard,False,False,,1050000,128000,5.0,30.0,0.5,,False,False,https://openrouter.ai/openai/gpt-5.5
 openai/gpt-5.5:batch,OpenAI: GPT-5.5 (batch),openai,OpenAI,batch,False,False,,1050000,128000,2.5,15.0,0.25,,False,False,https://openrouter.ai/openai/gpt-5.5:batch
-deepseek/deepseek-v4-pro,DeepSeek: DeepSeek V4 Pro 0423,deepseek,DeepSeek,standard,False,False,,1048576,393216,0.89,1.5016,0.2,,True,False,https://openrouter.ai/deepseek/deepseek-v4-pro
+deepseek/deepseek-v4-pro,DeepSeek: DeepSeek V4 Pro 0423,deepseek,DeepSeek,standard,False,False,,1048576,393216,0.87894,1.5146,0.2,,True,False,https://openrouter.ai/deepseek/deepseek-v4-pro
 deepseek/deepseek-v4-flash,DeepSeek: DeepSeek V4 Flash 0423,deepseek,DeepSeek,standard,False,False,,1048576,393216,0.09,0.18,0.018,,True,False,https://openrouter.ai/deepseek/deepseek-v4-flash
 openai/gpt-5.4-image-2,OpenAI: GPT-5.4 Image 2,openai,OpenAI,standard,False,False,,272000,128000,8.0,15.0,2.0,,False,False,https://openrouter.ai/openai/gpt-5.4-image-2
 ~anthropic/claude-opus-latest,Anthropic: Claude Opus Latest,anthropic,Anthropic,standard,False,True,anthropic/claude-opus-5.6,1000000,128000,4.0,20.0,0.2,5.0,False,False,https://openrouter.ai/anthropic/claude-opus-5.6
@@ -300,7 +300,7 @@ anthropic/claude-opus-4.7,Anthropic: Claude Opus 4.7,anthropic,Anthropic,standar
 anthropic/claude-opus-4.7:batch,Anthropic: Claude Opus 4.7 (batch),anthropic,Anthropic,batch,False,False,,1000000,128000,2.5,12.5,0.25,3.125,False,False,https://openrouter.ai/anthropic/claude-opus-4.7:batch
 z-ai/glm-5.1,Z.ai: GLM 5.1,z-ai,Z.ai,standard,False,False,,204800,128000,0.966,3.036,0.1794,,True,False,https://openrouter.ai/z-ai/glm-5.1
 z-ai/glm-5.1:tee,Z.ai: GLM 5.1 (TEE),z-ai,Z.ai,tee,False,False,,202752,65535,1.25,4.0,0.2,,True,False,https://openrouter.ai/z-ai/glm-5.1:tee
-google/gemma-4-26b-a4b-it,Google: Gemma 4 26B A4B ,google,Google,standard,False,False,,262144,235929,0.075,0.225,0.0375,,True,False,https://openrouter.ai/google/gemma-4-26b-a4b-it
+google/gemma-4-26b-a4b-it,Google: Gemma 4 26B A4B ,google,Google,standard,False,False,,262144,235929,0.06375,0.19125,0.031875,,True,False,https://openrouter.ai/google/gemma-4-26b-a4b-it
 google/gemma-4-26b-a4b-it:free,Google: Gemma 4 26B A4B  (free),google,Google,free,True,False,,262144,32768,0.0,0.0,,,True,False,https://openrouter.ai/google/gemma-4-26b-a4b-it:free
 google/gemma-4-26b-a4b-it:tee,Google: Gemma 4 26B A4B  (TEE),google,Google,tee,False,False,,262144,235929,0.032,0.117,0.00864,,True,False,https://openrouter.ai/google/gemma-4-26b-a4b-it:tee
 google/gemma-4-31b-it,Google: Gemma 4 31B,google,Google,standard,False,False,,262144,16384,0.2,0.4,,,True,False,https://openrouter.ai/google/gemma-4-31b-it
