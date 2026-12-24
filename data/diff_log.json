@@ -2461,8 +2461,93 @@
         "free_flag": []
       },
       "compared_against": "2026-12-24T01:22:23Z"
+    },
+    {
+      "run_id": "2026-12-24T13:22:39Z",
+      "baseline_snapshot_created": false,
+      "type": "price_diff",
+      "changed": true,
+      "summary": {
+        "models_compared": 459,
+        "added": 0,
+        "removed": 1,
+        "price_changes": 10,
+        "context_changes": 0,
+        "free_flag_changes": 0
+      },
+      "changes": {
+        "price": [
+          {
+            "id": "amazon/ergo-1.0:batch",
+            "field": "input_per_1m",
+            "old": 0.5,
+            "new": 0.485
+          },
+          {
+            "id": "amazon/ergo-1.0:batch",
+            "field": "output_per_1m",
+            "old": 1.33,
+            "new": 1.466
+          },
+          {
+            "id": "deepseek/deepseek-v4-pro-0813",
+            "field": "input_per_1m",
+            "old": 1.32,
+            "new": 0.66
+          },
+          {
+            "id": "deepseek/deepseek-v4-pro-0813",
+            "field": "output_per_1m",
+            "old": 3.96,
+            "new": 1.98
+          },
+          {
+            "id": "deepseek/deepseek-v4-pro-0813",
+            "field": "cache_read_per_1m",
+            "old": 0.044,
+            "new": 0.022
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1214:batch",
+            "field": "input_per_1m",
+            "old": 0.035,
+            "new": 0.03
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1214:batch",
+            "field": "output_per_1m",
+            "old": 0.133,
+            "new": 0.115
+          },
+          {
+            "id": "meta-llama/llama-3.1-8b-instruct",
+            "field": "input_per_1m",
+            "old": 0.05,
+            "new": 0.02
+          },
+          {
+            "id": "meta-llama/llama-3.1-8b-instruct",
+            "field": "output_per_1m",
+            "old": 0.08,
+            "new": 0.04
+          },
+          {
+            "id": "meta-llama/llama-3.1-8b-instruct",
+            "field": "cache_read_per_1m",
+            "old": 0.025,
+            "new": null
+          }
+        ],
+        "added": [],
+        "removed": [
+          "thinkingmachines/inkling-small"
+        ],
+        "context": [],
+        "free_flag": []
+      },
+      "compared_against": "2026-12-24T07:22:41Z"
     }
   ],
-  "updated_at": "2026-12-24T07:22:41Z",
+  "updated_at": "2026-12-24T13:22:39Z",
   "note": "Each run compares normalized prices/context/free flags by canonical model id against data/snapshots/latest.json (alias entries starting with '~' are excluded from diffs). The first entry is the baseline snapshot."
 }

@@ -2,15 +2,15 @@
 > Input, output, and cache token prices per 1M tokens for every model listed on OpenRouter — with a baseline snapshot for future price-change diffs.
 
 Canonical: https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/
-Source: OpenRouter Models API (https://openrouter.ai/api/v1/models) — fetched 2026-12-24T07:22:41Z
+Source: OpenRouter Models API (https://openrouter.ai/api/v1/models) — fetched 2026-12-24T13:22:39Z
 Unit: USD per 1,000,000 tokens. Currency: USD.
 No prices are estimated; all values come from the live API response.
 
 ## Key facts
-- Canonical models: 460 (API entries: 490; 30 alias entries start with '~')
+- Canonical models: 459 (API entries: 489; 30 alias entries start with '~')
 - Providers: 58
 - Free entries: 15 (13 canonical)
-- Variants (canonical): standard 338, batch 94, free 12, tee 16
+- Variants (canonical): standard 337, batch 94, free 12, tee 16
 - Models with tiered/time price overrides: 81
 
 ## Machine-readable files

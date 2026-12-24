@@ -1,6 +1,6 @@
 {
-  "captured_at": "2026-12-24T07:22:41Z",
-  "count": 460,
+  "captured_at": "2026-12-24T13:22:39Z",
+  "count": 459,
   "models": {
     "tencent/hy4.1-flash": {
       "name": "Tencent: Hy4.1 flash",
@@ -315,8 +315,8 @@
       "context_length": 1048576,
       "max_completion_tokens": 943718,
       "price": {
-        "input_per_1m": 0.035,
-        "output_per_1m": 0.133,
+        "input_per_1m": 0.03,
+        "output_per_1m": 0.115,
         "cache_read_per_1m": 0.001,
         "cache_write_per_1m": null
       },
@@ -539,8 +539,8 @@
       "context_length": 1048576,
       "max_completion_tokens": 131072,
       "price": {
-        "input_per_1m": 0.5,
-        "output_per_1m": 1.33,
+        "input_per_1m": 0.485,
+        "output_per_1m": 1.466,
         "cache_read_per_1m": 0.015,
         "cache_write_per_1m": null
       },
@@ -2923,9 +2923,9 @@
       "context_length": 1048576,
       "max_completion_tokens": 393216,
       "price": {
-        "input_per_1m": 1.32,
-        "output_per_1m": 3.96,
-        "cache_read_per_1m": 0.044,
+        "input_per_1m": 0.66,
+        "output_per_1m": 1.98,
+        "cache_read_per_1m": 0.022,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -3102,22 +3102,6 @@
         "input_per_1m": 0.048,
         "output_per_1m": 0.144,
         "cache_read_per_1m": 0.012,
-        "cache_write_per_1m": null
-      },
-      "per_request_usd": null
-    },
-    "thinkingmachines/inkling-small": {
-      "name": "Thinking Machines: Inkling Small",
-      "provider": "thinkingmachines",
-      "variant": null,
-      "is_free": false,
-      "is_variable_priced": false,
-      "context_length": 524288,
-      "max_completion_tokens": 262144,
-      "price": {
-        "input_per_1m": 0.45,
-        "output_per_1m": 1.2,
-        "cache_read_per_1m": 0.1,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -7065,11 +7049,11 @@
       "is_free": false,
       "is_variable_priced": false,
       "context_length": 131072,
-      "max_completion_tokens": 117964,
+      "max_completion_tokens": 16384,
       "price": {
-        "input_per_1m": 0.05,
-        "output_per_1m": 0.08,
-        "cache_read_per_1m": 0.025,
+        "input_per_1m": 0.02,
+        "output_per_1m": 0.04,
+        "cache_read_per_1m": null,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
