@@ -1,7 +1,23 @@
 {
-  "captured_at": "2026-12-24T01:22:23Z",
-  "count": 459,
+  "captured_at": "2026-12-24T07:22:41Z",
+  "count": 460,
   "models": {
+    "tencent/hy4.1-flash": {
+      "name": "Tencent: Hy4.1 flash",
+      "provider": "tencent",
+      "variant": null,
+      "is_free": false,
+      "is_variable_priced": false,
+      "context_length": 1048576,
+      "max_completion_tokens": 65536,
+      "price": {
+        "input_per_1m": 0.035,
+        "output_per_1m": 0.1405,
+        "cache_read_per_1m": 0.0015,
+        "cache_write_per_1m": null
+      },
+      "per_request_usd": null
+    },
     "openai/gpt-6.2-cyber": {
       "name": "OpenAI: GPT-6.2 Cyber",
       "provider": "openai",
@@ -281,11 +297,11 @@
       "is_free": false,
       "is_variable_priced": false,
       "context_length": 1048576,
-      "max_completion_tokens": 262144,
+      "max_completion_tokens": 943718,
       "price": {
-        "input_per_1m": 0.012,
-        "output_per_1m": 0.12,
-        "cache_read_per_1m": 0.01,
+        "input_per_1m": 0.02,
+        "output_per_1m": 0.1,
+        "cache_read_per_1m": 0.018,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -523,8 +539,8 @@
       "context_length": 1048576,
       "max_completion_tokens": 131072,
       "price": {
-        "input_per_1m": 0.485,
-        "output_per_1m": 1.466,
+        "input_per_1m": 0.5,
+        "output_per_1m": 1.33,
         "cache_read_per_1m": 0.015,
         "cache_write_per_1m": null
       },
@@ -889,11 +905,11 @@
       "is_free": false,
       "is_variable_priced": false,
       "context_length": 1048576,
-      "max_completion_tokens": 65536,
+      "max_completion_tokens": 471859,
       "price": {
-        "input_per_1m": 0.07,
-        "output_per_1m": 0.281,
-        "cache_read_per_1m": 0.003,
+        "input_per_1m": 0.035,
+        "output_per_1m": 0.1405,
+        "cache_read_per_1m": 0.0015,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -3739,9 +3755,9 @@
       "context_length": 262144,
       "max_completion_tokens": 235929,
       "price": {
-        "input_per_1m": 0.25,
-        "output_per_1m": 2.0,
-        "cache_read_per_1m": 0.1,
+        "input_per_1m": 0.3,
+        "output_per_1m": 1.2,
+        "cache_read_per_1m": 0.06,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -4347,9 +4363,9 @@
       "context_length": 262144,
       "max_completion_tokens": 235929,
       "price": {
-        "input_per_1m": 0.06375,
-        "output_per_1m": 0.19125,
-        "cache_read_per_1m": 0.031875,
+        "input_per_1m": 0.075,
+        "output_per_1m": 0.225,
+        "cache_read_per_1m": 0.0375,
         "cache_write_per_1m": null
       },
       "per_request_usd": null

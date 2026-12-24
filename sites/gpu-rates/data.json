@@ -4,21 +4,21 @@
   "title": "GPU Cloud & Inference Rate Comparison",
   "description": "Machine-readable index of GPU cloud hourly rates (USD per GPU-hour) from Vast.ai, RunPod, Lambda, DigitalOcean and CoreWeave, with VRAM, billing type, plan, source URL and collection time. No prices are estimated.",
   "canonical_url": "https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/",
-  "generated_at": "2026-12-24T01:22:48Z",
-  "collected_at": "2026-12-24T01:22:38Z",
+  "generated_at": "2026-12-24T07:23:04Z",
+  "collected_at": "2026-12-24T07:22:54Z",
   "currency": "USD",
   "unit": "USD per GPU per hour (price_per_gpu_hour_usd); price_per_hour_usd is the full-instance hourly price when instance-billed",
   "status": {
     "collection_status": "live",
-    "rates_collected": 118,
+    "rates_collected": 117,
     "providers_collected": 5,
     "gpus_covered": 37,
     "sources_attempted": 5,
     "sources_verified": 5,
     "providers_unavailable": [],
-    "min_price_per_gpu_hour_usd": 0.13,
+    "min_price_per_gpu_hour_usd": 0.1607,
     "max_price_per_gpu_hour_usd": 18.8,
-    "collected_at": "2026-12-24T01:22:38Z",
+    "collected_at": "2026-12-24T07:22:54Z",
     "note": "Every rate was read from the provider's public API or official pricing page during collection; each row carries source_url, fetched_at/collected_at, and status=verified. Vast.ai rows are lowest and median per-GPU hourly rates over the offers returned by the public marketplace API. No price is estimated or synthesized; sources that could not be fetched are listed in unavailable."
   },
   "sources": [
@@ -31,7 +31,7 @@
       "http_status": 200,
       "queries_ok": 12,
       "records": 24,
-      "fetched_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
       "errors": []
     },
     {
@@ -42,8 +42,8 @@
       "method": "Public GraphQL gpuTypes.lowestPrice (gpuCount=1, secureCloud true/false) + official pricing page JSON-LD (Secure Cloud list prices).",
       "status": "verified",
       "http_status": 200,
-      "records": 32,
-      "fetched_at": "2026-12-24T01:22:38Z",
+      "records": 31,
+      "fetched_at": "2026-12-24T07:22:54Z",
       "errors": []
     },
     {
@@ -54,7 +54,7 @@
       "status": "verified",
       "http_status": 200,
       "records": 23,
-      "fetched_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
       "errors": []
     },
     {
@@ -65,7 +65,7 @@
       "status": "verified",
       "http_status": 200,
       "records": 16,
-      "fetched_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
       "errors": []
     },
     {
@@ -76,7 +76,7 @@
       "status": "verified",
       "http_status": 200,
       "records": 23,
-      "fetched_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
       "errors": []
     }
   ],
@@ -89,18 +89,18 @@
       "source_url": "https://console.vast.ai/api/v0/bundles",
       "api_url": null,
       "method": "Public marketplace search API: POST https://console.vast.ai/api/v0/bundles (no auth) — on-demand, verified, rentable offers per GPU model; lowest and median $/GPU-hour (dph_total / num_gpus).",
-      "fetched_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
       "http_status": 200
     },
     {
       "slug": "runpod",
       "name": "RunPod",
       "status": "verified",
-      "records": 32,
+      "records": 31,
       "source_url": "https://www.runpod.io/pricing",
       "api_url": "https://api.runpod.io/graphql",
       "method": "Public GraphQL gpuTypes.lowestPrice (gpuCount=1, secureCloud true/false) + official pricing page JSON-LD (Secure Cloud list prices).",
-      "fetched_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
       "http_status": 200
     },
     {
@@ -111,7 +111,7 @@
       "source_url": "https://lambda.ai/pricing",
       "api_url": null,
       "method": "Official pricing page HTML — self-serve on-demand instances, PRICE/GPU/HR for 8x/4x/2x/1x plans.",
-      "fetched_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
       "http_status": 200
     },
     {
@@ -122,7 +122,7 @@
       "source_url": "https://www.digitalocean.com/pricing/gpu-droplets",
       "api_url": null,
       "method": "Official GPU Droplets pricing page — 12-month reserved, spot, and on-demand $/GPU/hour.",
-      "fetched_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
       "http_status": 200
     },
     {
@@ -133,7 +133,7 @@
       "source_url": "https://www.coreweave.com/pricing",
       "api_url": null,
       "method": "Official pricing page HTML — on-demand and spot instance $/hour divided by GPU count per instance.",
-      "fetched_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
       "http_status": 200
     }
   ],
@@ -161,14 +161,14 @@
     "MI355X",
     "PRO 6000 MIG",
     "Quadro RTX 6000",
-    "RTX 2000 Ada",
-    "RTX 3070",
     "RTX 3090",
     "RTX 4000 Ada",
     "RTX 4090",
+    "RTX 5000 Ada",
     "RTX 5080",
     "RTX 5090",
     "RTX 6000 Ada",
+    "RTX A4500",
     "RTX A5000",
     "RTX A6000",
     "RTX PRO 4000",
@@ -308,27 +308,6 @@
   ],
   "rates": [
     {
-      "row_id": "runpod-rtx-3070-community-cloud-lowest-on_demand",
-      "provider": "RunPod",
-      "provider_slug": "runpod",
-      "gpu_model": "NVIDIA GeForce RTX 3070",
-      "gpu_family": "RTX 3070",
-      "vram_gb": 8,
-      "region": "Community Cloud",
-      "billing": "on_demand",
-      "price_type": "community_cloud_lowest",
-      "plan": null,
-      "price_per_gpu_hour_usd": 0.13,
-      "price_per_hour_usd": null,
-      "gpus_per_instance": 1,
-      "offers_sampled": null,
-      "source_url": "https://api.runpod.io/graphql",
-      "source_note": "RunPod public GraphQL gpuTypes.lowestPrice.uninterruptablePrice (gpuCount=1, secureCloud=false).",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
-      "status": "verified"
-    },
-    {
       "row_id": "vastai-rtx-3090-lowest-offer-on_demand",
       "provider": "Vast.ai",
       "provider_slug": "vastai",
@@ -339,14 +318,14 @@
       "billing": "on_demand",
       "price_type": "lowest_offer",
       "plan": null,
-      "price_per_gpu_hour_usd": 0.1357,
+      "price_per_gpu_hour_usd": 0.1607,
       "price_per_hour_usd": null,
       "gpus_per_instance": null,
       "offers_sampled": 64,
       "source_url": "https://console.vast.ai/api/v0/bundles",
       "source_note": "Vast.ai public marketplace API (POST https://console.vast.ai/api/v0/bundles; type=on-demand, verified=true, rentable=true, rented=false, gpu_name='RTX 3090'); per-GPU hourly = dph_total / num_gpus over 64 offer(s) returned (API returns up to 64 offers per query). Price is the lowest per-GPU offer observed in the response.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -360,56 +339,35 @@
       "billing": "on_demand",
       "price_type": "median_offer",
       "plan": null,
-      "price_per_gpu_hour_usd": 0.2072,
+      "price_per_gpu_hour_usd": 0.213,
       "price_per_hour_usd": null,
       "gpus_per_instance": null,
       "offers_sampled": 64,
       "source_url": "https://console.vast.ai/api/v0/bundles",
       "source_note": "Vast.ai public marketplace API (POST https://console.vast.ai/api/v0/bundles; type=on-demand, verified=true, rentable=true, rented=false, gpu_name='RTX 3090'); per-GPU hourly = dph_total / num_gpus over 64 offer(s) returned (API returns up to 64 offers per query). Price is the median per-GPU offer in the response sample.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
-      "row_id": "runpod-rtx-3090-community-cloud-lowest-on_demand",
+      "row_id": "runpod-rtx-a4500-secure-cloud-lowest-on_demand",
       "provider": "RunPod",
       "provider_slug": "runpod",
-      "gpu_model": "NVIDIA GeForce RTX 3090",
-      "gpu_family": "RTX 3090",
-      "vram_gb": 24,
-      "region": "Community Cloud",
-      "billing": "on_demand",
-      "price_type": "community_cloud_lowest",
-      "plan": null,
-      "price_per_gpu_hour_usd": 0.22,
-      "price_per_hour_usd": null,
-      "gpus_per_instance": 1,
-      "offers_sampled": null,
-      "source_url": "https://api.runpod.io/graphql",
-      "source_note": "RunPod public GraphQL gpuTypes.lowestPrice.uninterruptablePrice (gpuCount=1, secureCloud=false).",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
-      "status": "verified"
-    },
-    {
-      "row_id": "runpod-rtx-2000-ada-secure-cloud-lowest-on_demand",
-      "provider": "RunPod",
-      "provider_slug": "runpod",
-      "gpu_model": "NVIDIA RTX 2000 Ada",
-      "gpu_family": "RTX 2000 Ada",
-      "vram_gb": 16,
+      "gpu_model": "NVIDIA RTX A4500",
+      "gpu_family": "RTX A4500",
+      "vram_gb": 20,
       "region": "Secure Cloud",
       "billing": "on_demand",
       "price_type": "secure_cloud_lowest",
       "plan": null,
-      "price_per_gpu_hour_usd": 0.24,
+      "price_per_gpu_hour_usd": 0.25,
       "price_per_hour_usd": null,
       "gpus_per_instance": 1,
       "offers_sampled": null,
       "source_url": "https://api.runpod.io/graphql",
       "source_note": "RunPod public GraphQL gpuTypes.lowestPrice.uninterruptablePrice (gpuCount=1, secureCloud=true).",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -429,8 +387,8 @@
       "offers_sampled": null,
       "source_url": "https://www.runpod.io/pricing",
       "source_note": "RunPod official pricing page schema.org JSON-LD Offer (Secure Cloud on-demand rate).",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -444,14 +402,14 @@
       "billing": "on_demand",
       "price_type": "lowest_offer",
       "plan": null,
-      "price_per_gpu_hour_usd": 0.3521,
+      "price_per_gpu_hour_usd": 0.3444,
       "price_per_hour_usd": null,
       "gpus_per_instance": null,
-      "offers_sampled": 38,
+      "offers_sampled": 39,
       "source_url": "https://console.vast.ai/api/v0/bundles",
-      "source_note": "Vast.ai public marketplace API (POST https://console.vast.ai/api/v0/bundles; type=on-demand, verified=true, rentable=true, rented=false, gpu_name='RTX 4090'); per-GPU hourly = dph_total / num_gpus over 38 offer(s) returned (API returns up to 64 offers per query). Offers filtered to gpu_ram 20-32 GB. Price is the lowest per-GPU offer observed in the response.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "source_note": "Vast.ai public marketplace API (POST https://console.vast.ai/api/v0/bundles; type=on-demand, verified=true, rentable=true, rented=false, gpu_name='RTX 4090'); per-GPU hourly = dph_total / num_gpus over 39 offer(s) returned (API returns up to 64 offers per query). Offers filtered to gpu_ram 20-32 GB. Price is the lowest per-GPU offer observed in the response.",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -471,8 +429,8 @@
       "offers_sampled": null,
       "source_url": "https://api.runpod.io/graphql",
       "source_note": "RunPod public GraphQL gpuTypes.lowestPrice.uninterruptablePrice (gpuCount=1, secureCloud=false).",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -486,14 +444,14 @@
       "billing": "on_demand",
       "price_type": "median_offer",
       "plan": null,
-      "price_per_gpu_hour_usd": 0.4326,
+      "price_per_gpu_hour_usd": 0.4178,
       "price_per_hour_usd": null,
       "gpus_per_instance": null,
-      "offers_sampled": 38,
+      "offers_sampled": 39,
       "source_url": "https://console.vast.ai/api/v0/bundles",
-      "source_note": "Vast.ai public marketplace API (POST https://console.vast.ai/api/v0/bundles; type=on-demand, verified=true, rentable=true, rented=false, gpu_name='RTX 4090'); per-GPU hourly = dph_total / num_gpus over 38 offer(s) returned (API returns up to 64 offers per query). Offers filtered to gpu_ram 20-32 GB. Price is the median per-GPU offer in the response sample.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "source_note": "Vast.ai public marketplace API (POST https://console.vast.ai/api/v0/bundles; type=on-demand, verified=true, rentable=true, rented=false, gpu_name='RTX 4090'); per-GPU hourly = dph_total / num_gpus over 39 offer(s) returned (API returns up to 64 offers per query). Offers filtered to gpu_ram 20-32 GB. Price is the median per-GPU offer in the response sample.",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -513,8 +471,8 @@
       "offers_sampled": 64,
       "source_url": "https://console.vast.ai/api/v0/bundles",
       "source_note": "Vast.ai public marketplace API (POST https://console.vast.ai/api/v0/bundles; type=on-demand, verified=true, rentable=true, rented=false, gpu_name='RTX 5090'); per-GPU hourly = dph_total / num_gpus over 64 offer(s) returned (API returns up to 64 offers per query). Price is the lowest per-GPU offer observed in the response.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -528,18 +486,39 @@
       "billing": "on_demand",
       "price_type": "lowest_offer",
       "plan": null,
-      "price_per_gpu_hour_usd": 0.4704,
+      "price_per_gpu_hour_usd": 0.4685,
       "price_per_hour_usd": null,
       "gpus_per_instance": null,
-      "offers_sampled": 5,
+      "offers_sampled": 4,
       "source_url": "https://console.vast.ai/api/v0/bundles",
-      "source_note": "Vast.ai public marketplace API (POST https://console.vast.ai/api/v0/bundles; type=on-demand, verified=true, rentable=true, rented=false, gpu_name='L40'); per-GPU hourly = dph_total / num_gpus over 5 offer(s) returned (API returns up to 64 offers per query). Price is the lowest per-GPU offer observed in the response.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "source_note": "Vast.ai public marketplace API (POST https://console.vast.ai/api/v0/bundles; type=on-demand, verified=true, rentable=true, rented=false, gpu_name='L40'); per-GPU hourly = dph_total / num_gpus over 4 offer(s) returned (API returns up to 64 offers per query). Price is the lowest per-GPU offer observed in the response.",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
-      "row_id": "runpod-rtx-3090-secure-cloud-list-on_demand",
+      "row_id": "runpod-rtx-5000-ada-community-cloud-lowest-on_demand",
+      "provider": "RunPod",
+      "provider_slug": "runpod",
+      "gpu_model": "NVIDIA RTX 5000 Ada",
+      "gpu_family": "RTX 5000 Ada",
+      "vram_gb": 32,
+      "region": "Community Cloud",
+      "billing": "on_demand",
+      "price_type": "community_cloud_lowest",
+      "plan": null,
+      "price_per_gpu_hour_usd": 0.49,
+      "price_per_hour_usd": null,
+      "gpus_per_instance": 1,
+      "offers_sampled": null,
+      "source_url": "https://api.runpod.io/graphql",
+      "source_note": "RunPod public GraphQL gpuTypes.lowestPrice.uninterruptablePrice (gpuCount=1, secureCloud=false).",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
+      "status": "verified"
+    },
+    {
+      "row_id": "runpod-rtx-3090-secure-cloud-lowest-on_demand",
       "provider": "RunPod",
       "provider_slug": "runpod",
       "gpu_model": "NVIDIA GeForce RTX 3090",
@@ -547,16 +526,16 @@
       "vram_gb": 24,
       "region": "Secure Cloud",
       "billing": "on_demand",
-      "price_type": "secure_cloud_list",
+      "price_type": "secure_cloud_lowest",
       "plan": null,
       "price_per_gpu_hour_usd": 0.5,
       "price_per_hour_usd": null,
       "gpus_per_instance": 1,
       "offers_sampled": null,
-      "source_url": "https://www.runpod.io/pricing",
-      "source_note": "RunPod official pricing page schema.org JSON-LD Offer (Secure Cloud on-demand rate).",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "source_url": "https://api.runpod.io/graphql",
+      "source_note": "RunPod public GraphQL gpuTypes.lowestPrice.uninterruptablePrice (gpuCount=1, secureCloud=true).",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -573,11 +552,11 @@
       "price_per_gpu_hour_usd": 0.5348,
       "price_per_hour_usd": null,
       "gpus_per_instance": null,
-      "offers_sampled": 12,
+      "offers_sampled": 7,
       "source_url": "https://console.vast.ai/api/v0/bundles",
-      "source_note": "Vast.ai public marketplace API (POST https://console.vast.ai/api/v0/bundles; type=on-demand, verified=true, rentable=true, rented=false, gpu_name='L40S'); per-GPU hourly = dph_total / num_gpus over 12 offer(s) returned (API returns up to 64 offers per query). Price is the lowest per-GPU offer observed in the response.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "source_note": "Vast.ai public marketplace API (POST https://console.vast.ai/api/v0/bundles; type=on-demand, verified=true, rentable=true, rented=false, gpu_name='L40S'); per-GPU hourly = dph_total / num_gpus over 7 offer(s) returned (API returns up to 64 offers per query). Price is the lowest per-GPU offer observed in the response.",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -597,8 +576,8 @@
       "offers_sampled": null,
       "source_url": "https://api.runpod.io/graphql",
       "source_note": "RunPod public GraphQL gpuTypes.lowestPrice.uninterruptablePrice (gpuCount=1, secureCloud=true).",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -618,8 +597,29 @@
       "offers_sampled": null,
       "source_url": "https://api.runpod.io/graphql",
       "source_note": "RunPod public GraphQL gpuTypes.lowestPrice.uninterruptablePrice (gpuCount=1, secureCloud=true).",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
+      "status": "verified"
+    },
+    {
+      "row_id": "vastai-l40-median-offer-on_demand",
+      "provider": "Vast.ai",
+      "provider_slug": "vastai",
+      "gpu_model": "NVIDIA L40",
+      "gpu_family": "L40",
+      "vram_gb": 48,
+      "region": "Global marketplace",
+      "billing": "on_demand",
+      "price_type": "median_offer",
+      "plan": null,
+      "price_per_gpu_hour_usd": 0.6494,
+      "price_per_hour_usd": null,
+      "gpus_per_instance": null,
+      "offers_sampled": 4,
+      "source_url": "https://console.vast.ai/api/v0/bundles",
+      "source_note": "Vast.ai public marketplace API (POST https://console.vast.ai/api/v0/bundles; type=on-demand, verified=true, rentable=true, rented=false, gpu_name='L40'); per-GPU hourly = dph_total / num_gpus over 4 offer(s) returned (API returns up to 64 offers per query). Price is the median per-GPU offer in the response sample.",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -633,14 +633,14 @@
       "billing": "on_demand",
       "price_type": "median_offer",
       "plan": null,
-      "price_per_gpu_hour_usd": 0.6641,
+      "price_per_gpu_hour_usd": 0.668,
       "price_per_hour_usd": null,
       "gpus_per_instance": null,
       "offers_sampled": 64,
       "source_url": "https://console.vast.ai/api/v0/bundles",
       "source_note": "Vast.ai public marketplace API (POST https://console.vast.ai/api/v0/bundles; type=on-demand, verified=true, rentable=true, rented=false, gpu_name='RTX 5090'); per-GPU hourly = dph_total / num_gpus over 64 offer(s) returned (API returns up to 64 offers per query). Price is the median per-GPU offer in the response sample.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -660,8 +660,8 @@
       "offers_sampled": null,
       "source_url": "https://lambda.ai/pricing",
       "source_note": "Lambda official pricing page, self-serve instance table (1x plan), PRICE/GPU/HR column.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -681,8 +681,8 @@
       "offers_sampled": null,
       "source_url": "https://api.runpod.io/graphql",
       "source_note": "RunPod public GraphQL gpuTypes.lowestPrice.uninterruptablePrice (gpuCount=1, secureCloud=true).",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -702,8 +702,8 @@
       "offers_sampled": null,
       "source_url": "https://api.runpod.io/graphql",
       "source_note": "RunPod public GraphQL gpuTypes.lowestPrice.uninterruptablePrice (gpuCount=1, secureCloud=true).",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -723,8 +723,8 @@
       "offers_sampled": null,
       "source_url": "https://api.runpod.io/graphql",
       "source_note": "RunPod public GraphQL gpuTypes.lowestPrice.uninterruptablePrice (gpuCount=1, secureCloud=true).",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -744,8 +744,8 @@
       "offers_sampled": null,
       "source_url": "https://api.runpod.io/graphql",
       "source_note": "RunPod public GraphQL gpuTypes.lowestPrice.uninterruptablePrice (gpuCount=1, secureCloud=true).",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -765,8 +765,8 @@
       "offers_sampled": null,
       "source_url": "https://api.runpod.io/graphql",
       "source_note": "RunPod public GraphQL gpuTypes.lowestPrice.uninterruptablePrice (gpuCount=1, secureCloud=true).",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -780,14 +780,14 @@
       "billing": "on_demand",
       "price_type": "median_offer",
       "plan": null,
-      "price_per_gpu_hour_usd": 0.7341,
+      "price_per_gpu_hour_usd": 0.7337,
       "price_per_hour_usd": null,
       "gpus_per_instance": null,
-      "offers_sampled": 12,
+      "offers_sampled": 7,
       "source_url": "https://console.vast.ai/api/v0/bundles",
-      "source_note": "Vast.ai public marketplace API (POST https://console.vast.ai/api/v0/bundles; type=on-demand, verified=true, rentable=true, rented=false, gpu_name='L40S'); per-GPU hourly = dph_total / num_gpus over 12 offer(s) returned (API returns up to 64 offers per query). Price is the median per-GPU offer in the response sample.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "source_note": "Vast.ai public marketplace API (POST https://console.vast.ai/api/v0/bundles; type=on-demand, verified=true, rentable=true, rented=false, gpu_name='L40S'); per-GPU hourly = dph_total / num_gpus over 7 offer(s) returned (API returns up to 64 offers per query). Price is the median per-GPU offer in the response sample.",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -807,8 +807,8 @@
       "offers_sampled": null,
       "source_url": "https://www.digitalocean.com/pricing/gpu-droplets",
       "source_note": "DigitalOcean GPU Droplets official pricing page — on-demand price (On-Demand Price).",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -828,8 +828,8 @@
       "offers_sampled": null,
       "source_url": "https://lambda.ai/pricing",
       "source_note": "Lambda official pricing page, self-serve instance table (8x plan), PRICE/GPU/HR column.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -849,29 +849,8 @@
       "offers_sampled": null,
       "source_url": "https://www.runpod.io/pricing",
       "source_note": "RunPod official pricing page schema.org JSON-LD Offer (Secure Cloud on-demand rate).",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
-      "status": "verified"
-    },
-    {
-      "row_id": "vastai-l40-median-offer-on_demand",
-      "provider": "Vast.ai",
-      "provider_slug": "vastai",
-      "gpu_model": "NVIDIA L40",
-      "gpu_family": "L40",
-      "vram_gb": 48,
-      "region": "Global marketplace",
-      "billing": "on_demand",
-      "price_type": "median_offer",
-      "plan": null,
-      "price_per_gpu_hour_usd": 0.8276,
-      "price_per_hour_usd": null,
-      "gpus_per_instance": null,
-      "offers_sampled": 5,
-      "source_url": "https://console.vast.ai/api/v0/bundles",
-      "source_note": "Vast.ai public marketplace API (POST https://console.vast.ai/api/v0/bundles; type=on-demand, verified=true, rentable=true, rented=false, gpu_name='L40'); per-GPU hourly = dph_total / num_gpus over 5 offer(s) returned (API returns up to 64 offers per query). Price is the median per-GPU offer in the response sample.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -885,14 +864,14 @@
       "billing": "on_demand",
       "price_type": "lowest_offer",
       "plan": null,
-      "price_per_gpu_hour_usd": 0.8544,
+      "price_per_gpu_hour_usd": 0.8415,
       "price_per_hour_usd": null,
       "gpus_per_instance": null,
-      "offers_sampled": 17,
+      "offers_sampled": 30,
       "source_url": "https://console.vast.ai/api/v0/bundles",
-      "source_note": "Vast.ai public marketplace API (POST https://console.vast.ai/api/v0/bundles; type=on-demand, verified=true, rentable=true, rented=false, gpu_name='A100 PCIE'); per-GPU hourly = dph_total / num_gpus over 17 offer(s) returned (API returns up to 64 offers per query). Offers filtered to gpu_ram 70-∞ GB. Price is the lowest per-GPU offer observed in the response.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "source_note": "Vast.ai public marketplace API (POST https://console.vast.ai/api/v0/bundles; type=on-demand, verified=true, rentable=true, rented=false, gpu_name='A100 PCIE'); per-GPU hourly = dph_total / num_gpus over 30 offer(s) returned (API returns up to 64 offers per query). Offers filtered to gpu_ram 70-∞ GB. Price is the lowest per-GPU offer observed in the response.",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -906,14 +885,14 @@
       "billing": "on_demand",
       "price_type": "median_offer",
       "plan": null,
-      "price_per_gpu_hour_usd": 0.8733,
+      "price_per_gpu_hour_usd": 0.8717,
       "price_per_hour_usd": null,
       "gpus_per_instance": null,
-      "offers_sampled": 17,
+      "offers_sampled": 30,
       "source_url": "https://console.vast.ai/api/v0/bundles",
-      "source_note": "Vast.ai public marketplace API (POST https://console.vast.ai/api/v0/bundles; type=on-demand, verified=true, rentable=true, rented=false, gpu_name='A100 PCIE'); per-GPU hourly = dph_total / num_gpus over 17 offer(s) returned (API returns up to 64 offers per query). Offers filtered to gpu_ram 70-∞ GB. Price is the median per-GPU offer in the response sample.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "source_note": "Vast.ai public marketplace API (POST https://console.vast.ai/api/v0/bundles; type=on-demand, verified=true, rentable=true, rented=false, gpu_name='A100 PCIE'); per-GPU hourly = dph_total / num_gpus over 30 offer(s) returned (API returns up to 64 offers per query). Offers filtered to gpu_ram 70-∞ GB. Price is the median per-GPU offer in the response sample.",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -933,29 +912,8 @@
       "offers_sampled": null,
       "source_url": "https://api.runpod.io/graphql",
       "source_note": "RunPod public GraphQL gpuTypes.lowestPrice.uninterruptablePrice (gpuCount=1, secureCloud=true).",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
-      "status": "verified"
-    },
-    {
-      "row_id": "vastai-a100-sxm-lowest-offer-on_demand",
-      "provider": "Vast.ai",
-      "provider_slug": "vastai",
-      "gpu_model": "NVIDIA A100 80GB SXM4",
-      "gpu_family": "A100 SXM",
-      "vram_gb": 80,
-      "region": "Global marketplace",
-      "billing": "on_demand",
-      "price_type": "lowest_offer",
-      "plan": null,
-      "price_per_gpu_hour_usd": 0.9348,
-      "price_per_hour_usd": null,
-      "gpus_per_instance": null,
-      "offers_sampled": 23,
-      "source_url": "https://console.vast.ai/api/v0/bundles",
-      "source_note": "Vast.ai public marketplace API (POST https://console.vast.ai/api/v0/bundles; type=on-demand, verified=true, rentable=true, rented=false, gpu_name='A100 SXM4'); per-GPU hourly = dph_total / num_gpus over 23 offer(s) returned (API returns up to 64 offers per query). Offers filtered to gpu_ram 70-∞ GB. Price is the lowest per-GPU offer observed in the response.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -975,8 +933,50 @@
       "offers_sampled": null,
       "source_url": "https://www.coreweave.com/pricing",
       "source_note": "CoreWeave official pricing page: Spot Price $7.52/hour per 8-GPU instance; per-GPU rate = instance price / 8 GPUs.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
+      "status": "verified"
+    },
+    {
+      "row_id": "vastai-a100-sxm-lowest-offer-on_demand",
+      "provider": "Vast.ai",
+      "provider_slug": "vastai",
+      "gpu_model": "NVIDIA A100 80GB SXM4",
+      "gpu_family": "A100 SXM",
+      "vram_gb": 80,
+      "region": "Global marketplace",
+      "billing": "on_demand",
+      "price_type": "lowest_offer",
+      "plan": null,
+      "price_per_gpu_hour_usd": 0.9454,
+      "price_per_hour_usd": null,
+      "gpus_per_instance": null,
+      "offers_sampled": 20,
+      "source_url": "https://console.vast.ai/api/v0/bundles",
+      "source_note": "Vast.ai public marketplace API (POST https://console.vast.ai/api/v0/bundles; type=on-demand, verified=true, rentable=true, rented=false, gpu_name='A100 SXM4'); per-GPU hourly = dph_total / num_gpus over 20 offer(s) returned (API returns up to 64 offers per query). Offers filtered to gpu_ram 70-∞ GB. Price is the lowest per-GPU offer observed in the response.",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
+      "status": "verified"
+    },
+    {
+      "row_id": "vastai-a100-sxm-median-offer-on_demand",
+      "provider": "Vast.ai",
+      "provider_slug": "vastai",
+      "gpu_model": "NVIDIA A100 80GB SXM4",
+      "gpu_family": "A100 SXM",
+      "vram_gb": 80,
+      "region": "Global marketplace",
+      "billing": "on_demand",
+      "price_type": "median_offer",
+      "plan": null,
+      "price_per_gpu_hour_usd": 1.0661,
+      "price_per_hour_usd": null,
+      "gpus_per_instance": null,
+      "offers_sampled": 20,
+      "source_url": "https://console.vast.ai/api/v0/bundles",
+      "source_note": "Vast.ai public marketplace API (POST https://console.vast.ai/api/v0/bundles; type=on-demand, verified=true, rentable=true, rented=false, gpu_name='A100 SXM4'); per-GPU hourly = dph_total / num_gpus over 20 offer(s) returned (API returns up to 64 offers per query). Offers filtered to gpu_ram 70-∞ GB. Price is the median per-GPU offer in the response sample.",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -996,8 +996,8 @@
       "offers_sampled": null,
       "source_url": "https://lambda.ai/pricing",
       "source_note": "Lambda official pricing page, self-serve instance table (4x plan), PRICE/GPU/HR column.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -1017,8 +1017,8 @@
       "offers_sampled": null,
       "source_url": "https://lambda.ai/pricing",
       "source_note": "Lambda official pricing page, self-serve instance table (2x plan), PRICE/GPU/HR column.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -1038,8 +1038,8 @@
       "offers_sampled": null,
       "source_url": "https://lambda.ai/pricing",
       "source_note": "Lambda official pricing page, self-serve instance table (1x plan), PRICE/GPU/HR column.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -1059,12 +1059,12 @@
       "offers_sampled": null,
       "source_url": "https://api.runpod.io/graphql",
       "source_note": "RunPod public GraphQL gpuTypes.lowestPrice.uninterruptablePrice (gpuCount=1, secureCloud=true).",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
-      "row_id": "runpod-rtx-6000-ada-secure-cloud-lowest-on_demand",
+      "row_id": "runpod-rtx-6000-ada-secure-cloud-list-on_demand",
       "provider": "RunPod",
       "provider_slug": "runpod",
       "gpu_model": "NVIDIA RTX 6000 Ada",
@@ -1072,16 +1072,16 @@
       "vram_gb": 48,
       "region": "Secure Cloud",
       "billing": "on_demand",
-      "price_type": "secure_cloud_lowest",
+      "price_type": "secure_cloud_list",
       "plan": null,
       "price_per_gpu_hour_usd": 1.09,
       "price_per_hour_usd": null,
       "gpus_per_instance": 1,
       "offers_sampled": null,
-      "source_url": "https://api.runpod.io/graphql",
-      "source_note": "RunPod public GraphQL gpuTypes.lowestPrice.uninterruptablePrice (gpuCount=1, secureCloud=true).",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "source_url": "https://www.runpod.io/pricing",
+      "source_note": "RunPod official pricing page schema.org JSON-LD Offer (Secure Cloud on-demand rate).",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -1101,29 +1101,8 @@
       "offers_sampled": null,
       "source_url": "https://www.coreweave.com/pricing",
       "source_note": "CoreWeave official pricing page: Spot Price $9.04/hour per 8-GPU instance; per-GPU rate = instance price / 8 GPUs.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
-      "status": "verified"
-    },
-    {
-      "row_id": "vastai-a100-sxm-median-offer-on_demand",
-      "provider": "Vast.ai",
-      "provider_slug": "vastai",
-      "gpu_model": "NVIDIA A100 80GB SXM4",
-      "gpu_family": "A100 SXM",
-      "vram_gb": 80,
-      "region": "Global marketplace",
-      "billing": "on_demand",
-      "price_type": "median_offer",
-      "plan": null,
-      "price_per_gpu_hour_usd": 1.176,
-      "price_per_hour_usd": null,
-      "gpus_per_instance": null,
-      "offers_sampled": 23,
-      "source_url": "https://console.vast.ai/api/v0/bundles",
-      "source_note": "Vast.ai public marketplace API (POST https://console.vast.ai/api/v0/bundles; type=on-demand, verified=true, rentable=true, rented=false, gpu_name='A100 SXM4'); per-GPU hourly = dph_total / num_gpus over 23 offer(s) returned (API returns up to 64 offers per query). Offers filtered to gpu_ram 70-∞ GB. Price is the median per-GPU offer in the response sample.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -1143,8 +1122,8 @@
       "offers_sampled": null,
       "source_url": "https://lambda.ai/pricing",
       "source_note": "Lambda official pricing page, self-serve instance table (1x plan), PRICE/GPU/HR column.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -1164,8 +1143,8 @@
       "offers_sampled": null,
       "source_url": "https://www.coreweave.com/pricing",
       "source_note": "CoreWeave official pricing page: Spot Price $11.04/hour per 8-GPU instance; per-GPU rate = instance price / 8 GPUs.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -1185,8 +1164,8 @@
       "offers_sampled": null,
       "source_url": "https://api.runpod.io/graphql",
       "source_note": "RunPod public GraphQL gpuTypes.lowestPrice.uninterruptablePrice (gpuCount=1, secureCloud=false).",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -1206,8 +1185,8 @@
       "offers_sampled": null,
       "source_url": "https://api.runpod.io/graphql",
       "source_note": "RunPod public GraphQL gpuTypes.lowestPrice.uninterruptablePrice (gpuCount=1, secureCloud=true).",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -1227,8 +1206,8 @@
       "offers_sampled": null,
       "source_url": "https://api.runpod.io/graphql",
       "source_note": "RunPod public GraphQL gpuTypes.lowestPrice.uninterruptablePrice (gpuCount=1, secureCloud=true).",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -1248,8 +1227,8 @@
       "offers_sampled": null,
       "source_url": "https://www.coreweave.com/pricing",
       "source_note": "CoreWeave official pricing page: Spot Price $12.40/hour per 8-GPU instance; per-GPU rate = instance price / 8 GPUs.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -1269,8 +1248,8 @@
       "offers_sampled": null,
       "source_url": "https://www.digitalocean.com/pricing/gpu-droplets",
       "source_note": "DigitalOcean GPU Droplets official pricing page — on-demand price (On-Demand Price).",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -1290,8 +1269,8 @@
       "offers_sampled": null,
       "source_url": "https://www.digitalocean.com/pricing/gpu-droplets",
       "source_note": "DigitalOcean GPU Droplets official pricing page — on-demand price (On-Demand Price).",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -1311,8 +1290,8 @@
       "offers_sampled": null,
       "source_url": "https://www.coreweave.com/pricing",
       "source_note": "CoreWeave official pricing page: Spot Price $14.00/hour per 8-GPU instance; per-GPU rate = instance price / 8 GPUs.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -1332,8 +1311,8 @@
       "offers_sampled": null,
       "source_url": "https://www.digitalocean.com/pricing/gpu-droplets",
       "source_note": "DigitalOcean GPU Droplets official pricing page — 12-month reserved price (12 Month Reserved Price).",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -1350,11 +1329,11 @@
       "price_per_gpu_hour_usd": 1.9389,
       "price_per_hour_usd": null,
       "gpus_per_instance": null,
-      "offers_sampled": 13,
+      "offers_sampled": 12,
       "source_url": "https://console.vast.ai/api/v0/bundles",
-      "source_note": "Vast.ai public marketplace API (POST https://console.vast.ai/api/v0/bundles; type=on-demand, verified=true, rentable=true, rented=false, gpu_name='H100 SXM'); per-GPU hourly = dph_total / num_gpus over 13 offer(s) returned (API returns up to 64 offers per query). Price is the lowest per-GPU offer observed in the response.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "source_note": "Vast.ai public marketplace API (POST https://console.vast.ai/api/v0/bundles; type=on-demand, verified=true, rentable=true, rented=false, gpu_name='H100 SXM'); per-GPU hourly = dph_total / num_gpus over 12 offer(s) returned (API returns up to 64 offers per query). Price is the lowest per-GPU offer observed in the response.",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -1374,8 +1353,8 @@
       "offers_sampled": null,
       "source_url": "https://lambda.ai/pricing",
       "source_note": "Lambda official pricing page, self-serve instance table (4x plan), PRICE/GPU/HR column.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -1395,8 +1374,8 @@
       "offers_sampled": null,
       "source_url": "https://lambda.ai/pricing",
       "source_note": "Lambda official pricing page, self-serve instance table (2x plan), PRICE/GPU/HR column.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -1416,8 +1395,8 @@
       "offers_sampled": null,
       "source_url": "https://lambda.ai/pricing",
       "source_note": "Lambda official pricing page, self-serve instance table (1x plan), PRICE/GPU/HR column.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -1437,8 +1416,8 @@
       "offers_sampled": null,
       "source_url": "https://lambda.ai/pricing",
       "source_note": "Lambda official pricing page, self-serve instance table (1x plan), PRICE/GPU/HR column.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -1458,8 +1437,8 @@
       "offers_sampled": null,
       "source_url": "https://lambda.ai/pricing",
       "source_note": "Lambda official pricing page, self-serve instance table (8x plan), PRICE/GPU/HR column.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -1479,8 +1458,8 @@
       "offers_sampled": null,
       "source_url": "https://api.runpod.io/graphql",
       "source_note": "RunPod public GraphQL gpuTypes.lowestPrice.uninterruptablePrice (gpuCount=1, secureCloud=true).",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -1500,8 +1479,8 @@
       "offers_sampled": null,
       "source_url": "https://api.runpod.io/graphql",
       "source_note": "RunPod public GraphQL gpuTypes.lowestPrice.uninterruptablePrice (gpuCount=1, secureCloud=true).",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -1515,35 +1494,14 @@
       "billing": "on_demand",
       "price_type": "lowest_offer",
       "plan": null,
-      "price_per_gpu_hour_usd": 2.4099,
+      "price_per_gpu_hour_usd": 2.5344,
       "price_per_hour_usd": null,
       "gpus_per_instance": null,
-      "offers_sampled": 10,
+      "offers_sampled": 7,
       "source_url": "https://console.vast.ai/api/v0/bundles",
-      "source_note": "Vast.ai public marketplace API (POST https://console.vast.ai/api/v0/bundles; type=on-demand, verified=true, rentable=true, rented=false, gpu_name='H100 PCIE'); per-GPU hourly = dph_total / num_gpus over 10 offer(s) returned (API returns up to 64 offers per query). Price is the lowest per-GPU offer observed in the response.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
-      "status": "verified"
-    },
-    {
-      "row_id": "vastai-h100-pcie-median-offer-on_demand",
-      "provider": "Vast.ai",
-      "provider_slug": "vastai",
-      "gpu_model": "NVIDIA H100 PCIe",
-      "gpu_family": "H100 PCIe",
-      "vram_gb": 80,
-      "region": "Global marketplace",
-      "billing": "on_demand",
-      "price_type": "median_offer",
-      "plan": null,
-      "price_per_gpu_hour_usd": 2.5356,
-      "price_per_hour_usd": null,
-      "gpus_per_instance": null,
-      "offers_sampled": 10,
-      "source_url": "https://console.vast.ai/api/v0/bundles",
-      "source_note": "Vast.ai public marketplace API (POST https://console.vast.ai/api/v0/bundles; type=on-demand, verified=true, rentable=true, rented=false, gpu_name='H100 PCIE'); per-GPU hourly = dph_total / num_gpus over 10 offer(s) returned (API returns up to 64 offers per query). Price is the median per-GPU offer in the response sample.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "source_note": "Vast.ai public marketplace API (POST https://console.vast.ai/api/v0/bundles; type=on-demand, verified=true, rentable=true, rented=false, gpu_name='H100 PCIE'); per-GPU hourly = dph_total / num_gpus over 7 offer(s) returned (API returns up to 64 offers per query). Price is the lowest per-GPU offer observed in the response.",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -1563,8 +1521,8 @@
       "offers_sampled": null,
       "source_url": "https://www.digitalocean.com/pricing/gpu-droplets",
       "source_note": "DigitalOcean GPU Droplets official pricing page — on-demand price (On-Demand Price).",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -1584,8 +1542,8 @@
       "offers_sampled": null,
       "source_url": "https://lambda.ai/pricing",
       "source_note": "Lambda official pricing page, self-serve instance table (1x plan), PRICE/GPU/HR column.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -1605,8 +1563,29 @@
       "offers_sampled": null,
       "source_url": "https://www.coreweave.com/pricing",
       "source_note": "CoreWeave official pricing page: On-Demand Price $21.20/hour per 8-GPU instance; per-GPU rate = instance price / 8 GPUs.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
+      "status": "verified"
+    },
+    {
+      "row_id": "vastai-h100-pcie-median-offer-on_demand",
+      "provider": "Vast.ai",
+      "provider_slug": "vastai",
+      "gpu_model": "NVIDIA H100 PCIe",
+      "gpu_family": "H100 PCIe",
+      "vram_gb": 80,
+      "region": "Global marketplace",
+      "billing": "on_demand",
+      "price_type": "median_offer",
+      "plan": null,
+      "price_per_gpu_hour_usd": 2.6678,
+      "price_per_hour_usd": null,
+      "gpus_per_instance": null,
+      "offers_sampled": 7,
+      "source_url": "https://console.vast.ai/api/v0/bundles",
+      "source_note": "Vast.ai public marketplace API (POST https://console.vast.ai/api/v0/bundles; type=on-demand, verified=true, rentable=true, rented=false, gpu_name='H100 PCIE'); per-GPU hourly = dph_total / num_gpus over 7 offer(s) returned (API returns up to 64 offers per query). Price is the median per-GPU offer in the response sample.",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -1626,8 +1605,8 @@
       "offers_sampled": null,
       "source_url": "https://api.runpod.io/graphql",
       "source_note": "RunPod public GraphQL gpuTypes.lowestPrice.uninterruptablePrice (gpuCount=1, secureCloud=true).",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -1647,8 +1626,8 @@
       "offers_sampled": null,
       "source_url": "https://www.coreweave.com/pricing",
       "source_note": "CoreWeave official pricing page: Spot Price $22.24/hour per 8-GPU instance; per-GPU rate = instance price / 8 GPUs.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -1668,8 +1647,8 @@
       "offers_sampled": null,
       "source_url": "https://api.runpod.io/graphql",
       "source_note": "RunPod public GraphQL gpuTypes.lowestPrice.uninterruptablePrice (gpuCount=1, secureCloud=true).",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -1689,8 +1668,29 @@
       "offers_sampled": null,
       "source_url": "https://www.digitalocean.com/pricing/gpu-droplets",
       "source_note": "DigitalOcean GPU Droplets official pricing page — 12-month reserved price (12 Month Reserved Price).",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
+      "status": "verified"
+    },
+    {
+      "row_id": "vastai-h100-nvl-lowest-offer-on_demand",
+      "provider": "Vast.ai",
+      "provider_slug": "vastai",
+      "gpu_model": "NVIDIA H100 NVL",
+      "gpu_family": "H100 NVL",
+      "vram_gb": 94,
+      "region": "Global marketplace",
+      "billing": "on_demand",
+      "price_type": "lowest_offer",
+      "plan": null,
+      "price_per_gpu_hour_usd": 2.8876,
+      "price_per_hour_usd": null,
+      "gpus_per_instance": null,
+      "offers_sampled": 5,
+      "source_url": "https://console.vast.ai/api/v0/bundles",
+      "source_note": "Vast.ai public marketplace API (POST https://console.vast.ai/api/v0/bundles; type=on-demand, verified=true, rentable=true, rented=false, gpu_name='H100 NVL'); per-GPU hourly = dph_total / num_gpus over 5 offer(s) returned (API returns up to 64 offers per query). Price is the lowest per-GPU offer observed in the response.",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -1710,29 +1710,8 @@
       "offers_sampled": null,
       "source_url": "https://api.runpod.io/graphql",
       "source_note": "RunPod public GraphQL gpuTypes.lowestPrice.uninterruptablePrice (gpuCount=1, secureCloud=true).",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
-      "status": "verified"
-    },
-    {
-      "row_id": "vastai-h100-nvl-lowest-offer-on_demand",
-      "provider": "Vast.ai",
-      "provider_slug": "vastai",
-      "gpu_model": "NVIDIA H100 NVL",
-      "gpu_family": "H100 NVL",
-      "vram_gb": 94,
-      "region": "Global marketplace",
-      "billing": "on_demand",
-      "price_type": "lowest_offer",
-      "plan": null,
-      "price_per_gpu_hour_usd": 2.9276,
-      "price_per_hour_usd": null,
-      "gpus_per_instance": null,
-      "offers_sampled": 3,
-      "source_url": "https://console.vast.ai/api/v0/bundles",
-      "source_note": "Vast.ai public marketplace API (POST https://console.vast.ai/api/v0/bundles; type=on-demand, verified=true, rentable=true, rented=false, gpu_name='H100 NVL'); per-GPU hourly = dph_total / num_gpus over 3 offer(s) returned (API returns up to 64 offers per query). Price is the lowest per-GPU offer observed in the response.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -1752,8 +1731,8 @@
       "offers_sampled": null,
       "source_url": "https://www.coreweave.com/pricing",
       "source_note": "CoreWeave official pricing page: Spot Price $23.68/hour per 8-GPU instance; per-GPU rate = instance price / 8 GPUs.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -1773,29 +1752,8 @@
       "offers_sampled": null,
       "source_url": "https://www.digitalocean.com/pricing/gpu-droplets",
       "source_note": "DigitalOcean GPU Droplets official pricing page — spot price (Current Spot Price).",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
-      "status": "verified"
-    },
-    {
-      "row_id": "vastai-h100-sxm-median-offer-on_demand",
-      "provider": "Vast.ai",
-      "provider_slug": "vastai",
-      "gpu_model": "NVIDIA H100 SXM",
-      "gpu_family": "H100 SXM",
-      "vram_gb": 80,
-      "region": "Global marketplace",
-      "billing": "on_demand",
-      "price_type": "median_offer",
-      "plan": null,
-      "price_per_gpu_hour_usd": 3.0022,
-      "price_per_hour_usd": null,
-      "gpus_per_instance": null,
-      "offers_sampled": 13,
-      "source_url": "https://console.vast.ai/api/v0/bundles",
-      "source_note": "Vast.ai public marketplace API (POST https://console.vast.ai/api/v0/bundles; type=on-demand, verified=true, rentable=true, rented=false, gpu_name='H100 SXM'); per-GPU hourly = dph_total / num_gpus over 13 offer(s) returned (API returns up to 64 offers per query). Price is the median per-GPU offer in the response sample.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -1815,8 +1773,8 @@
       "offers_sampled": null,
       "source_url": "https://lambda.ai/pricing",
       "source_note": "Lambda official pricing page, self-serve instance table (8x plan), PRICE/GPU/HR column.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -1836,8 +1794,8 @@
       "offers_sampled": null,
       "source_url": "https://api.runpod.io/graphql",
       "source_note": "RunPod public GraphQL gpuTypes.lowestPrice.uninterruptablePrice (gpuCount=1, secureCloud=true).",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -1857,8 +1815,29 @@
       "offers_sampled": null,
       "source_url": "https://www.digitalocean.com/pricing/gpu-droplets",
       "source_note": "DigitalOcean GPU Droplets official pricing page — 12-month reserved price (12 Month Reserved Price).",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
+      "status": "verified"
+    },
+    {
+      "row_id": "vastai-h100-nvl-median-offer-on_demand",
+      "provider": "Vast.ai",
+      "provider_slug": "vastai",
+      "gpu_model": "NVIDIA H100 NVL",
+      "gpu_family": "H100 NVL",
+      "vram_gb": 94,
+      "region": "Global marketplace",
+      "billing": "on_demand",
+      "price_type": "median_offer",
+      "plan": null,
+      "price_per_gpu_hour_usd": 3.2678,
+      "price_per_hour_usd": null,
+      "gpus_per_instance": null,
+      "offers_sampled": 5,
+      "source_url": "https://console.vast.ai/api/v0/bundles",
+      "source_note": "Vast.ai public marketplace API (POST https://console.vast.ai/api/v0/bundles; type=on-demand, verified=true, rentable=true, rented=false, gpu_name='H100 NVL'); per-GPU hourly = dph_total / num_gpus over 5 offer(s) returned (API returns up to 64 offers per query). Price is the median per-GPU offer in the response sample.",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -1878,29 +1857,8 @@
       "offers_sampled": null,
       "source_url": "https://www.coreweave.com/pricing",
       "source_note": "CoreWeave official pricing page: On-Demand Price $26.40/hour per 8-GPU instance; per-GPU rate = instance price / 8 GPUs.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
-      "status": "verified"
-    },
-    {
-      "row_id": "vastai-h100-nvl-median-offer-on_demand",
-      "provider": "Vast.ai",
-      "provider_slug": "vastai",
-      "gpu_model": "NVIDIA H100 NVL",
-      "gpu_family": "H100 NVL",
-      "vram_gb": 94,
-      "region": "Global marketplace",
-      "billing": "on_demand",
-      "price_type": "median_offer",
-      "plan": null,
-      "price_per_gpu_hour_usd": 3.3344,
-      "price_per_hour_usd": null,
-      "gpus_per_instance": null,
-      "offers_sampled": 3,
-      "source_url": "https://console.vast.ai/api/v0/bundles",
-      "source_note": "Vast.ai public marketplace API (POST https://console.vast.ai/api/v0/bundles; type=on-demand, verified=true, rentable=true, rented=false, gpu_name='H100 NVL'); per-GPU hourly = dph_total / num_gpus over 3 offer(s) returned (API returns up to 64 offers per query). Price is the median per-GPU offer in the response sample.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -1920,29 +1878,29 @@
       "offers_sampled": null,
       "source_url": "https://www.digitalocean.com/pricing/gpu-droplets",
       "source_note": "DigitalOcean GPU Droplets official pricing page — 12-month reserved price (12 Month Reserved Price).",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
-      "row_id": "vastai-h200-lowest-offer-on_demand",
+      "row_id": "vastai-h100-sxm-median-offer-on_demand",
       "provider": "Vast.ai",
       "provider_slug": "vastai",
-      "gpu_model": "NVIDIA H200 SXM",
-      "gpu_family": "H200",
-      "vram_gb": 141,
+      "gpu_model": "NVIDIA H100 SXM",
+      "gpu_family": "H100 SXM",
+      "vram_gb": 80,
       "region": "Global marketplace",
       "billing": "on_demand",
-      "price_type": "lowest_offer",
+      "price_type": "median_offer",
       "plan": null,
-      "price_per_gpu_hour_usd": 3.5529,
+      "price_per_gpu_hour_usd": 3.6921,
       "price_per_hour_usd": null,
       "gpus_per_instance": null,
       "offers_sampled": 12,
       "source_url": "https://console.vast.ai/api/v0/bundles",
-      "source_note": "Vast.ai public marketplace API (POST https://console.vast.ai/api/v0/bundles; type=on-demand, verified=true, rentable=true, rented=false, gpu_name='H200'); per-GPU hourly = dph_total / num_gpus over 12 offer(s) returned (API returns up to 64 offers per query). Price is the lowest per-GPU offer observed in the response.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "source_note": "Vast.ai public marketplace API (POST https://console.vast.ai/api/v0/bundles; type=on-demand, verified=true, rentable=true, rented=false, gpu_name='H100 SXM'); per-GPU hourly = dph_total / num_gpus over 12 offer(s) returned (API returns up to 64 offers per query). Price is the median per-GPU offer in the response sample.",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -1962,8 +1920,8 @@
       "offers_sampled": null,
       "source_url": "https://lambda.ai/pricing",
       "source_note": "Lambda official pricing page, self-serve instance table (1x plan), PRICE/GPU/HR column.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -1983,8 +1941,29 @@
       "offers_sampled": null,
       "source_url": "https://www.digitalocean.com/pricing/gpu-droplets",
       "source_note": "DigitalOcean GPU Droplets official pricing page — on-demand price (On-Demand Price).",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
+      "status": "verified"
+    },
+    {
+      "row_id": "vastai-h200-lowest-offer-on_demand",
+      "provider": "Vast.ai",
+      "provider_slug": "vastai",
+      "gpu_model": "NVIDIA H200 SXM",
+      "gpu_family": "H200",
+      "vram_gb": 141,
+      "region": "Global marketplace",
+      "billing": "on_demand",
+      "price_type": "lowest_offer",
+      "plan": null,
+      "price_per_gpu_hour_usd": 4.0796,
+      "price_per_hour_usd": null,
+      "gpus_per_instance": null,
+      "offers_sampled": 13,
+      "source_url": "https://console.vast.ai/api/v0/bundles",
+      "source_note": "Vast.ai public marketplace API (POST https://console.vast.ai/api/v0/bundles; type=on-demand, verified=true, rentable=true, rented=false, gpu_name='H200'); per-GPU hourly = dph_total / num_gpus over 13 offer(s) returned (API returns up to 64 offers per query). Price is the lowest per-GPU offer observed in the response.",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -2004,8 +1983,8 @@
       "offers_sampled": null,
       "source_url": "https://www.coreweave.com/pricing",
       "source_note": "CoreWeave official pricing page: Spot Price $4.10/hour per 1-GPU instance; per-GPU rate = instance price / 1 GPUs.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -2019,14 +1998,14 @@
       "billing": "on_demand",
       "price_type": "median_offer",
       "plan": null,
-      "price_per_gpu_hour_usd": 4.2127,
+      "price_per_gpu_hour_usd": 4.2111,
       "price_per_hour_usd": null,
       "gpus_per_instance": null,
-      "offers_sampled": 12,
+      "offers_sampled": 13,
       "source_url": "https://console.vast.ai/api/v0/bundles",
-      "source_note": "Vast.ai public marketplace API (POST https://console.vast.ai/api/v0/bundles; type=on-demand, verified=true, rentable=true, rented=false, gpu_name='H200'); per-GPU hourly = dph_total / num_gpus over 12 offer(s) returned (API returns up to 64 offers per query). Price is the median per-GPU offer in the response sample.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "source_note": "Vast.ai public marketplace API (POST https://console.vast.ai/api/v0/bundles; type=on-demand, verified=true, rentable=true, rented=false, gpu_name='H200'); per-GPU hourly = dph_total / num_gpus over 13 offer(s) returned (API returns up to 64 offers per query). Price is the median per-GPU offer in the response sample.",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -2046,8 +2025,8 @@
       "offers_sampled": null,
       "source_url": "https://www.coreweave.com/pricing",
       "source_note": "CoreWeave official pricing page: On-Demand Price $33.92/hour per 8-GPU instance; per-GPU rate = instance price / 8 GPUs.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -2067,8 +2046,8 @@
       "offers_sampled": null,
       "source_url": "https://api.runpod.io/graphql",
       "source_note": "RunPod public GraphQL gpuTypes.lowestPrice.uninterruptablePrice (gpuCount=1, secureCloud=true).",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -2088,8 +2067,8 @@
       "offers_sampled": null,
       "source_url": "https://www.digitalocean.com/pricing/gpu-droplets",
       "source_note": "DigitalOcean GPU Droplets official pricing page — on-demand price (On-Demand Price).",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -2109,8 +2088,8 @@
       "offers_sampled": null,
       "source_url": "https://www.digitalocean.com/pricing/gpu-droplets",
       "source_note": "DigitalOcean GPU Droplets official pricing page — on-demand price (On-Demand Price).",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -2130,8 +2109,8 @@
       "offers_sampled": null,
       "source_url": "https://www.digitalocean.com/pricing/gpu-droplets",
       "source_note": "DigitalOcean GPU Droplets official pricing page — spot price (Current Spot Price).",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -2151,8 +2130,8 @@
       "offers_sampled": null,
       "source_url": "https://lambda.ai/pricing",
       "source_note": "Lambda official pricing page, self-serve instance table (8x plan), PRICE/GPU/HR column.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -2172,8 +2151,8 @@
       "offers_sampled": null,
       "source_url": "https://lambda.ai/pricing",
       "source_note": "Lambda official pricing page, self-serve instance table (4x plan), PRICE/GPU/HR column.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -2193,8 +2172,8 @@
       "offers_sampled": null,
       "source_url": "https://www.digitalocean.com/pricing/gpu-droplets",
       "source_note": "DigitalOcean GPU Droplets official pricing page — 12-month reserved price (12 Month Reserved Price).",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -2214,8 +2193,8 @@
       "offers_sampled": null,
       "source_url": "https://lambda.ai/pricing",
       "source_note": "Lambda official pricing page, self-serve instance table (2x plan), PRICE/GPU/HR column.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -2235,8 +2214,8 @@
       "offers_sampled": null,
       "source_url": "https://lambda.ai/pricing",
       "source_note": "Lambda official pricing page, self-serve instance table (1x plan), PRICE/GPU/HR column.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -2256,8 +2235,8 @@
       "offers_sampled": null,
       "source_url": "https://www.coreweave.com/pricing",
       "source_note": "CoreWeave official pricing page: On-Demand Price $39.20/hour per 8-GPU instance; per-GPU rate = instance price / 8 GPUs.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -2277,8 +2256,8 @@
       "offers_sampled": null,
       "source_url": "https://www.coreweave.com/pricing",
       "source_note": "CoreWeave official pricing page: Spot Price $40.08/hour per 8-GPU instance; per-GPU rate = instance price / 8 GPUs.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -2298,8 +2277,8 @@
       "offers_sampled": null,
       "source_url": "https://api.runpod.io/graphql",
       "source_note": "RunPod public GraphQL gpuTypes.lowestPrice.uninterruptablePrice (gpuCount=1, secureCloud=true).",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -2319,8 +2298,8 @@
       "offers_sampled": null,
       "source_url": "https://www.coreweave.com/pricing",
       "source_note": "CoreWeave official pricing page: Spot Price $43.20/hour per 8-GPU instance; per-GPU rate = instance price / 8 GPUs.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -2340,8 +2319,8 @@
       "offers_sampled": null,
       "source_url": "https://www.coreweave.com/pricing",
       "source_note": "CoreWeave official pricing page: On-Demand Price $43.36/hour per 8-GPU instance; per-GPU rate = instance price / 8 GPUs.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -2361,8 +2340,8 @@
       "offers_sampled": null,
       "source_url": "https://api.runpod.io/graphql",
       "source_note": "RunPod public GraphQL gpuTypes.lowestPrice.uninterruptablePrice (gpuCount=1, secureCloud=true).",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -2382,8 +2361,8 @@
       "offers_sampled": null,
       "source_url": "https://www.coreweave.com/pricing",
       "source_note": "CoreWeave official pricing page: Spot Price $23.40/hour per 4-GPU instance; per-GPU rate = instance price / 4 GPUs.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -2403,8 +2382,8 @@
       "offers_sampled": null,
       "source_url": "https://www.digitalocean.com/pricing/gpu-droplets",
       "source_note": "DigitalOcean GPU Droplets official pricing page — spot price (Current Spot Price).",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -2424,8 +2403,8 @@
       "offers_sampled": null,
       "source_url": "https://www.coreweave.com/pricing",
       "source_note": "CoreWeave official pricing page: On-Demand Price $6.50/hour per 1-GPU instance; per-GPU rate = instance price / 1 GPUs.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -2439,14 +2418,14 @@
       "billing": "on_demand",
       "price_type": "lowest_offer",
       "plan": null,
-      "price_per_gpu_hour_usd": 6.9662,
+      "price_per_gpu_hour_usd": 7.3776,
       "price_per_hour_usd": null,
       "gpus_per_instance": null,
-      "offers_sampled": 17,
+      "offers_sampled": 21,
       "source_url": "https://console.vast.ai/api/v0/bundles",
-      "source_note": "Vast.ai public marketplace API (POST https://console.vast.ai/api/v0/bundles; type=on-demand, verified=true, rentable=true, rented=false, gpu_name='B200'); per-GPU hourly = dph_total / num_gpus over 17 offer(s) returned (API returns up to 64 offers per query). Price is the lowest per-GPU offer observed in the response.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "source_note": "Vast.ai public marketplace API (POST https://console.vast.ai/api/v0/bundles; type=on-demand, verified=true, rentable=true, rented=false, gpu_name='B200'); per-GPU hourly = dph_total / num_gpus over 21 offer(s) returned (API returns up to 64 offers per query). Price is the lowest per-GPU offer observed in the response.",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -2466,8 +2445,8 @@
       "offers_sampled": null,
       "source_url": "https://www.coreweave.com/pricing",
       "source_note": "CoreWeave official pricing page: Spot Price $30.76/hour per 4-GPU instance; per-GPU rate = instance price / 4 GPUs.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -2487,8 +2466,8 @@
       "offers_sampled": null,
       "source_url": "https://lambda.ai/pricing",
       "source_note": "Lambda official pricing page, self-serve instance table (8x plan), PRICE/GPU/HR column.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -2508,8 +2487,8 @@
       "offers_sampled": null,
       "source_url": "https://lambda.ai/pricing",
       "source_note": "Lambda official pricing page, self-serve instance table (4x plan), PRICE/GPU/HR column.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -2523,14 +2502,14 @@
       "billing": "on_demand",
       "price_type": "median_offer",
       "plan": null,
-      "price_per_gpu_hour_usd": 7.813,
+      "price_per_gpu_hour_usd": 7.8128,
       "price_per_hour_usd": null,
       "gpus_per_instance": null,
-      "offers_sampled": 17,
+      "offers_sampled": 21,
       "source_url": "https://console.vast.ai/api/v0/bundles",
-      "source_note": "Vast.ai public marketplace API (POST https://console.vast.ai/api/v0/bundles; type=on-demand, verified=true, rentable=true, rented=false, gpu_name='B200'); per-GPU hourly = dph_total / num_gpus over 17 offer(s) returned (API returns up to 64 offers per query). Price is the median per-GPU offer in the response sample.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "source_note": "Vast.ai public marketplace API (POST https://console.vast.ai/api/v0/bundles; type=on-demand, verified=true, rentable=true, rented=false, gpu_name='B200'); per-GPU hourly = dph_total / num_gpus over 21 offer(s) returned (API returns up to 64 offers per query). Price is the median per-GPU offer in the response sample.",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -2550,8 +2529,8 @@
       "offers_sampled": null,
       "source_url": "https://lambda.ai/pricing",
       "source_note": "Lambda official pricing page, self-serve instance table (2x plan), PRICE/GPU/HR column.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -2571,8 +2550,8 @@
       "offers_sampled": null,
       "source_url": "https://www.digitalocean.com/pricing/gpu-droplets",
       "source_note": "DigitalOcean GPU Droplets official pricing page — 12-month reserved price (12 Month Reserved Price).",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -2592,8 +2571,8 @@
       "offers_sampled": null,
       "source_url": "https://lambda.ai/pricing",
       "source_note": "Lambda official pricing page, self-serve instance table (1x plan), PRICE/GPU/HR column.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -2613,8 +2592,8 @@
       "offers_sampled": null,
       "source_url": "https://www.coreweave.com/pricing",
       "source_note": "CoreWeave official pricing page: On-Demand Price $64.56/hour per 8-GPU instance; per-GPU rate = instance price / 8 GPUs.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -2634,8 +2613,8 @@
       "offers_sampled": null,
       "source_url": "https://www.coreweave.com/pricing",
       "source_note": "CoreWeave official pricing page: On-Demand Price $65.12/hour per 8-GPU instance; per-GPU rate = instance price / 8 GPUs.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -2655,8 +2634,8 @@
       "offers_sampled": null,
       "source_url": "https://api.runpod.io/graphql",
       "source_note": "RunPod public GraphQL gpuTypes.lowestPrice.uninterruptablePrice (gpuCount=1, secureCloud=true).",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -2676,8 +2655,8 @@
       "offers_sampled": null,
       "source_url": "https://api.runpod.io/graphql",
       "source_note": "RunPod public GraphQL gpuTypes.lowestPrice.uninterruptablePrice (gpuCount=1, secureCloud=true).",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -2697,8 +2676,8 @@
       "offers_sampled": null,
       "source_url": "https://api.runpod.io/graphql",
       "source_note": "RunPod public GraphQL gpuTypes.lowestPrice.uninterruptablePrice (gpuCount=1, secureCloud=true).",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -2718,8 +2697,8 @@
       "offers_sampled": null,
       "source_url": "https://lambda.ai/pricing",
       "source_note": "Lambda official pricing page, self-serve instance table (8x plan), PRICE/GPU/HR column.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -2739,8 +2718,8 @@
       "offers_sampled": null,
       "source_url": "https://www.coreweave.com/pricing",
       "source_note": "CoreWeave official pricing page: On-Demand Price $55.08/hour per 4-GPU instance; per-GPU rate = instance price / 4 GPUs.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -2760,8 +2739,8 @@
       "offers_sampled": null,
       "source_url": "https://www.coreweave.com/pricing",
       "source_note": "CoreWeave official pricing page: On-Demand Price $115.04/hour per 8-GPU instance; per-GPU rate = instance price / 8 GPUs.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     },
     {
@@ -2781,15 +2760,15 @@
       "offers_sampled": null,
       "source_url": "https://www.coreweave.com/pricing",
       "source_note": "CoreWeave official pricing page: On-Demand Price $150.40/hour per 8-GPU instance; per-GPU rate = instance price / 8 GPUs.",
-      "fetched_at": "2026-12-24T01:22:38Z",
-      "collected_at": "2026-12-24T01:22:38Z",
+      "fetched_at": "2026-12-24T07:22:54Z",
+      "collected_at": "2026-12-24T07:22:54Z",
       "status": "verified"
     }
   ],
   "related": {
     "inference_token_pricing": "https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/index.html",
     "inference_token_pricing_data": "https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/data.json",
-    "inference_token_pricing_source_fetched_at": "2026-12-24T01:22:23Z"
+    "inference_token_pricing_source_fetched_at": "2026-12-24T07:22:41Z"
   },
   "network": [
     {

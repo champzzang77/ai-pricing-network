@@ -2352,8 +2352,117 @@
         "free_flag": []
       },
       "compared_against": "2026-12-23T19:22:45Z"
+    },
+    {
+      "run_id": "2026-12-24T07:22:41Z",
+      "baseline_snapshot_created": false,
+      "type": "price_diff",
+      "changed": true,
+      "summary": {
+        "models_compared": 460,
+        "added": 1,
+        "removed": 0,
+        "price_changes": 14,
+        "context_changes": 0,
+        "free_flag_changes": 0
+      },
+      "changes": {
+        "price": [
+          {
+            "id": "amazon/ergo-1.0:batch",
+            "field": "input_per_1m",
+            "old": 0.485,
+            "new": 0.5
+          },
+          {
+            "id": "amazon/ergo-1.0:batch",
+            "field": "output_per_1m",
+            "old": 1.466,
+            "new": 1.33
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1214",
+            "field": "input_per_1m",
+            "old": 0.012,
+            "new": 0.02
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1214",
+            "field": "output_per_1m",
+            "old": 0.12,
+            "new": 0.1
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1214",
+            "field": "cache_read_per_1m",
+            "old": 0.01,
+            "new": 0.018
+          },
+          {
+            "id": "google/gemma-4-26b-a4b-it",
+            "field": "input_per_1m",
+            "old": 0.06375,
+            "new": 0.075
+          },
+          {
+            "id": "google/gemma-4-26b-a4b-it",
+            "field": "output_per_1m",
+            "old": 0.19125,
+            "new": 0.225
+          },
+          {
+            "id": "google/gemma-4-26b-a4b-it",
+            "field": "cache_read_per_1m",
+            "old": 0.031875,
+            "new": 0.0375
+          },
+          {
+            "id": "nvidia/nemotron-3-ultra-550b-a55b",
+            "field": "input_per_1m",
+            "old": 0.25,
+            "new": 0.3
+          },
+          {
+            "id": "nvidia/nemotron-3-ultra-550b-a55b",
+            "field": "output_per_1m",
+            "old": 2.0,
+            "new": 1.2
+          },
+          {
+            "id": "nvidia/nemotron-3-ultra-550b-a55b",
+            "field": "cache_read_per_1m",
+            "old": 0.1,
+            "new": 0.06
+          },
+          {
+            "id": "tencent/hy4-flash",
+            "field": "input_per_1m",
+            "old": 0.07,
+            "new": 0.035
+          },
+          {
+            "id": "tencent/hy4-flash",
+            "field": "output_per_1m",
+            "old": 0.281,
+            "new": 0.1405
+          },
+          {
+            "id": "tencent/hy4-flash",
+            "field": "cache_read_per_1m",
+            "old": 0.003,
+            "new": 0.0015
+          }
+        ],
+        "added": [
+          "tencent/hy4.1-flash"
+        ],
+        "removed": [],
+        "context": [],
+        "free_flag": []
+      },
+      "compared_against": "2026-12-24T01:22:23Z"
     }
   ],
-  "updated_at": "2026-12-24T01:22:23Z",
+  "updated_at": "2026-12-24T07:22:41Z",
   "note": "Each run compares normalized prices/context/free flags by canonical model id against data/snapshots/latest.json (alias entries starting with '~' are excluded from diffs). The first entry is the baseline snapshot."
 }
