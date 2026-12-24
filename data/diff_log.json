@@ -2131,8 +2131,229 @@
         "free_flag": []
       },
       "compared_against": "2026-12-23T13:22:33Z"
+    },
+    {
+      "run_id": "2026-12-24T01:22:23Z",
+      "baseline_snapshot_created": false,
+      "type": "price_diff",
+      "changed": true,
+      "summary": {
+        "models_compared": 459,
+        "added": 0,
+        "removed": 0,
+        "price_changes": 33,
+        "context_changes": 0,
+        "free_flag_changes": 0
+      },
+      "changes": {
+        "price": [
+          {
+            "id": "deepseek/deepseek-v4-flash-vision-exp",
+            "field": "cache_read_per_1m",
+            "old": 0.00686,
+            "new": 0.0069
+          },
+          {
+            "id": "deepseek/deepseek-v4-pro",
+            "field": "input_per_1m",
+            "old": 0.75557,
+            "new": 0.89
+          },
+          {
+            "id": "deepseek/deepseek-v4-pro",
+            "field": "output_per_1m",
+            "old": 1.5863,
+            "new": 1.5016
+          },
+          {
+            "id": "deepseek/deepseek-v4-pro",
+            "field": "cache_read_per_1m",
+            "old": 0.21,
+            "new": 0.2
+          },
+          {
+            "id": "deepseek/deepseek-v4-pro-0813",
+            "field": "input_per_1m",
+            "old": 0.66,
+            "new": 1.32
+          },
+          {
+            "id": "deepseek/deepseek-v4-pro-0813",
+            "field": "output_per_1m",
+            "old": 1.98,
+            "new": 3.96
+          },
+          {
+            "id": "deepseek/deepseek-v4-pro-0813",
+            "field": "cache_read_per_1m",
+            "old": 0.022,
+            "new": 0.044
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1017",
+            "field": "cache_read_per_1m",
+            "old": 0.00294,
+            "new": 0.0029
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1017:tee",
+            "field": "input_per_1m",
+            "old": 0.3,
+            "new": 0.21
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1017:tee",
+            "field": "output_per_1m",
+            "old": 1.2,
+            "new": 1.1
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1017:tee",
+            "field": "cache_read_per_1m",
+            "old": 0.006,
+            "new": 0.0021
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1214",
+            "field": "input_per_1m",
+            "old": 0.02,
+            "new": 0.012
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1214",
+            "field": "output_per_1m",
+            "old": 0.1,
+            "new": 0.12
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1214",
+            "field": "cache_read_per_1m",
+            "old": 0.018,
+            "new": 0.01
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1214:batch",
+            "field": "input_per_1m",
+            "old": 0.024,
+            "new": 0.035
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1214:batch",
+            "field": "output_per_1m",
+            "old": 0.088,
+            "new": 0.133
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1214:tee",
+            "field": "input_per_1m",
+            "old": 0.55,
+            "new": 0.21
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1214:tee",
+            "field": "output_per_1m",
+            "old": 1.4,
+            "new": 1.1
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1214:tee",
+            "field": "cache_read_per_1m",
+            "old": 0.077,
+            "new": 0.0021
+          },
+          {
+            "id": "meta/muse-ember",
+            "field": "cache_write_per_1m",
+            "old": 0.125,
+            "new": null
+          },
+          {
+            "id": "minimax/minimax-m3.1-flash",
+            "field": "input_per_1m",
+            "old": 0.075,
+            "new": 0.15
+          },
+          {
+            "id": "minimax/minimax-m3.1-flash",
+            "field": "output_per_1m",
+            "old": 0.3,
+            "new": 0.6
+          },
+          {
+            "id": "minimax/minimax-m3.1-flash",
+            "field": "cache_read_per_1m",
+            "old": 0.0075,
+            "new": 0.015
+          },
+          {
+            "id": "nvidia/nemotron-3-ultra-550b-a55b",
+            "field": "input_per_1m",
+            "old": 0.3,
+            "new": 0.25
+          },
+          {
+            "id": "nvidia/nemotron-3-ultra-550b-a55b",
+            "field": "output_per_1m",
+            "old": 1.2,
+            "new": 2.0
+          },
+          {
+            "id": "nvidia/nemotron-3-ultra-550b-a55b",
+            "field": "cache_read_per_1m",
+            "old": 0.06,
+            "new": 0.1
+          },
+          {
+            "id": "qwen/qwen3.5-35b-a3b",
+            "field": "input_per_1m",
+            "old": 0.15,
+            "new": 0.14
+          },
+          {
+            "id": "thinkingmachines/inkling-2-mini",
+            "field": "input_per_1m",
+            "old": 0.06,
+            "new": 0.02475
+          },
+          {
+            "id": "thinkingmachines/inkling-2-mini",
+            "field": "output_per_1m",
+            "old": 0.24,
+            "new": 0.099
+          },
+          {
+            "id": "thinkingmachines/inkling-2-mini",
+            "field": "cache_read_per_1m",
+            "old": 0.012,
+            "new": 0.01176
+          },
+          {
+            "id": "z-ai/glm-5.1",
+            "field": "input_per_1m",
+            "old": 1.25,
+            "new": 0.966
+          },
+          {
+            "id": "z-ai/glm-5.1",
+            "field": "output_per_1m",
+            "old": 4.0,
+            "new": 3.036
+          },
+          {
+            "id": "z-ai/glm-5.1",
+            "field": "cache_read_per_1m",
+            "old": 0.2,
+            "new": 0.1794
+          }
+        ],
+        "added": [],
+        "removed": [],
+        "context": [],
+        "free_flag": []
+      },
+      "compared_against": "2026-12-23T19:22:45Z"
     }
   ],
-  "updated_at": "2026-12-23T19:22:45Z",
+  "updated_at": "2026-12-24T01:22:23Z",
   "note": "Each run compares normalized prices/context/free flags by canonical model id against data/snapshots/latest.json (alias entries starting with '~' are excluded from diffs). The first entry is the baseline snapshot."
 }
