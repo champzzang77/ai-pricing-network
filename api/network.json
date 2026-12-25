@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "name": "AI Pricing Network",
   "tagline": "Open, machine-readable pricing data for AI models, free tiers, and compute.",
-  "generated_at": "2026-12-25T07:22:47Z",
+  "generated_at": "2026-12-25T13:22:55Z",
   "source": {
     "name": "OpenRouter Models API",
     "url": "https://openrouter.ai/api/v1/models",
-    "fetched_at": "2026-12-25T07:22:26Z",
+    "fetched_at": "2026-12-25T13:22:34Z",
     "http_status": 200,
     "source_mode": "live network fetch",
     "entries_returned": 489,
@@ -49,8 +49,8 @@
   "endpoints_cached_models": 10,
   "diff_log": {
     "created_at": "2026-12-19T12:47:18Z",
-    "updated_at": "2026-12-25T07:22:26Z",
-    "entries": 24,
+    "updated_at": "2026-12-25T13:22:34Z",
+    "entries": 25,
     "latest_type": "price_diff"
   },
   "sites": {
@@ -123,18 +123,18 @@
       "index_md_url": "https://champzzang77.github.io/ai-pricing-network/sites/gpu-rates/index.md",
       "stats": {
         "collection_status": "live",
-        "rates_collected": 122,
+        "rates_collected": 114,
         "providers_collected": 5,
-        "gpus_covered": 38,
+        "gpus_covered": 34,
         "sources_attempted": 5,
         "sources_verified": 5,
         "providers_unavailable": [],
         "min_price_per_gpu_hour_usd": 0.1515,
         "max_price_per_gpu_hour_usd": 18.8,
-        "collected_at": "2026-12-25T07:22:38Z",
+        "collected_at": "2026-12-25T13:22:46Z",
         "note": "Every rate was read from the provider's public API or official pricing page during collection; each row carries source_url, fetched_at/collected_at, and status=verified. Vast.ai rows are lowest and median per-GPU hourly rates over the offers returned by the public marketplace API. No price is estimated or synthesized; sources that could not be fetched are listed in unavailable."
       },
-      "collected_at": "2026-12-25T07:22:38Z",
+      "collected_at": "2026-12-25T13:22:46Z",
       "sources_verified": 5,
       "providers": [
         "Vast.ai",

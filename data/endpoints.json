@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-25T07:22:26Z",
+  "generated_at": "2026-12-25T13:22:34Z",
   "source": {
     "name": "OpenRouter Model Endpoints API",
     "url_template": "https://openrouter.ai/api/v1/models/{model_id}/endpoints",
-    "fetched_at": "2026-12-25T07:22:26Z",
+    "fetched_at": "2026-12-25T13:22:34Z",
     "note": "Per-provider serving endpoints (provider_name, service_tier, quantization, uptime, per-1M prices) for featured models. Prices converted from USD/token to USD/1M tokens."
   },
   "models": {
@@ -351,6 +351,135 @@
           "supports_implicit_caching": true
         },
         {
+          "provider_name": "Alibaba",
+          "tag": "alibaba",
+          "name": "Alibaba | deepseek/deepseek-v4.1-flash-20260910",
+          "service_tier": null,
+          "quantization": "unknown",
+          "status": 0,
+          "context_length": 1000000,
+          "max_completion_tokens": 393216,
+          "max_prompt_tokens": null,
+          "pricing": {
+            "input_per_1m": 0.09,
+            "output_per_1m": 0.36,
+            "cache_read_per_1m": 0.0018,
+            "cache_write_per_1m": null,
+            "web_search_per_request_usd": null,
+            "overrides": [
+              {
+                "condition": {
+                  "utc_days": [
+                    "saturday",
+                    "sunday"
+                  ]
+                },
+                "pricing": {
+                  "input_per_1m": 0.09,
+                  "output_per_1m": 0.36,
+                  "cache_read_per_1m": 0.0018
+                }
+              },
+              {
+                "condition": {
+                  "utc_days": [
+                    "monday",
+                    "tuesday",
+                    "wednesday",
+                    "thursday",
+                    "friday"
+                  ],
+                  "utc_start": 0,
+                  "utc_end": 100
+                },
+                "pricing": {
+                  "input_per_1m": 0.09,
+                  "output_per_1m": 0.36,
+                  "cache_read_per_1m": 0.0018
+                }
+              },
+              {
+                "condition": {
+                  "utc_days": [
+                    "monday",
+                    "tuesday",
+                    "wednesday",
+                    "thursday",
+                    "friday"
+                  ],
+                  "utc_start": 100,
+                  "utc_end": 400
+                },
+                "pricing": {
+                  "input_per_1m": 0.18,
+                  "output_per_1m": 0.72,
+                  "cache_read_per_1m": 0.0036
+                }
+              },
+              {
+                "condition": {
+                  "utc_days": [
+                    "monday",
+                    "tuesday",
+                    "wednesday",
+                    "thursday",
+                    "friday"
+                  ],
+                  "utc_start": 400,
+                  "utc_end": 600
+                },
+                "pricing": {
+                  "input_per_1m": 0.09,
+                  "output_per_1m": 0.36,
+                  "cache_read_per_1m": 0.0018
+                }
+              },
+              {
+                "condition": {
+                  "utc_days": [
+                    "monday",
+                    "tuesday",
+                    "wednesday",
+                    "thursday",
+                    "friday"
+                  ],
+                  "utc_start": 600,
+                  "utc_end": 1000
+                },
+                "pricing": {
+                  "input_per_1m": 0.18,
+                  "output_per_1m": 0.72,
+                  "cache_read_per_1m": 0.0036
+                }
+              },
+              {
+                "condition": {
+                  "utc_days": [
+                    "monday",
+                    "tuesday",
+                    "wednesday",
+                    "thursday",
+                    "friday"
+                  ],
+                  "utc_start": 1000,
+                  "utc_end": 0
+                },
+                "pricing": {
+                  "input_per_1m": 0.09,
+                  "output_per_1m": 0.36,
+                  "cache_read_per_1m": 0.0018
+                }
+              }
+            ]
+          },
+          "uptime_last_30m": 100,
+          "uptime_last_5m": 100,
+          "uptime_last_1d": 100,
+          "latency_last_30m": null,
+          "throughput_last_30m": null,
+          "supports_implicit_caching": true
+        },
+        {
           "provider_name": "InferenceNet",
           "tag": "inference-net/us",
           "name": "InferenceNet | deepseek/deepseek-v4.1-flash-20260910",
@@ -545,7 +674,7 @@
           },
           "uptime_last_30m": 100,
           "uptime_last_5m": 100,
-          "uptime_last_1d": 99.86111111111111,
+          "uptime_last_1d": 99.79166666666667,
           "latency_last_30m": null,
           "throughput_last_30m": null,
           "supports_implicit_caching": true
@@ -567,54 +696,6 @@
             "cache_write_per_1m": null,
             "web_search_per_request_usd": null,
             "overrides": []
-          },
-          "uptime_last_30m": 100,
-          "uptime_last_5m": 100,
-          "uptime_last_1d": 100,
-          "latency_last_30m": null,
-          "throughput_last_30m": null,
-          "supports_implicit_caching": true
-        },
-        {
-          "provider_name": "Alibaba",
-          "tag": "alibaba",
-          "name": "Alibaba | deepseek/deepseek-v4.1-flash-20260910",
-          "service_tier": null,
-          "quantization": "unknown",
-          "status": 0,
-          "context_length": 1000000,
-          "max_completion_tokens": 393216,
-          "max_prompt_tokens": null,
-          "pricing": {
-            "input_per_1m": 0.18,
-            "output_per_1m": 0.72,
-            "cache_read_per_1m": 0.0036,
-            "cache_write_per_1m": null,
-            "web_search_per_request_usd": null,
-            "overrides": [
-              {
-                "condition": {
-                  "utc_start": 0,
-                  "utc_end": 1400
-                },
-                "pricing": {
-                  "input_per_1m": 0.18,
-                  "output_per_1m": 0.72,
-                  "cache_read_per_1m": 0.0036
-                }
-              },
-              {
-                "condition": {
-                  "utc_start": 1400,
-                  "utc_end": 0
-                },
-                "pricing": {
-                  "input_per_1m": 0.09,
-                  "output_per_1m": 0.36,
-                  "cache_read_per_1m": 0.0018
-                }
-              }
-            ]
           },
           "uptime_last_30m": 100,
           "uptime_last_5m": 100,
@@ -793,7 +874,7 @@
           },
           "uptime_last_30m": 100,
           "uptime_last_5m": 100,
-          "uptime_last_1d": 99.68503937007874,
+          "uptime_last_1d": 99.53632148377125,
           "latency_last_30m": null,
           "throughput_last_30m": null,
           "supports_implicit_caching": true
@@ -816,8 +897,8 @@
             "web_search_per_request_usd": null,
             "overrides": []
           },
-          "uptime_last_30m": 100,
-          "uptime_last_5m": 100,
+          "uptime_last_30m": null,
+          "uptime_last_5m": null,
           "uptime_last_1d": 100,
           "latency_last_30m": null,
           "throughput_last_30m": null,
@@ -892,7 +973,7 @@
             "overrides": []
           },
           "uptime_last_30m": 100,
-          "uptime_last_5m": null,
+          "uptime_last_5m": 100,
           "uptime_last_1d": 100,
           "latency_last_30m": null,
           "throughput_last_30m": null,
@@ -1018,7 +1099,7 @@
           },
           "uptime_last_30m": 100,
           "uptime_last_5m": 100,
-          "uptime_last_1d": 99.88235294117646,
+          "uptime_last_1d": 100,
           "latency_last_30m": null,
           "throughput_last_30m": null,
           "supports_implicit_caching": true
@@ -1042,7 +1123,7 @@
             "overrides": []
           },
           "uptime_last_30m": 100,
-          "uptime_last_5m": null,
+          "uptime_last_5m": 100,
           "uptime_last_1d": 100,
           "latency_last_30m": null,
           "throughput_last_30m": null,
@@ -1141,7 +1222,7 @@
           },
           "uptime_last_30m": 100,
           "uptime_last_5m": 100,
-          "uptime_last_1d": 98.69753979739508,
+          "uptime_last_1d": 98.62119013062409,
           "latency_last_30m": null,
           "throughput_last_30m": null,
           "supports_implicit_caching": false
@@ -1216,7 +1297,7 @@
           },
           "uptime_last_30m": 100,
           "uptime_last_5m": 100,
-          "uptime_last_1d": 99.32885906040269,
+          "uptime_last_1d": 100,
           "latency_last_30m": null,
           "throughput_last_30m": null,
           "supports_implicit_caching": false
@@ -1447,9 +1528,9 @@
               }
             ]
           },
-          "uptime_last_30m": 100,
-          "uptime_last_5m": 100,
-          "uptime_last_1d": 99.50413223140497,
+          "uptime_last_30m": null,
+          "uptime_last_5m": null,
+          "uptime_last_1d": 98.64864864864865,
           "latency_last_30m": null,
           "throughput_last_30m": null,
           "supports_implicit_caching": false
@@ -1523,7 +1604,7 @@
           },
           "uptime_last_30m": 100,
           "uptime_last_5m": 100,
-          "uptime_last_1d": 99.92952783650459,
+          "uptime_last_1d": 99.92927864214994,
           "latency_last_30m": null,
           "throughput_last_30m": null,
           "supports_implicit_caching": false
@@ -1596,7 +1677,7 @@
             ]
           },
           "uptime_last_30m": 100,
-          "uptime_last_5m": null,
+          "uptime_last_5m": 100,
           "uptime_last_1d": 100,
           "latency_last_30m": null,
           "throughput_last_30m": null,
@@ -1694,7 +1775,7 @@
           },
           "uptime_last_30m": 100,
           "uptime_last_5m": 100,
-          "uptime_last_1d": 99.87593052109182,
+          "uptime_last_1d": 99.85590778097982,
           "latency_last_30m": null,
           "throughput_last_30m": null,
           "supports_implicit_caching": false
@@ -1841,8 +1922,8 @@
             ]
           },
           "uptime_last_30m": 100,
-          "uptime_last_5m": 100,
-          "uptime_last_1d": 100,
+          "uptime_last_5m": null,
+          "uptime_last_1d": 99.61538461538461,
           "latency_last_30m": null,
           "throughput_last_30m": null,
           "supports_implicit_caching": false
@@ -2023,7 +2104,7 @@
           },
           "uptime_last_30m": 100,
           "uptime_last_5m": 100,
-          "uptime_last_1d": 100,
+          "uptime_last_1d": 99.93016759776536,
           "latency_last_30m": null,
           "throughput_last_30m": null,
           "supports_implicit_caching": true
@@ -2228,7 +2309,7 @@
             "overrides": []
           },
           "uptime_last_30m": 100,
-          "uptime_last_5m": null,
+          "uptime_last_5m": 100,
           "uptime_last_1d": 100,
           "latency_last_30m": null,
           "throughput_last_30m": null,
@@ -2379,7 +2460,7 @@
           },
           "uptime_last_30m": 100,
           "uptime_last_5m": 100,
-          "uptime_last_1d": 99.92406985573272,
+          "uptime_last_1d": 100,
           "latency_last_30m": null,
           "throughput_last_30m": null,
           "supports_implicit_caching": true
@@ -2479,7 +2560,7 @@
           },
           "uptime_last_30m": 100,
           "uptime_last_5m": 100,
-          "uptime_last_1d": 99.929676511955,
+          "uptime_last_1d": 100,
           "latency_last_30m": null,
           "throughput_last_30m": null,
           "supports_implicit_caching": true
@@ -2653,7 +2734,7 @@
             "overrides": []
           },
           "uptime_last_30m": 100,
-          "uptime_last_5m": 100,
+          "uptime_last_5m": null,
           "uptime_last_1d": 100,
           "latency_last_30m": null,
           "throughput_last_30m": null,
@@ -2665,7 +2746,7 @@
           "name": "Fireworks | z-ai/glm-5.3-20260816",
           "service_tier": null,
           "quantization": "unknown",
-          "status": -5,
+          "status": 0,
           "context_length": 1048576,
           "max_completion_tokens": 943718,
           "max_prompt_tokens": null,
@@ -2677,7 +2758,7 @@
             "web_search_per_request_usd": null,
             "overrides": []
           },
-          "uptime_last_30m": 0,
+          "uptime_last_30m": null,
           "uptime_last_5m": null,
           "uptime_last_1d": 0,
           "latency_last_30m": null,
@@ -2729,7 +2810,7 @@
           },
           "uptime_last_30m": 100,
           "uptime_last_5m": 100,
-          "uptime_last_1d": 100,
+          "uptime_last_1d": 99.93055555555556,
           "latency_last_30m": null,
           "throughput_last_30m": null,
           "supports_implicit_caching": true
@@ -2779,7 +2860,7 @@
           },
           "uptime_last_30m": 100,
           "uptime_last_5m": 100,
-          "uptime_last_1d": 99.9275887038378,
+          "uptime_last_1d": 99.93016759776536,
           "latency_last_30m": null,
           "throughput_last_30m": null,
           "supports_implicit_caching": true
@@ -2829,7 +2910,7 @@
           },
           "uptime_last_30m": null,
           "uptime_last_5m": null,
-          "uptime_last_1d": 90.3765690376569,
+          "uptime_last_1d": 90.96045197740112,
           "latency_last_30m": null,
           "throughput_last_30m": null,
           "supports_implicit_caching": true
@@ -2878,7 +2959,7 @@
             "overrides": []
           },
           "uptime_last_30m": 100,
-          "uptime_last_5m": null,
+          "uptime_last_5m": 100,
           "uptime_last_1d": 100,
           "latency_last_30m": null,
           "throughput_last_30m": null,
@@ -2918,7 +2999,7 @@
           "status": 0,
           "context_length": 1000000,
           "max_completion_tokens": 131072,
-          "max_prompt_tokens": null,
+          "max_prompt_tokens": 1048576,
           "pricing": {
             "input_per_1m": 1.19,
             "output_per_1m": 3.74,
@@ -3053,8 +3134,8 @@
             "overrides": []
           },
           "uptime_last_30m": 100,
-          "uptime_last_5m": null,
-          "uptime_last_1d": 99.72972972972973,
+          "uptime_last_5m": 100,
+          "uptime_last_1d": 99.64973730297724,
           "latency_last_30m": null,
           "throughput_last_30m": null,
           "supports_implicit_caching": true
@@ -3228,7 +3309,7 @@
             "overrides": []
           },
           "uptime_last_30m": 100,
-          "uptime_last_5m": 100,
+          "uptime_last_5m": null,
           "uptime_last_1d": 100,
           "latency_last_30m": null,
           "throughput_last_30m": null,
@@ -3253,7 +3334,7 @@
             "overrides": []
           },
           "uptime_last_30m": 100,
-          "uptime_last_5m": null,
+          "uptime_last_5m": 100,
           "uptime_last_1d": 100,
           "latency_last_30m": null,
           "throughput_last_30m": null,
@@ -3268,7 +3349,7 @@
           "status": 0,
           "context_length": 1000000,
           "max_completion_tokens": 131072,
-          "max_prompt_tokens": null,
+          "max_prompt_tokens": 1048576,
           "pricing": {
             "input_per_1m": 1.68,
             "output_per_1m": 5.28,
@@ -3277,7 +3358,7 @@
             "web_search_per_request_usd": null,
             "overrides": []
           },
-          "uptime_last_30m": 100,
+          "uptime_last_30m": null,
           "uptime_last_5m": null,
           "uptime_last_1d": 100,
           "latency_last_30m": null,
@@ -3352,8 +3433,8 @@
             "web_search_per_request_usd": null,
             "overrides": []
           },
-          "uptime_last_30m": null,
-          "uptime_last_5m": null,
+          "uptime_last_30m": 100,
+          "uptime_last_5m": 100,
           "uptime_last_1d": 100,
           "latency_last_30m": null,
           "throughput_last_30m": null,
@@ -3377,8 +3458,8 @@
             "web_search_per_request_usd": null,
             "overrides": []
           },
-          "uptime_last_30m": null,
-          "uptime_last_5m": null,
+          "uptime_last_30m": 100,
+          "uptime_last_5m": 100,
           "uptime_last_1d": 100,
           "latency_last_30m": null,
           "throughput_last_30m": null,
