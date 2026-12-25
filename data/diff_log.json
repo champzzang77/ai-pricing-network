@@ -2914,8 +2914,135 @@
         "free_flag": []
       },
       "compared_against": "2026-12-25T07:22:26Z"
+    },
+    {
+      "run_id": "2026-12-25T19:22:37Z",
+      "baseline_snapshot_created": false,
+      "type": "price_diff",
+      "changed": true,
+      "summary": {
+        "models_compared": 460,
+        "added": 1,
+        "removed": 0,
+        "price_changes": 17,
+        "context_changes": 0,
+        "free_flag_changes": 0
+      },
+      "changes": {
+        "price": [
+          {
+            "id": "deepseek/deepseek-v4.1-flash",
+            "field": "input_per_1m",
+            "old": 0.13,
+            "new": 0.05
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash",
+            "field": "output_per_1m",
+            "old": 0.59,
+            "new": 0.24
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash",
+            "field": "cache_read_per_1m",
+            "old": 0.002,
+            "new": 0.018
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1017",
+            "field": "input_per_1m",
+            "old": 0.098,
+            "new": 0.04
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1017",
+            "field": "output_per_1m",
+            "old": 0.294,
+            "new": 0.3
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1017",
+            "field": "cache_read_per_1m",
+            "old": 0.0029,
+            "new": 0.0111
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1214",
+            "field": "input_per_1m",
+            "old": 0.013,
+            "new": 0.02
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1214",
+            "field": "output_per_1m",
+            "old": 0.21,
+            "new": 0.1
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1214",
+            "field": "cache_read_per_1m",
+            "old": 0.006,
+            "new": 0.018
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1214:batch",
+            "field": "input_per_1m",
+            "old": 0.025,
+            "new": 0.027
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1214:batch",
+            "field": "output_per_1m",
+            "old": 0.15,
+            "new": 0.159
+          },
+          {
+            "id": "google/gemma-4-26b-a4b-it",
+            "field": "input_per_1m",
+            "old": 0.075,
+            "new": 0.05625
+          },
+          {
+            "id": "google/gemma-4-26b-a4b-it",
+            "field": "output_per_1m",
+            "old": 0.225,
+            "new": 0.16875
+          },
+          {
+            "id": "google/gemma-4-26b-a4b-it",
+            "field": "cache_read_per_1m",
+            "old": 0.0375,
+            "new": 0.028125
+          },
+          {
+            "id": "minimax/minimax-m3.1-flash",
+            "field": "input_per_1m",
+            "old": 0.15,
+            "new": 0.075
+          },
+          {
+            "id": "minimax/minimax-m3.1-flash",
+            "field": "output_per_1m",
+            "old": 0.6,
+            "new": 0.3
+          },
+          {
+            "id": "minimax/minimax-m3.1-flash",
+            "field": "cache_read_per_1m",
+            "old": 0.015,
+            "new": 0.0075
+          }
+        ],
+        "added": [
+          "moonshotai/kimi-k3.2-flash"
+        ],
+        "removed": [],
+        "context": [],
+        "free_flag": []
+      },
+      "compared_against": "2026-12-25T13:22:34Z"
     }
   ],
-  "updated_at": "2026-12-25T13:22:34Z",
+  "updated_at": "2026-12-25T19:22:37Z",
   "note": "Each run compares normalized prices/context/free flags by canonical model id against data/snapshots/latest.json (alias entries starting with '~' are excluded from diffs). The first entry is the baseline snapshot."
 }
