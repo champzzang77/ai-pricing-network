@@ -2754,8 +2754,97 @@
         "free_flag": []
       },
       "compared_against": "2026-12-24T19:22:24Z"
+    },
+    {
+      "run_id": "2026-12-25T07:22:26Z",
+      "baseline_snapshot_created": false,
+      "type": "price_diff",
+      "changed": true,
+      "summary": {
+        "models_compared": 459,
+        "added": 0,
+        "removed": 0,
+        "price_changes": 11,
+        "context_changes": 0,
+        "free_flag_changes": 0
+      },
+      "changes": {
+        "price": [
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1214",
+            "field": "input_per_1m",
+            "old": 0.01,
+            "new": 0.02
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1214",
+            "field": "output_per_1m",
+            "old": 0.12,
+            "new": 0.1
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1214",
+            "field": "cache_read_per_1m",
+            "old": 0.09,
+            "new": 0.018
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1214:batch",
+            "field": "input_per_1m",
+            "old": 0.025,
+            "new": 0.027
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1214:batch",
+            "field": "output_per_1m",
+            "old": 0.15,
+            "new": 0.159
+          },
+          {
+            "id": "google/gemma-4-26b-a4b-it",
+            "field": "input_per_1m",
+            "old": 0.06375,
+            "new": 0.075
+          },
+          {
+            "id": "google/gemma-4-26b-a4b-it",
+            "field": "output_per_1m",
+            "old": 0.19125,
+            "new": 0.225
+          },
+          {
+            "id": "google/gemma-4-26b-a4b-it",
+            "field": "cache_read_per_1m",
+            "old": 0.031875,
+            "new": 0.0375
+          },
+          {
+            "id": "google/gemma-4-31b-it",
+            "field": "input_per_1m",
+            "old": 0.2,
+            "new": 0.069
+          },
+          {
+            "id": "google/gemma-4-31b-it",
+            "field": "output_per_1m",
+            "old": 0.4,
+            "new": 0.115
+          },
+          {
+            "id": "google/gemma-4-31b-it",
+            "field": "cache_read_per_1m",
+            "old": null,
+            "new": 0.034
+          }
+        ],
+        "added": [],
+        "removed": [],
+        "context": [],
+        "free_flag": []
+      },
+      "compared_against": "2026-12-25T01:22:40Z"
     }
   ],
-  "updated_at": "2026-12-25T01:22:40Z",
+  "updated_at": "2026-12-25T07:22:26Z",
   "note": "Each run compares normalized prices/context/free flags by canonical model id against data/snapshots/latest.json (alias entries starting with '~' are excluded from diffs). The first entry is the baseline snapshot."
 }

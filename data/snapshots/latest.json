@@ -1,5 +1,5 @@
 {
-  "captured_at": "2026-12-25T01:22:40Z",
+  "captured_at": "2026-12-25T07:22:26Z",
   "count": 459,
   "models": {
     "tencent/hy4.1-flash": {
@@ -297,11 +297,11 @@
       "is_free": false,
       "is_variable_priced": false,
       "context_length": 1048576,
-      "max_completion_tokens": 262144,
+      "max_completion_tokens": 943718,
       "price": {
-        "input_per_1m": 0.01,
-        "output_per_1m": 0.12,
-        "cache_read_per_1m": 0.09,
+        "input_per_1m": 0.02,
+        "output_per_1m": 0.1,
+        "cache_read_per_1m": 0.018,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -315,8 +315,8 @@
       "context_length": 1048576,
       "max_completion_tokens": 943718,
       "price": {
-        "input_per_1m": 0.025,
-        "output_per_1m": 0.15,
+        "input_per_1m": 0.027,
+        "output_per_1m": 0.159,
         "cache_read_per_1m": 0.001,
         "cache_write_per_1m": null
       },
@@ -4347,9 +4347,9 @@
       "context_length": 262144,
       "max_completion_tokens": 235929,
       "price": {
-        "input_per_1m": 0.06375,
-        "output_per_1m": 0.19125,
-        "cache_read_per_1m": 0.031875,
+        "input_per_1m": 0.075,
+        "output_per_1m": 0.225,
+        "cache_read_per_1m": 0.0375,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -4395,9 +4395,9 @@
       "context_length": 262144,
       "max_completion_tokens": 16384,
       "price": {
-        "input_per_1m": 0.2,
-        "output_per_1m": 0.4,
-        "cache_read_per_1m": null,
+        "input_per_1m": 0.069,
+        "output_per_1m": 0.115,
+        "cache_read_per_1m": 0.034,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
