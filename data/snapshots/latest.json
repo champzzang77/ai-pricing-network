@@ -1,5 +1,5 @@
 {
-  "captured_at": "2026-12-24T19:22:24Z",
+  "captured_at": "2026-12-25T01:22:40Z",
   "count": 459,
   "models": {
     "tencent/hy4.1-flash": {
@@ -297,11 +297,11 @@
       "is_free": false,
       "is_variable_priced": false,
       "context_length": 1048576,
-      "max_completion_tokens": 943718,
+      "max_completion_tokens": 262144,
       "price": {
-        "input_per_1m": 0.02,
-        "output_per_1m": 0.1,
-        "cache_read_per_1m": 0.018,
+        "input_per_1m": 0.01,
+        "output_per_1m": 0.12,
+        "cache_read_per_1m": 0.09,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -1483,9 +1483,9 @@
       "context_length": 1048576,
       "max_completion_tokens": 524288,
       "price": {
-        "input_per_1m": 0.075,
-        "output_per_1m": 0.3,
-        "cache_read_per_1m": 0.0075,
+        "input_per_1m": 0.15,
+        "output_per_1m": 0.6,
+        "cache_read_per_1m": 0.015,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -2747,9 +2747,9 @@
       "context_length": 1048576,
       "max_completion_tokens": 943718,
       "price": {
-        "input_per_1m": 0.0774,
-        "output_per_1m": 1.554,
-        "cache_read_per_1m": 0.0765,
+        "input_per_1m": 0.45,
+        "output_per_1m": 2.0,
+        "cache_read_per_1m": 0.0,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -2923,9 +2923,9 @@
       "context_length": 1048576,
       "max_completion_tokens": 393216,
       "price": {
-        "input_per_1m": 0.66,
-        "output_per_1m": 1.98,
-        "cache_read_per_1m": 0.022,
+        "input_per_1m": 1.32,
+        "output_per_1m": 3.96,
+        "cache_read_per_1m": 0.044,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -4219,8 +4219,8 @@
       "context_length": 1048576,
       "max_completion_tokens": 393216,
       "price": {
-        "input_per_1m": 0.87894,
-        "output_per_1m": 1.5146,
+        "input_per_1m": 0.89,
+        "output_per_1m": 1.5069,
         "cache_read_per_1m": 0.2,
         "cache_write_per_1m": null
       },
