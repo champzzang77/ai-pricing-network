@@ -1,5 +1,5 @@
 {
-  "captured_at": "2026-12-25T19:22:37Z",
+  "captured_at": "2026-12-26T01:22:39Z",
   "count": 460,
   "models": {
     "moonshotai/kimi-k3.2-flash": {
@@ -331,8 +331,8 @@
       "context_length": 1048576,
       "max_completion_tokens": 943718,
       "price": {
-        "input_per_1m": 0.027,
-        "output_per_1m": 0.159,
+        "input_per_1m": 0.026,
+        "output_per_1m": 0.151,
         "cache_read_per_1m": 0.001,
         "cache_write_per_1m": null
       },
@@ -1499,9 +1499,9 @@
       "context_length": 1048576,
       "max_completion_tokens": 524288,
       "price": {
-        "input_per_1m": 0.075,
-        "output_per_1m": 0.3,
-        "cache_read_per_1m": 0.0075,
+        "input_per_1m": 0.15,
+        "output_per_1m": 0.6,
+        "cache_read_per_1m": 0.015,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -1515,9 +1515,9 @@
       "context_length": 1048576,
       "max_completion_tokens": 943718,
       "price": {
-        "input_per_1m": 0.04,
-        "output_per_1m": 0.3,
-        "cache_read_per_1m": 0.0111,
+        "input_per_1m": 0.045,
+        "output_per_1m": 0.25,
+        "cache_read_per_1m": 0.0025,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -4411,9 +4411,9 @@
       "context_length": 262144,
       "max_completion_tokens": 16384,
       "price": {
-        "input_per_1m": 0.069,
-        "output_per_1m": 0.115,
-        "cache_read_per_1m": 0.034,
+        "input_per_1m": 0.089,
+        "output_per_1m": 0.148,
+        "cache_read_per_1m": 0.044,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -5049,11 +5049,11 @@
       "is_free": false,
       "is_variable_priced": false,
       "context_length": 262144,
-      "max_completion_tokens": 81920,
+      "max_completion_tokens": 235929,
       "price": {
-        "input_per_1m": 0.45,
-        "output_per_1m": 3.0,
-        "cache_read_per_1m": 0.22,
+        "input_per_1m": 0.5,
+        "output_per_1m": 3.6,
+        "cache_read_per_1m": 0.3,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
