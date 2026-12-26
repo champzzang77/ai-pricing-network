@@ -164,7 +164,7 @@ inference-net/schematron-v2-small,Inference.net: Schematron V2 Small,inference-n
 ~openai/gpt-luna-latest,OpenAI: GPT Luna Latest,openai,OpenAI,standard,False,True,openai/gpt-6-luna,1050000,128000,0.1,0.5,0.01,0.125,False,False,https://openrouter.ai/openai/gpt-6-luna
 sakana/fugu-ultra-v2,Sakana: Fugu Ultra v2,sakana,Sakana,standard,False,False,,1000000,128000,5.0,30.0,0.5,,False,False,https://openrouter.ai/sakana/fugu-ultra-v2
 sakana/fugu-max,Sakana: Fugu Max,sakana,Sakana,standard,False,False,,1000000,128000,2.0,6.0,0.25,,False,False,https://openrouter.ai/sakana/fugu-max
-deepseek/deepseek-v4.1-flash,DeepSeek: DeepSeek V4.1 Flash,deepseek,DeepSeek,standard,False,False,,1048576,943718,0.13,0.59,0.002,,True,False,https://openrouter.ai/deepseek/deepseek-v4.1-flash
+deepseek/deepseek-v4.1-flash,DeepSeek: DeepSeek V4.1 Flash,deepseek,DeepSeek,standard,False,False,,1048576,943718,0.05,0.24,0.018,,True,False,https://openrouter.ai/deepseek/deepseek-v4.1-flash
 deepseek/deepseek-v4.1-flash:batch,DeepSeek: DeepSeek V4.1 Flash (batch),deepseek,DeepSeek,batch,False,False,,1048576,384000,0.05,0.15,0.004,,True,False,https://openrouter.ai/deepseek/deepseek-v4.1-flash:batch
 openai/gpt-6-astra,OpenAI: GPT-6 Astra,openai,OpenAI,standard,False,False,,1050000,128000,10.0,50.0,1.0,12.5,False,False,https://openrouter.ai/openai/gpt-6-astra
 openai/gpt-6-astra:batch,OpenAI: GPT-6 Astra (batch),openai,OpenAI,batch,False,False,,1050000,128000,5.0,25.0,0.5,6.25,False,False,https://openrouter.ai/openai/gpt-6-astra:batch
@@ -413,7 +413,7 @@ anthropic/claude-opus-4.1:batch,Anthropic: Claude Opus 4.1 (batch),anthropic,Ant
 mistralai/codestral-2508,Mistral: Codestral 2508,mistralai,Mistral,standard,False,False,,256000,204800,0.3,0.9,0.03,,False,False,https://openrouter.ai/mistralai/codestral-2508
 mistralai/codestral-2508:batch,Mistral: Codestral 2508 (batch),mistralai,Mistral,batch,False,False,,256000,204800,0.15,0.45,0.015,,False,False,https://openrouter.ai/mistralai/codestral-2508:batch
 qwen/qwen3-coder-30b-a3b-instruct,Qwen: Qwen3 Coder 30B A3B Instruct,qwen,Qwen,standard,False,False,,262144,235929,0.15,0.6,,,True,False,https://openrouter.ai/qwen/qwen3-coder-30b-a3b-instruct
-qwen/qwen3-30b-a3b-instruct-2507,Qwen: Qwen3 30B A3B Instruct 2507,qwen,Qwen,standard,False,False,,262144,235929,0.1,0.3,0.1,,True,False,https://openrouter.ai/qwen/qwen3-30b-a3b-instruct-2507
+qwen/qwen3-30b-a3b-instruct-2507,Qwen: Qwen3 30B A3B Instruct 2507,qwen,Qwen,standard,False,False,,262144,235929,0.09,0.3,,,True,False,https://openrouter.ai/qwen/qwen3-30b-a3b-instruct-2507
 z-ai/glm-4.5-air,Z.ai: GLM 4.5 Air,z-ai,Z.ai,standard,False,False,,131072,98304,0.2,1.1,0.03,,True,False,https://openrouter.ai/z-ai/glm-4.5-air
 qwen/qwen3-coder,Qwen: Qwen3 Coder 480B A35B,qwen,Qwen,standard,False,False,,262144,65536,0.3,1.0,0.1,,True,False,https://openrouter.ai/qwen/qwen3-coder
 bytedance/ui-tars-1.5-7b,ByteDance: UI-TARS 7B ,bytedance,ByteDance,standard,False,False,,128000,2048,0.1,0.2,0.1,,True,False,https://openrouter.ai/bytedance/ui-tars-1.5-7b
