@@ -1,6 +1,6 @@
 {
-  "captured_at": "2026-12-26T13:22:53Z",
-  "count": 461,
+  "captured_at": "2026-12-26T19:22:44Z",
+  "count": 464,
   "models": {
     "moonshotai/kimi-k3.2-flash": {
       "name": "MoonshotAI: Kimi K3.2 Flash",
@@ -571,8 +571,8 @@
       "context_length": 1048576,
       "max_completion_tokens": 131072,
       "price": {
-        "input_per_1m": 0.485,
-        "output_per_1m": 1.466,
+        "input_per_1m": 0.5,
+        "output_per_1m": 1.286,
         "cache_read_per_1m": 0.015,
         "cache_write_per_1m": null
       },
@@ -1497,11 +1497,11 @@
       "is_free": false,
       "is_variable_priced": false,
       "context_length": 1048576,
-      "max_completion_tokens": 943718,
+      "max_completion_tokens": 65535,
       "price": {
-        "input_per_1m": 4.0,
-        "output_per_1m": 20.0,
-        "cache_read_per_1m": 0.4,
+        "input_per_1m": 2.0,
+        "output_per_1m": 10.0,
+        "cache_read_per_1m": 0.2,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -1515,9 +1515,9 @@
       "context_length": 1048576,
       "max_completion_tokens": 524288,
       "price": {
-        "input_per_1m": 0.15,
-        "output_per_1m": 0.6,
-        "cache_read_per_1m": 0.015,
+        "input_per_1m": 0.075,
+        "output_per_1m": 0.3,
+        "cache_read_per_1m": 0.0075,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -3310,22 +3310,6 @@
         "input_per_1m": 2.28,
         "output_per_1m": 11.4,
         "cache_read_per_1m": 0.228,
-        "cache_write_per_1m": null
-      },
-      "per_request_usd": null
-    },
-    "moonshotai/kimi-k3:tee": {
-      "name": "MoonshotAI: Kimi K3 (TEE)",
-      "provider": "moonshotai",
-      "variant": "tee",
-      "is_free": false,
-      "is_variable_priced": false,
-      "context_length": 1048576,
-      "max_completion_tokens": 65535,
-      "price": {
-        "input_per_1m": 2.3,
-        "output_per_1m": 12.0,
-        "cache_read_per_1m": 0.17411,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -5154,6 +5138,22 @@
       },
       "per_request_usd": null
     },
+    "qwen/qwen3-coder-next:tee": {
+      "name": "Qwen: Qwen3 Coder Next (TEE)",
+      "provider": "qwen",
+      "variant": "tee",
+      "is_free": false,
+      "is_variable_priced": false,
+      "context_length": 262144,
+      "max_completion_tokens": 65536,
+      "price": {
+        "input_per_1m": 0.11,
+        "output_per_1m": 0.8,
+        "cache_read_per_1m": 0.0495,
+        "cache_write_per_1m": null
+      },
+      "per_request_usd": null
+    },
     "moonshotai/kimi-k2.5": {
       "name": "MoonshotAI: Kimi K2.5",
       "provider": "moonshotai",
@@ -5794,6 +5794,22 @@
       },
       "per_request_usd": null
     },
+    "qwen/qwen3-vl-30b-a3b-instruct:tee": {
+      "name": "Qwen: Qwen3 VL 30B A3B Instruct (TEE)",
+      "provider": "qwen",
+      "variant": "tee",
+      "is_free": false,
+      "is_variable_priced": false,
+      "context_length": 262144,
+      "max_completion_tokens": 65536,
+      "price": {
+        "input_per_1m": 0.17,
+        "output_per_1m": 0.65,
+        "cache_read_per_1m": 0.085,
+        "cache_write_per_1m": null
+      },
+      "per_request_usd": null
+    },
     "z-ai/glm-4.6": {
       "name": "Z.ai: GLM 4.6",
       "provider": "z-ai",
@@ -6158,6 +6174,22 @@
         "input_per_1m": 0.09,
         "output_per_1m": 0.3,
         "cache_read_per_1m": null,
+        "cache_write_per_1m": null
+      },
+      "per_request_usd": null
+    },
+    "qwen/qwen3-30b-a3b-instruct-2507:tee": {
+      "name": "Qwen: Qwen3 30B A3B Instruct 2507 (TEE)",
+      "provider": "qwen",
+      "variant": "tee",
+      "is_free": false,
+      "is_variable_priced": false,
+      "context_length": 262144,
+      "max_completion_tokens": 65536,
+      "price": {
+        "input_per_1m": 0.1,
+        "output_per_1m": 0.32,
+        "cache_read_per_1m": 0.05,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -7102,6 +7134,22 @@
         "input_per_1m": 0.029,
         "output_per_1m": 0.03,
         "cache_read_per_1m": null,
+        "cache_write_per_1m": null
+      },
+      "per_request_usd": null
+    },
+    "mistralai/mistral-nemo:tee": {
+      "name": "Mistral: Mistral Nemo (TEE)",
+      "provider": "mistralai",
+      "variant": "tee",
+      "is_free": false,
+      "is_variable_priced": false,
+      "context_length": 131072,
+      "max_completion_tokens": 65536,
+      "price": {
+        "input_per_1m": 0.03,
+        "output_per_1m": 0.03,
+        "cache_read_per_1m": 0.015,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
