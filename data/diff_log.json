@@ -3148,8 +3148,69 @@
         "free_flag": []
       },
       "compared_against": "2026-12-25T19:22:37Z"
+    },
+    {
+      "run_id": "2026-12-26T07:22:22Z",
+      "baseline_snapshot_created": false,
+      "type": "price_diff",
+      "changed": true,
+      "summary": {
+        "models_compared": 461,
+        "added": 1,
+        "removed": 0,
+        "price_changes": 6,
+        "context_changes": 0,
+        "free_flag_changes": 0
+      },
+      "changes": {
+        "price": [
+          {
+            "id": "deepseek/deepseek-v4.1-flash",
+            "field": "input_per_1m",
+            "old": 0.05,
+            "new": 0.13
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash",
+            "field": "output_per_1m",
+            "old": 0.24,
+            "new": 0.59
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash",
+            "field": "cache_read_per_1m",
+            "old": 0.018,
+            "new": 0.002
+          },
+          {
+            "id": "google/gemma-4-31b-it",
+            "field": "input_per_1m",
+            "old": 0.089,
+            "new": 0.069
+          },
+          {
+            "id": "google/gemma-4-31b-it",
+            "field": "output_per_1m",
+            "old": 0.148,
+            "new": 0.116
+          },
+          {
+            "id": "google/gemma-4-31b-it",
+            "field": "cache_read_per_1m",
+            "old": 0.044,
+            "new": 0.034
+          }
+        ],
+        "added": [
+          "tencent/hy4.1-flash:tee"
+        ],
+        "removed": [],
+        "context": [],
+        "free_flag": []
+      },
+      "compared_against": "2026-12-26T01:22:39Z"
     }
   ],
-  "updated_at": "2026-12-26T01:22:39Z",
+  "updated_at": "2026-12-26T07:22:22Z",
   "note": "Each run compares normalized prices/context/free flags by canonical model id against data/snapshots/latest.json (alias entries starting with '~' are excluded from diffs). The first entry is the baseline snapshot."
 }

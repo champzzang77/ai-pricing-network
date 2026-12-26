@@ -1,6 +1,6 @@
 {
-  "captured_at": "2026-12-26T01:22:39Z",
-  "count": 460,
+  "captured_at": "2026-12-26T07:22:22Z",
+  "count": 461,
   "models": {
     "moonshotai/kimi-k3.2-flash": {
       "name": "MoonshotAI: Kimi K3.2 Flash",
@@ -30,6 +30,22 @@
         "input_per_1m": 0.035,
         "output_per_1m": 0.1405,
         "cache_read_per_1m": 0.0015,
+        "cache_write_per_1m": null
+      },
+      "per_request_usd": null
+    },
+    "tencent/hy4.1-flash:tee": {
+      "name": "Tencent: Hy4.1 flash (TEE)",
+      "provider": "tencent",
+      "variant": "tee",
+      "is_free": false,
+      "is_variable_priced": false,
+      "context_length": 1048576,
+      "max_completion_tokens": 65536,
+      "price": {
+        "input_per_1m": 0.15,
+        "output_per_1m": 0.6,
+        "cache_read_per_1m": 0.015,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -2411,9 +2427,9 @@
       "context_length": 1048576,
       "max_completion_tokens": 943718,
       "price": {
-        "input_per_1m": 0.05,
-        "output_per_1m": 0.24,
-        "cache_read_per_1m": 0.018,
+        "input_per_1m": 0.13,
+        "output_per_1m": 0.59,
+        "cache_read_per_1m": 0.002,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -4411,9 +4427,9 @@
       "context_length": 262144,
       "max_completion_tokens": 16384,
       "price": {
-        "input_per_1m": 0.089,
-        "output_per_1m": 0.148,
-        "cache_read_per_1m": 0.044,
+        "input_per_1m": 0.069,
+        "output_per_1m": 0.116,
+        "cache_read_per_1m": 0.034,
         "cache_write_per_1m": null
       },
       "per_request_usd": null

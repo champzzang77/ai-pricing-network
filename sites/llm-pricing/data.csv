@@ -1,6 +1,7 @@
 id,name,provider,provider_name,variant,is_free,is_alias,alias_of,context_length,max_completion_tokens,input_per_1m,output_per_1m,cache_read_per_1m,cache_write_per_1m,is_open_weight,is_variable_priced,openrouter_url
 moonshotai/kimi-k3.2-flash,MoonshotAI: Kimi K3.2 Flash,moonshotai,MoonshotAI,standard,False,False,,1048576,943718,0.3,1.2,0.006,,False,False,https://openrouter.ai/moonshotai/kimi-k3.2-flash
 tencent/hy4.1-flash,Tencent: Hy4.1 flash,tencent,Tencent,standard,False,False,,1048576,65536,0.035,0.1405,0.0015,,True,False,https://openrouter.ai/tencent/hy4.1-flash
+tencent/hy4.1-flash:tee,Tencent: Hy4.1 flash (TEE),tencent,Tencent,tee,False,False,,1048576,65536,0.15,0.6,0.015,,True,False,https://openrouter.ai/tencent/hy4.1-flash:tee
 openai/gpt-6.2-cyber,OpenAI: GPT-6.2 Cyber,openai,OpenAI,standard,False,False,,1050000,128000,40.0,200.0,2.0,50.0,False,False,https://openrouter.ai/openai/gpt-6.2-cyber
 anthropic/claude-opus-5.6,Anthropic: Claude Opus 5.6,anthropic,Anthropic,standard,False,False,,1000000,128000,4.0,20.0,0.2,5.0,False,False,https://openrouter.ai/anthropic/claude-opus-5.6
 anthropic/claude-opus-5.6:batch,Anthropic: Claude Opus 5.6 (batch),anthropic,Anthropic,batch,False,False,,1000000,128000,2.0,10.0,0.1,2.5,False,False,https://openrouter.ai/anthropic/claude-opus-5.6:batch
@@ -163,7 +164,7 @@ inference-net/schematron-v2-small,Inference.net: Schematron V2 Small,inference-n
 ~openai/gpt-luna-latest,OpenAI: GPT Luna Latest,openai,OpenAI,standard,False,True,openai/gpt-6-luna,1050000,128000,0.1,0.5,0.01,0.125,False,False,https://openrouter.ai/openai/gpt-6-luna
 sakana/fugu-ultra-v2,Sakana: Fugu Ultra v2,sakana,Sakana,standard,False,False,,1000000,128000,5.0,30.0,0.5,,False,False,https://openrouter.ai/sakana/fugu-ultra-v2
 sakana/fugu-max,Sakana: Fugu Max,sakana,Sakana,standard,False,False,,1000000,128000,2.0,6.0,0.25,,False,False,https://openrouter.ai/sakana/fugu-max
-deepseek/deepseek-v4.1-flash,DeepSeek: DeepSeek V4.1 Flash,deepseek,DeepSeek,standard,False,False,,1048576,943718,0.05,0.24,0.018,,True,False,https://openrouter.ai/deepseek/deepseek-v4.1-flash
+deepseek/deepseek-v4.1-flash,DeepSeek: DeepSeek V4.1 Flash,deepseek,DeepSeek,standard,False,False,,1048576,943718,0.13,0.59,0.002,,True,False,https://openrouter.ai/deepseek/deepseek-v4.1-flash
 deepseek/deepseek-v4.1-flash:batch,DeepSeek: DeepSeek V4.1 Flash (batch),deepseek,DeepSeek,batch,False,False,,1048576,384000,0.05,0.15,0.004,,True,False,https://openrouter.ai/deepseek/deepseek-v4.1-flash:batch
 openai/gpt-6-astra,OpenAI: GPT-6 Astra,openai,OpenAI,standard,False,False,,1050000,128000,10.0,50.0,1.0,12.5,False,False,https://openrouter.ai/openai/gpt-6-astra
 openai/gpt-6-astra:batch,OpenAI: GPT-6 Astra (batch),openai,OpenAI,batch,False,False,,1050000,128000,5.0,25.0,0.5,6.25,False,False,https://openrouter.ai/openai/gpt-6-astra:batch
@@ -304,7 +305,7 @@ z-ai/glm-5.1:tee,Z.ai: GLM 5.1 (TEE),z-ai,Z.ai,tee,False,False,,202752,65535,1.2
 google/gemma-4-26b-a4b-it,Google: Gemma 4 26B A4B ,google,Google,standard,False,False,,262144,235929,0.05625,0.16875,0.028125,,True,False,https://openrouter.ai/google/gemma-4-26b-a4b-it
 google/gemma-4-26b-a4b-it:free,Google: Gemma 4 26B A4B  (free),google,Google,free,True,False,,262144,32768,0.0,0.0,,,True,False,https://openrouter.ai/google/gemma-4-26b-a4b-it:free
 google/gemma-4-26b-a4b-it:tee,Google: Gemma 4 26B A4B  (TEE),google,Google,tee,False,False,,262144,235929,0.032,0.117,0.00864,,True,False,https://openrouter.ai/google/gemma-4-26b-a4b-it:tee
-google/gemma-4-31b-it,Google: Gemma 4 31B,google,Google,standard,False,False,,262144,16384,0.089,0.148,0.044,,True,False,https://openrouter.ai/google/gemma-4-31b-it
+google/gemma-4-31b-it,Google: Gemma 4 31B,google,Google,standard,False,False,,262144,16384,0.069,0.116,0.034,,True,False,https://openrouter.ai/google/gemma-4-31b-it
 google/gemma-4-31b-it:free,Google: Gemma 4 31B (free),google,Google,free,True,False,,262144,32768,0.0,0.0,,,True,False,https://openrouter.ai/google/gemma-4-31b-it:free
 google/gemma-4-31b-it:tee,Google: Gemma 4 31B (TEE),google,Google,tee,False,False,,262144,235929,0.096,0.296,0.05664,,True,False,https://openrouter.ai/google/gemma-4-31b-it:tee
 qwen/qwen3.6-plus,Qwen: Qwen3.6 Plus,qwen,Qwen,standard,False,False,,1000000,65536,0.325,1.95,0.0325,0.40625,False,False,https://openrouter.ai/qwen/qwen3.6-plus
