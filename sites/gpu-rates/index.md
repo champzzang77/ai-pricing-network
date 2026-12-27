@@ -2,12 +2,12 @@
 
 > Verified GPU cloud hourly rates (USD per GPU-hour) collected from public provider APIs and official pricing pages — every row carries a source URL and collection timestamp.
 
-**STATUS: LIVE DATA** — collected 2026-12-26T19:22:59Z from 5/5 verified public sources.
+**STATUS: LIVE DATA** — collected 2026-12-27T01:22:52Z from 5/5 verified public sources.
 
 ## Summary
-- Verified rate rows: 116
+- Verified rate rows: 118
 - GPU cloud providers: 5 (CoreWeave, DigitalOcean, Lambda, RunPod, Vast.ai)
-- GPU models covered: 37
+- GPU models covered: 34
 - Sources verified: 5 of 5
 - Unavailable sources: 0
 - Lowest observed $/GPU-hr: $0.13
@@ -17,132 +17,134 @@
 
 | GPU model | VRAM GB | Provider | Billing | Rate type / plan | $/GPU-hr | $/instance-hr | Source | Collected |
 | --- | ---: | --- | --- | --- | ---: | ---: | --- | --- |
-| NVIDIA GeForce RTX 3070 | 8 | RunPod | On-demand | Community Cloud lowest · 1-GPU instance | $0.13 | — | https://api.runpod.io/graphql | 2026-12-26T19:22:59Z |
-| NVIDIA GeForce RTX 3090 | 24 | Vast.ai | On-demand | Lowest offer (n=64) | $0.1515 | — | https://console.vast.ai/api/v0/bundles | 2026-12-26T19:22:59Z |
-| NVIDIA GeForce RTX 3090 | 24 | Vast.ai | On-demand | Median offer (n=64) | $0.2084 | — | https://console.vast.ai/api/v0/bundles | 2026-12-26T19:22:59Z |
-| NVIDIA RTX A4000 | 16 | RunPod | On-demand | Secure Cloud lowest · 1-GPU instance | $0.25 | — | https://api.runpod.io/graphql | 2026-12-26T19:22:59Z |
-| NVIDIA RTX A5000 | 24 | RunPod | On-demand | Secure Cloud list price · 1-GPU instance | $0.27 | — | https://www.runpod.io/pricing | 2026-12-26T19:22:59Z |
-| NVIDIA RTX 4000 Ada | 20 | RunPod | On-demand | Secure Cloud lowest · 1-GPU instance | $0.28 | — | https://api.runpod.io/graphql | 2026-12-26T19:22:59Z |
-| NVIDIA GeForce RTX 4090 | 24 | Vast.ai | On-demand | Lowest offer (n=34) | $0.2981 | — | https://console.vast.ai/api/v0/bundles | 2026-12-26T19:22:59Z |
-| NVIDIA GeForce RTX 5080 | 16 | RunPod | On-demand | Community Cloud lowest · 1-GPU instance | $0.39 | — | https://api.runpod.io/graphql | 2026-12-26T19:22:59Z |
-| NVIDIA GeForce RTX 4090 | 24 | Vast.ai | On-demand | Median offer (n=34) | $0.4462 | — | https://console.vast.ai/api/v0/bundles | 2026-12-26T19:22:59Z |
-| NVIDIA GeForce RTX 5090 | 32 | Vast.ai | On-demand | Lowest offer (n=64) | $0.4477 | — | https://console.vast.ai/api/v0/bundles | 2026-12-26T19:22:59Z |
-| NVIDIA GeForce RTX 3090 | 24 | RunPod | On-demand | Secure Cloud list price · 1-GPU instance | $0.50 | — | https://www.runpod.io/pricing | 2026-12-26T19:22:59Z |
-| NVIDIA RTX PRO 4000 | 24 | RunPod | On-demand | Secure Cloud lowest · 1-GPU instance | $0.57 | — | https://api.runpod.io/graphql | 2026-12-26T19:22:59Z |
-| NVIDIA A40 | 48 | RunPod | On-demand | Secure Cloud lowest · 1-GPU instance | $0.59 | — | https://api.runpod.io/graphql | 2026-12-26T19:22:59Z |
-| NVIDIA GeForce RTX 5090 | 32 | Vast.ai | On-demand | Median offer (n=64) | $0.6867 | — | https://console.vast.ai/api/v0/bundles | 2026-12-26T19:22:59Z |
-| NVIDIA Quadro RTX 6000 | 24 | Lambda | On-demand | On-demand list · 1x · 1-GPU instance | $0.69 | — | https://lambda.ai/pricing | 2026-12-26T19:22:59Z |
-| NVIDIA L4 | 24 | RunPod | On-demand | Secure Cloud lowest · 1-GPU instance | $0.69 | — | https://api.runpod.io/graphql | 2026-12-26T19:22:59Z |
-| NVIDIA RTX A6000 | 48 | RunPod | On-demand | Secure Cloud lowest · 1-GPU instance | $0.69 | — | https://api.runpod.io/graphql | 2026-12-26T19:22:59Z |
-| PRO 6000 MIG 24GB | 24 | RunPod | On-demand | Secure Cloud lowest · 1-GPU instance | $0.69 | — | https://api.runpod.io/graphql | 2026-12-26T19:22:59Z |
-| NVIDIA RTX PRO 4500 | 32 | RunPod | On-demand | Secure Cloud lowest · 1-GPU instance | $0.72 | — | https://api.runpod.io/graphql | 2026-12-26T19:22:59Z |
-| NVIDIA RTX PRO 4500 SE | 32 | RunPod | On-demand | Secure Cloud lowest · 1-GPU instance | $0.72 | — | https://api.runpod.io/graphql | 2026-12-26T19:22:59Z |
-| NVIDIA L40S | 48 | Vast.ai | On-demand | Lowest offer (n=7) | $0.7336 | — | https://console.vast.ai/api/v0/bundles | 2026-12-26T19:22:59Z |
-| NVIDIA L40S | 48 | Vast.ai | On-demand | Median offer (n=7) | $0.7339 | — | https://console.vast.ai/api/v0/bundles | 2026-12-26T19:22:59Z |
-| NVIDIA L40 | 48 | Vast.ai | On-demand | Lowest offer (n=4) | $0.735 | — | https://console.vast.ai/api/v0/bundles | 2026-12-26T19:22:59Z |
-| NVIDIA L40 | 48 | Vast.ai | On-demand | Median offer (n=4) | $0.7383 | — | https://console.vast.ai/api/v0/bundles | 2026-12-26T19:22:59Z |
-| NVIDIA RTX 4000 Ada Generation | 20 | DigitalOcean | On-demand | On-demand list · 1-GPU instance | $0.76 | — | https://www.digitalocean.com/pricing/gpu-droplets | 2026-12-26T19:22:59Z |
-| NVIDIA Tesla V100 | 16 | Lambda | On-demand | On-demand list · 8x · 8-GPU instance | $0.79 | — | https://lambda.ai/pricing | 2026-12-26T19:22:59Z |
-| NVIDIA A100 80GB PCIe | 80 | Vast.ai | On-demand | Lowest offer (n=29) | $0.7979 | — | https://console.vast.ai/api/v0/bundles | 2026-12-26T19:22:59Z |
-| NVIDIA L40 | 48 | RunPod | On-demand | Secure Cloud list price · 1-GPU instance | $0.82 | — | https://www.runpod.io/pricing | 2026-12-26T19:22:59Z |
-| NVIDIA A100 80GB PCIe | 80 | Vast.ai | On-demand | Median offer (n=29) | $0.8726 | — | https://console.vast.ai/api/v0/bundles | 2026-12-26T19:22:59Z |
-| NVIDIA GeForce RTX 4090 | 24 | RunPod | On-demand | Secure Cloud lowest · 1-GPU instance | $0.89 | — | https://api.runpod.io/graphql | 2026-12-26T19:22:59Z |
-| NVIDIA L40 | 48 | CoreWeave | Spot | Spot instance · 8-GPU instance | $0.94 | $7.52 | https://www.coreweave.com/pricing | 2026-12-26T19:22:59Z |
-| NVIDIA A100 80GB SXM4 | 80 | Vast.ai | On-demand | Lowest offer (n=26) | $0.9828 | — | https://console.vast.ai/api/v0/bundles | 2026-12-26T19:22:59Z |
-| NVIDIA A6000 | 48 | Lambda | On-demand | On-demand list · 4x · 4-GPU instance | $1.09 | — | https://lambda.ai/pricing | 2026-12-26T19:22:59Z |
-| NVIDIA A6000 | 48 | Lambda | On-demand | On-demand list · 2x · 2-GPU instance | $1.09 | — | https://lambda.ai/pricing | 2026-12-26T19:22:59Z |
-| NVIDIA A6000 | 48 | Lambda | On-demand | On-demand list · 1x · 1-GPU instance | $1.09 | — | https://lambda.ai/pricing | 2026-12-26T19:22:59Z |
-| NVIDIA L40S | 48 | RunPod | On-demand | Secure Cloud list price · 1-GPU instance | $1.09 | — | https://www.runpod.io/pricing | 2026-12-26T19:22:59Z |
-| NVIDIA RTX 6000 Ada | 48 | RunPod | On-demand | Secure Cloud list price · 1-GPU instance | $1.09 | — | https://www.runpod.io/pricing | 2026-12-26T19:22:59Z |
-| NVIDIA L40S | 48 | CoreWeave | Spot | Spot instance · 8-GPU instance | $1.13 | $9.04 | https://www.coreweave.com/pricing | 2026-12-26T19:22:59Z |
-| NVIDIA A100 80GB SXM4 | 80 | Vast.ai | On-demand | Median offer (n=26) | $1.18 | — | https://console.vast.ai/api/v0/bundles | 2026-12-26T19:22:59Z |
-| NVIDIA A10 | 24 | Lambda | On-demand | On-demand list · 1x · 1-GPU instance | $1.29 | — | https://lambda.ai/pricing | 2026-12-26T19:22:59Z |
-| NVIDIA A100 | 80 | CoreWeave | Spot | Spot instance · 8-GPU instance | $1.38 | $11.04 | https://www.coreweave.com/pricing | 2026-12-26T19:22:59Z |
-| NVIDIA A100 SXM | 80 | RunPod | On-demand | Community Cloud lowest · 1-GPU instance | $1.39 | — | https://api.runpod.io/graphql | 2026-12-26T19:22:59Z |
-| NVIDIA GeForce RTX 5090 | 32 | RunPod | On-demand | Secure Cloud lowest · 1-GPU instance | $1.39 | — | https://api.runpod.io/graphql | 2026-12-26T19:22:59Z |
-| PRO 6000 MIG 48GB | 48 | RunPod | On-demand | Secure Cloud lowest · 1-GPU instance | $1.39 | — | https://api.runpod.io/graphql | 2026-12-26T19:22:59Z |
-| NVIDIA RTX PRO 6000 Blackwell Server Edition (Standard Memory) | 96 | CoreWeave | Spot | Spot instance · Standard Memory · 8-GPU instance | $1.55 | $12.40 | https://www.coreweave.com/pricing | 2026-12-26T19:22:59Z |
-| NVIDIA L40S | 48 | DigitalOcean | On-demand | On-demand list · 1-GPU instance | $1.57 | — | https://www.digitalocean.com/pricing/gpu-droplets | 2026-12-26T19:22:59Z |
-| NVIDIA RTX 6000 Ada Generation | 48 | DigitalOcean | On-demand | On-demand list · 1-GPU instance | $1.57 | — | https://www.digitalocean.com/pricing/gpu-droplets | 2026-12-26T19:22:59Z |
-| NVIDIA H100 SXM | 80 | Vast.ai | On-demand | Lowest offer (n=11) | $1.73 | — | https://console.vast.ai/api/v0/bundles | 2026-12-26T19:22:59Z |
-| NVIDIA RTX PRO 6000 Blackwell Server Edition (High Memory) | 96 | CoreWeave | Spot | Spot instance · High Memory · 8-GPU instance | $1.75 | $14.00 | https://www.coreweave.com/pricing | 2026-12-26T19:22:59Z |
-| AMD Instinct MI300X | 192 | DigitalOcean | Reserved | 12-month reserved · 1-GPU instance | $1.91 | — | https://www.digitalocean.com/pricing/gpu-droplets | 2026-12-26T19:22:59Z |
-| NVIDIA A100 PCIe | 40 | Lambda | On-demand | On-demand list · 4x · 4-GPU instance | $1.99 | — | https://lambda.ai/pricing | 2026-12-26T19:22:59Z |
-| NVIDIA A100 PCIe | 40 | Lambda | On-demand | On-demand list · 2x · 2-GPU instance | $1.99 | — | https://lambda.ai/pricing | 2026-12-26T19:22:59Z |
-| NVIDIA A100 PCIe | 40 | Lambda | On-demand | On-demand list · 1x · 1-GPU instance | $1.99 | — | https://lambda.ai/pricing | 2026-12-26T19:22:59Z |
-| NVIDIA A100 SXM | 40 | Lambda | On-demand | On-demand list · 1x · 1-GPU instance | $1.99 | — | https://lambda.ai/pricing | 2026-12-26T19:22:59Z |
-| NVIDIA HGX A100 | 40 | Lambda | On-demand | On-demand list · 8x · 8-GPU instance | $1.99 | — | https://lambda.ai/pricing | 2026-12-26T19:22:59Z |
-| NVIDIA A100 PCIe | 80 | RunPod | On-demand | Secure Cloud list price · 1-GPU instance | $2.09 | — | https://www.runpod.io/pricing | 2026-12-26T19:22:59Z |
-| NVIDIA A100 SXM | 80 | RunPod | On-demand | Secure Cloud lowest · 1-GPU instance | $2.19 | — | https://api.runpod.io/graphql | 2026-12-26T19:22:59Z |
-| NVIDIA H100 SXM | 80 | Vast.ai | On-demand | Median offer (n=11) | $2.37 | — | https://console.vast.ai/api/v0/bundles | 2026-12-26T19:22:59Z |
-| NVIDIA H100 PCIe | 80 | Vast.ai | On-demand | Lowest offer (n=9) | $2.53 | — | https://console.vast.ai/api/v0/bundles | 2026-12-26T19:22:59Z |
-| NVIDIA H100 PCIe | 80 | Vast.ai | On-demand | Median offer (n=9) | $2.54 | — | https://console.vast.ai/api/v0/bundles | 2026-12-26T19:22:59Z |
-| AMD Instinct MI300X | 192 | DigitalOcean | On-demand | On-demand list · 1-GPU instance | $2.59 | — | https://www.digitalocean.com/pricing/gpu-droplets | 2026-12-26T19:22:59Z |
-| NVIDIA GH200 | 96 | Lambda | On-demand | On-demand list · 1x · 1-GPU instance | $2.59 | — | https://lambda.ai/pricing | 2026-12-26T19:22:59Z |
-| NVIDIA L40 | 48 | CoreWeave | On-demand | On-demand instance · 8-GPU instance | $2.65 | $21.20 | https://www.coreweave.com/pricing | 2026-12-26T19:22:59Z |
-| NVIDIA RTX PRO 6000 | 96 | RunPod | On-demand | Secure Cloud lowest · 1-GPU instance | $2.69 | — | https://api.runpod.io/graphql | 2026-12-26T19:22:59Z |
-| NVIDIA HGX H100 | 80 | CoreWeave | Spot | Spot instance · 8-GPU instance | $2.78 | $22.24 | https://www.coreweave.com/pricing | 2026-12-26T19:22:59Z |
-| AMD Instinct MI325X | 256 | DigitalOcean | Reserved | 12-month reserved · 1-GPU instance | $2.88 | — | https://www.digitalocean.com/pricing/gpu-droplets | 2026-12-26T19:22:59Z |
-| NVIDIA H100 PCIe | 80 | RunPod | On-demand | Secure Cloud list price · 1-GPU instance | $2.89 | — | https://www.runpod.io/pricing | 2026-12-26T19:22:59Z |
-| NVIDIA HGX H200 | 141 | CoreWeave | Spot | Spot instance · 8-GPU instance | $2.96 | $23.68 | https://www.coreweave.com/pricing | 2026-12-26T19:22:59Z |
-| AMD Instinct MI350X | 256 | DigitalOcean | Spot | Spot · 1-GPU instance | $3.00 | — | https://www.digitalocean.com/pricing/gpu-droplets | 2026-12-26T19:22:59Z |
-| NVIDIA HGX A100 | 80 | Lambda | On-demand | On-demand list · 8x · 8-GPU instance | $3.19 | — | https://lambda.ai/pricing | 2026-12-26T19:22:59Z |
-| NVIDIA H100 NVL | 94 | RunPod | On-demand | Secure Cloud lowest · 1-GPU instance | $3.19 | — | https://api.runpod.io/graphql | 2026-12-26T19:22:59Z |
-| NVIDIA HGX H100 | 80 | DigitalOcean | Reserved | 12-month reserved · 1-GPU instance | $3.26 | — | https://www.digitalocean.com/pricing/gpu-droplets | 2026-12-26T19:22:59Z |
-| NVIDIA L40S | 48 | CoreWeave | On-demand | On-demand instance · 8-GPU instance | $3.30 | $26.40 | https://www.coreweave.com/pricing | 2026-12-26T19:22:59Z |
-| NVIDIA H100 NVL | 94 | Vast.ai | On-demand | Lowest offer (n=2) | $3.34 | — | https://console.vast.ai/api/v0/bundles | 2026-12-26T19:22:59Z |
-| NVIDIA H100 NVL | 94 | Vast.ai | On-demand | Median offer (n=2) | $3.36 | — | https://console.vast.ai/api/v0/bundles | 2026-12-26T19:22:59Z |
-| NVIDIA HGX H200 | 141 | DigitalOcean | Reserved | 12-month reserved · 1-GPU instance | $3.40 | — | https://www.digitalocean.com/pricing/gpu-droplets | 2026-12-26T19:22:59Z |
-| NVIDIA H100 PCIe | 80 | Lambda | On-demand | On-demand list · 1x · 1-GPU instance | $3.79 | — | https://lambda.ai/pricing | 2026-12-26T19:22:59Z |
-| NVIDIA H200 NVL | 143 | RunPod | On-demand | Secure Cloud lowest · 1-GPU instance | $3.79 | — | https://api.runpod.io/graphql | 2026-12-26T19:22:59Z |
-| AMD Instinct MI325X | 256 | DigitalOcean | On-demand | On-demand list · 1-GPU instance | $3.80 | — | https://www.digitalocean.com/pricing/gpu-droplets | 2026-12-26T19:22:59Z |
-| NVIDIA H200 SXM | 141 | Vast.ai | On-demand | Lowest offer (n=9) | $3.91 | — | https://console.vast.ai/api/v0/bundles | 2026-12-26T19:22:59Z |
-| NVIDIA GH200 | 96 | CoreWeave | Spot | Spot instance · 1-GPU instance | $4.10 | $4.10 | https://www.coreweave.com/pricing | 2026-12-26T19:22:59Z |
-| NVIDIA H200 SXM | 141 | Vast.ai | On-demand | Median offer (n=9) | $4.21 | — | https://console.vast.ai/api/v0/bundles | 2026-12-26T19:22:59Z |
-| NVIDIA A100 | 80 | CoreWeave | On-demand | On-demand instance · 8-GPU instance | $4.24 | $33.92 | https://www.coreweave.com/pricing | 2026-12-26T19:22:59Z |
-| NVIDIA H100 SXM | 80 | RunPod | On-demand | Secure Cloud lowest · 1-GPU instance | $4.39 | — | https://api.runpod.io/graphql | 2026-12-26T19:22:59Z |
-| NVIDIA HGX H100 | 80 | DigitalOcean | On-demand | On-demand list · 1-GPU instance | $4.41 | — | https://www.digitalocean.com/pricing/gpu-droplets | 2026-12-26T19:22:59Z |
-| NVIDIA HGX H200 | 141 | DigitalOcean | On-demand | On-demand list · 1-GPU instance | $4.47 | — | https://www.digitalocean.com/pricing/gpu-droplets | 2026-12-26T19:22:59Z |
-| AMD Instinct MI355X | 256 | DigitalOcean | Spot | Spot · 1-GPU instance | $4.50 | — | https://www.digitalocean.com/pricing/gpu-droplets | 2026-12-26T19:22:59Z |
-| NVIDIA HGX H100 | 80 | Lambda | On-demand | On-demand list · 8x · 8-GPU instance | $4.59 | — | https://lambda.ai/pricing | 2026-12-26T19:22:59Z |
-| NVIDIA H100 SXM | 80 | Lambda | On-demand | On-demand list · 4x · 4-GPU instance | $4.69 | — | https://lambda.ai/pricing | 2026-12-26T19:22:59Z |
-| AMD Instinct MI350X | 256 | DigitalOcean | Reserved | 12-month reserved · 1-GPU instance | $4.76 | — | https://www.digitalocean.com/pricing/gpu-droplets | 2026-12-26T19:22:59Z |
-| NVIDIA H100 SXM | 80 | Lambda | On-demand | On-demand list · 2x · 2-GPU instance | $4.79 | — | https://lambda.ai/pricing | 2026-12-26T19:22:59Z |
-| NVIDIA H100 SXM | 80 | Lambda | On-demand | On-demand list · 1x · 1-GPU instance | $4.89 | — | https://lambda.ai/pricing | 2026-12-26T19:22:59Z |
-| NVIDIA RTX PRO 6000 Blackwell Server Edition (Standard Memory) | 96 | CoreWeave | On-demand | On-demand instance · Standard Memory · 8-GPU instance | $4.90 | $39.20 | https://www.coreweave.com/pricing | 2026-12-26T19:22:59Z |
-| NVIDIA HGX B200 | 180 | CoreWeave | Spot | Spot instance · 8-GPU instance | $5.01 | $40.08 | https://www.coreweave.com/pricing | 2026-12-26T19:22:59Z |
-| NVIDIA H200 SXM | 141 | RunPod | On-demand | Secure Cloud lowest · 1-GPU instance | $5.29 | — | https://api.runpod.io/graphql | 2026-12-26T19:22:59Z |
-| NVIDIA HGX B300 | 270 | CoreWeave | Spot | Spot instance · 8-GPU instance | $5.40 | $43.20 | https://www.coreweave.com/pricing | 2026-12-26T19:22:59Z |
-| NVIDIA RTX PRO 6000 Blackwell Server Edition (High Memory) | 96 | CoreWeave | On-demand | On-demand instance · High Memory · 8-GPU instance | $5.42 | $43.36 | https://www.coreweave.com/pricing | 2026-12-26T19:22:59Z |
-| NVIDIA GB200 NVL72 | 186 | CoreWeave | Spot | Spot instance · 4-GPU instance | $5.85 | $23.40 | https://www.coreweave.com/pricing | 2026-12-26T19:22:59Z |
-| NVIDIA HGX B300 | 288 | DigitalOcean | Spot | Spot · 1-GPU instance | $6.17 | — | https://www.digitalocean.com/pricing/gpu-droplets | 2026-12-26T19:22:59Z |
-| NVIDIA GH200 | 96 | CoreWeave | On-demand | On-demand instance · 1-GPU instance | $6.50 | $6.50 | https://www.coreweave.com/pricing | 2026-12-26T19:22:59Z |
-| NVIDIA B200 | 180 | Vast.ai | On-demand | Lowest offer (n=27) | $7.50 | — | https://console.vast.ai/api/v0/bundles | 2026-12-26T19:22:59Z |
-| NVIDIA GB300 NVL72 | 279 | CoreWeave | Spot | Spot instance · 4-GPU instance | $7.69 | $30.76 | https://www.coreweave.com/pricing | 2026-12-26T19:22:59Z |
-| NVIDIA HGX B200 | 180 | Lambda | On-demand | On-demand list · 8x · 8-GPU instance | $7.69 | — | https://lambda.ai/pricing | 2026-12-26T19:22:59Z |
-| NVIDIA B200 | 180 | Vast.ai | On-demand | Median offer (n=27) | $7.75 | — | https://console.vast.ai/api/v0/bundles | 2026-12-26T19:22:59Z |
-| NVIDIA B200 SXM6 | 180 | Lambda | On-demand | On-demand list · 4x · 4-GPU instance | $7.79 | — | https://lambda.ai/pricing | 2026-12-26T19:22:59Z |
-| NVIDIA B200 SXM6 | 180 | Lambda | On-demand | On-demand list · 2x · 2-GPU instance | $7.89 | — | https://lambda.ai/pricing | 2026-12-26T19:22:59Z |
-| NVIDIA HGX B300 | 288 | DigitalOcean | Reserved | 12-month reserved · 1-GPU instance | $7.94 | — | https://www.digitalocean.com/pricing/gpu-droplets | 2026-12-26T19:22:59Z |
-| NVIDIA B200 SXM6 | 180 | Lambda | On-demand | On-demand list · 1x · 1-GPU instance | $7.99 | — | https://lambda.ai/pricing | 2026-12-26T19:22:59Z |
-| NVIDIA HGX H100 | 80 | CoreWeave | On-demand | On-demand instance · 8-GPU instance | $8.07 | $64.56 | https://www.coreweave.com/pricing | 2026-12-26T19:22:59Z |
-| NVIDIA HGX H200 | 141 | CoreWeave | On-demand | On-demand instance · 8-GPU instance | $8.14 | $65.12 | https://www.coreweave.com/pricing | 2026-12-26T19:22:59Z |
-| NVIDIA B200 | 180 | RunPod | On-demand | Secure Cloud lowest · 1-GPU instance | $8.99 | — | https://api.runpod.io/graphql | 2026-12-26T19:22:59Z |
-| NVIDIA B300 | 288 | RunPod | On-demand | Secure Cloud lowest · 1-GPU instance | $9.29 | — | https://api.runpod.io/graphql | 2026-12-26T19:22:59Z |
-| NVIDIA B300 SXM6 | 288 | Lambda | On-demand | On-demand list · 8x · 8-GPU instance | $9.50 | — | https://lambda.ai/pricing | 2026-12-26T19:22:59Z |
-| NVIDIA GB200 NVL72 | 186 | CoreWeave | On-demand | On-demand instance · 4-GPU instance | $13.77 | $55.08 | https://www.coreweave.com/pricing | 2026-12-26T19:22:59Z |
-| NVIDIA HGX B200 | 180 | CoreWeave | On-demand | On-demand instance · 8-GPU instance | $14.38 | $115.04 | https://www.coreweave.com/pricing | 2026-12-26T19:22:59Z |
-| NVIDIA HGX B300 | 270 | CoreWeave | On-demand | On-demand instance · 8-GPU instance | $18.80 | $150.40 | https://www.coreweave.com/pricing | 2026-12-26T19:22:59Z |
+| NVIDIA GeForce RTX 3070 | 8 | RunPod | On-demand | Community Cloud lowest · 1-GPU instance | $0.13 | — | https://api.runpod.io/graphql | 2026-12-27T01:22:52Z |
+| NVIDIA GeForce RTX 3090 | 24 | Vast.ai | On-demand | Lowest offer (n=64) | $0.1357 | — | https://console.vast.ai/api/v0/bundles | 2026-12-27T01:22:52Z |
+| NVIDIA GeForce RTX 3090 | 24 | Vast.ai | On-demand | Median offer (n=64) | $0.2007 | — | https://console.vast.ai/api/v0/bundles | 2026-12-27T01:22:52Z |
+| NVIDIA GeForce RTX 3090 | 24 | RunPod | On-demand | Community Cloud lowest · 1-GPU instance | $0.22 | — | https://api.runpod.io/graphql | 2026-12-27T01:22:52Z |
+| NVIDIA RTX A5000 | 24 | RunPod | On-demand | Secure Cloud list price · 1-GPU instance | $0.27 | — | https://www.runpod.io/pricing | 2026-12-27T01:22:52Z |
+| NVIDIA RTX 4000 Ada | 20 | RunPod | On-demand | Secure Cloud lowest · 1-GPU instance | $0.28 | — | https://api.runpod.io/graphql | 2026-12-27T01:22:52Z |
+| NVIDIA GeForce RTX 4090 | 24 | Vast.ai | On-demand | Lowest offer (n=33) | $0.3941 | — | https://console.vast.ai/api/v0/bundles | 2026-12-27T01:22:52Z |
+| NVIDIA GeForce RTX 4090 | 24 | Vast.ai | On-demand | Median offer (n=33) | $0.4326 | — | https://console.vast.ai/api/v0/bundles | 2026-12-27T01:22:52Z |
+| NVIDIA GeForce RTX 5090 | 32 | Vast.ai | On-demand | Lowest offer (n=64) | $0.4477 | — | https://console.vast.ai/api/v0/bundles | 2026-12-27T01:22:52Z |
+| NVIDIA GeForce RTX 3090 | 24 | RunPod | On-demand | Secure Cloud lowest · 1-GPU instance | $0.50 | — | https://api.runpod.io/graphql | 2026-12-27T01:22:52Z |
+| NVIDIA L40S | 48 | Vast.ai | On-demand | Lowest offer (n=16) | $0.5348 | — | https://console.vast.ai/api/v0/bundles | 2026-12-27T01:22:52Z |
+| NVIDIA RTX PRO 4000 | 24 | RunPod | On-demand | Secure Cloud lowest · 1-GPU instance | $0.57 | — | https://api.runpod.io/graphql | 2026-12-27T01:22:52Z |
+| NVIDIA A40 | 48 | RunPod | On-demand | Secure Cloud lowest · 1-GPU instance | $0.59 | — | https://api.runpod.io/graphql | 2026-12-27T01:22:52Z |
+| NVIDIA GeForce RTX 5090 | 32 | Vast.ai | On-demand | Median offer (n=64) | $0.6683 | — | https://console.vast.ai/api/v0/bundles | 2026-12-27T01:22:52Z |
+| NVIDIA Quadro RTX 6000 | 24 | Lambda | On-demand | On-demand list · 1x · 1-GPU instance | $0.69 | — | https://lambda.ai/pricing | 2026-12-27T01:22:52Z |
+| NVIDIA L4 | 24 | RunPod | On-demand | Secure Cloud lowest · 1-GPU instance | $0.69 | — | https://api.runpod.io/graphql | 2026-12-27T01:22:52Z |
+| NVIDIA RTX A6000 | 48 | RunPod | On-demand | Secure Cloud lowest · 1-GPU instance | $0.69 | — | https://api.runpod.io/graphql | 2026-12-27T01:22:52Z |
+| PRO 6000 MIG 24GB | 24 | RunPod | On-demand | Secure Cloud lowest · 1-GPU instance | $0.69 | — | https://api.runpod.io/graphql | 2026-12-27T01:22:52Z |
+| NVIDIA RTX PRO 4500 | 32 | RunPod | On-demand | Secure Cloud lowest · 1-GPU instance | $0.72 | — | https://api.runpod.io/graphql | 2026-12-27T01:22:52Z |
+| NVIDIA L40S | 48 | Vast.ai | On-demand | Median offer (n=16) | $0.734 | — | https://console.vast.ai/api/v0/bundles | 2026-12-27T01:22:52Z |
+| NVIDIA A100 80GB PCIe | 80 | Vast.ai | On-demand | Lowest offer (n=25) | $0.74 | — | https://console.vast.ai/api/v0/bundles | 2026-12-27T01:22:52Z |
+| NVIDIA RTX 4000 Ada Generation | 20 | DigitalOcean | On-demand | On-demand list · 1-GPU instance | $0.76 | — | https://www.digitalocean.com/pricing/gpu-droplets | 2026-12-27T01:22:52Z |
+| NVIDIA L40 | 48 | Vast.ai | On-demand | Lowest offer (n=4) | $0.7815 | — | https://console.vast.ai/api/v0/bundles | 2026-12-27T01:22:52Z |
+| NVIDIA L40 | 48 | Vast.ai | On-demand | Median offer (n=4) | $0.7844 | — | https://console.vast.ai/api/v0/bundles | 2026-12-27T01:22:52Z |
+| NVIDIA Tesla V100 | 16 | Lambda | On-demand | On-demand list · 8x · 8-GPU instance | $0.79 | — | https://lambda.ai/pricing | 2026-12-27T01:22:52Z |
+| NVIDIA L40 | 48 | RunPod | On-demand | Secure Cloud list price · 1-GPU instance | $0.82 | — | https://www.runpod.io/pricing | 2026-12-27T01:22:52Z |
+| NVIDIA RTX PRO 5000 | 48 | RunPod | On-demand | Community Cloud lowest · 1-GPU instance | $0.82 | — | https://api.runpod.io/graphql | 2026-12-27T01:22:52Z |
+| NVIDIA GeForce RTX 4090 | 24 | RunPod | On-demand | Secure Cloud lowest · 1-GPU instance | $0.89 | — | https://api.runpod.io/graphql | 2026-12-27T01:22:52Z |
+| NVIDIA A100 80GB SXM4 | 80 | Vast.ai | On-demand | Lowest offer (n=26) | $0.9341 | — | https://console.vast.ai/api/v0/bundles | 2026-12-27T01:22:52Z |
+| NVIDIA L40 | 48 | CoreWeave | Spot | Spot instance · 8-GPU instance | $0.94 | $7.52 | https://www.coreweave.com/pricing | 2026-12-27T01:22:52Z |
+| NVIDIA A100 SXM 40GB | 40 | RunPod | On-demand | Community Cloud lowest · 1-GPU instance | $1.00 | — | https://api.runpod.io/graphql | 2026-12-27T01:22:52Z |
+| NVIDIA A100 80GB PCIe | 80 | Vast.ai | On-demand | Median offer (n=25) | $1.00 | — | https://console.vast.ai/api/v0/bundles | 2026-12-27T01:22:52Z |
+| NVIDIA A100 80GB SXM4 | 80 | Vast.ai | On-demand | Median offer (n=26) | $1.06 | — | https://console.vast.ai/api/v0/bundles | 2026-12-27T01:22:52Z |
+| NVIDIA A6000 | 48 | Lambda | On-demand | On-demand list · 4x · 4-GPU instance | $1.09 | — | https://lambda.ai/pricing | 2026-12-27T01:22:52Z |
+| NVIDIA A6000 | 48 | Lambda | On-demand | On-demand list · 2x · 2-GPU instance | $1.09 | — | https://lambda.ai/pricing | 2026-12-27T01:22:52Z |
+| NVIDIA A6000 | 48 | Lambda | On-demand | On-demand list · 1x · 1-GPU instance | $1.09 | — | https://lambda.ai/pricing | 2026-12-27T01:22:52Z |
+| NVIDIA L40S | 48 | RunPod | On-demand | Secure Cloud lowest · 1-GPU instance | $1.09 | — | https://api.runpod.io/graphql | 2026-12-27T01:22:52Z |
+| NVIDIA RTX 6000 Ada | 48 | RunPod | On-demand | Secure Cloud lowest · 1-GPU instance | $1.09 | — | https://api.runpod.io/graphql | 2026-12-27T01:22:52Z |
+| NVIDIA L40S | 48 | CoreWeave | Spot | Spot instance · 8-GPU instance | $1.13 | $9.04 | https://www.coreweave.com/pricing | 2026-12-27T01:22:52Z |
+| NVIDIA A10 | 24 | Lambda | On-demand | On-demand list · 1x · 1-GPU instance | $1.29 | — | https://lambda.ai/pricing | 2026-12-27T01:22:52Z |
+| NVIDIA A100 | 80 | CoreWeave | Spot | Spot instance · 8-GPU instance | $1.38 | $11.04 | https://www.coreweave.com/pricing | 2026-12-27T01:22:52Z |
+| NVIDIA A100 SXM | 80 | RunPod | On-demand | Community Cloud lowest · 1-GPU instance | $1.39 | — | https://api.runpod.io/graphql | 2026-12-27T01:22:52Z |
+| NVIDIA GeForce RTX 5090 | 32 | RunPod | On-demand | Secure Cloud lowest · 1-GPU instance | $1.39 | — | https://api.runpod.io/graphql | 2026-12-27T01:22:52Z |
+| PRO 6000 MIG 48GB | 48 | RunPod | On-demand | Secure Cloud lowest · 1-GPU instance | $1.39 | — | https://api.runpod.io/graphql | 2026-12-27T01:22:52Z |
+| NVIDIA RTX PRO 6000 Blackwell Server Edition (Standard Memory) | 96 | CoreWeave | Spot | Spot instance · Standard Memory · 8-GPU instance | $1.55 | $12.40 | https://www.coreweave.com/pricing | 2026-12-27T01:22:52Z |
+| NVIDIA L40S | 48 | DigitalOcean | On-demand | On-demand list · 1-GPU instance | $1.57 | — | https://www.digitalocean.com/pricing/gpu-droplets | 2026-12-27T01:22:52Z |
+| NVIDIA RTX 6000 Ada Generation | 48 | DigitalOcean | On-demand | On-demand list · 1-GPU instance | $1.57 | — | https://www.digitalocean.com/pricing/gpu-droplets | 2026-12-27T01:22:52Z |
+| NVIDIA RTX PRO 6000 Blackwell Server Edition (High Memory) | 96 | CoreWeave | Spot | Spot instance · High Memory · 8-GPU instance | $1.75 | $14.00 | https://www.coreweave.com/pricing | 2026-12-27T01:22:52Z |
+| AMD Instinct MI300X | 192 | DigitalOcean | Reserved | 12-month reserved · 1-GPU instance | $1.91 | — | https://www.digitalocean.com/pricing/gpu-droplets | 2026-12-27T01:22:52Z |
+| NVIDIA H100 SXM | 80 | Vast.ai | On-demand | Lowest offer (n=9) | $1.94 | — | https://console.vast.ai/api/v0/bundles | 2026-12-27T01:22:52Z |
+| NVIDIA A100 PCIe | 40 | Lambda | On-demand | On-demand list · 4x · 4-GPU instance | $1.99 | — | https://lambda.ai/pricing | 2026-12-27T01:22:52Z |
+| NVIDIA A100 PCIe | 40 | Lambda | On-demand | On-demand list · 2x · 2-GPU instance | $1.99 | — | https://lambda.ai/pricing | 2026-12-27T01:22:52Z |
+| NVIDIA A100 PCIe | 40 | Lambda | On-demand | On-demand list · 1x · 1-GPU instance | $1.99 | — | https://lambda.ai/pricing | 2026-12-27T01:22:52Z |
+| NVIDIA A100 SXM | 40 | Lambda | On-demand | On-demand list · 1x · 1-GPU instance | $1.99 | — | https://lambda.ai/pricing | 2026-12-27T01:22:52Z |
+| NVIDIA HGX A100 | 40 | Lambda | On-demand | On-demand list · 8x · 8-GPU instance | $1.99 | — | https://lambda.ai/pricing | 2026-12-27T01:22:52Z |
+| NVIDIA A100 PCIe | 80 | RunPod | On-demand | Secure Cloud lowest · 1-GPU instance | $2.09 | — | https://api.runpod.io/graphql | 2026-12-27T01:22:52Z |
+| NVIDIA A100 SXM | 80 | RunPod | On-demand | Secure Cloud lowest · 1-GPU instance | $2.19 | — | https://api.runpod.io/graphql | 2026-12-27T01:22:52Z |
+| NVIDIA H100 SXM | 80 | Vast.ai | On-demand | Median offer (n=9) | $2.34 | — | https://console.vast.ai/api/v0/bundles | 2026-12-27T01:22:52Z |
+| NVIDIA H100 PCIe | 80 | Vast.ai | On-demand | Lowest offer (n=4) | $2.53 | — | https://console.vast.ai/api/v0/bundles | 2026-12-27T01:22:52Z |
+| NVIDIA H100 PCIe | 80 | Vast.ai | On-demand | Median offer (n=4) | $2.54 | — | https://console.vast.ai/api/v0/bundles | 2026-12-27T01:22:52Z |
+| AMD Instinct MI300X | 192 | DigitalOcean | On-demand | On-demand list · 1-GPU instance | $2.59 | — | https://www.digitalocean.com/pricing/gpu-droplets | 2026-12-27T01:22:52Z |
+| NVIDIA GH200 | 96 | Lambda | On-demand | On-demand list · 1x · 1-GPU instance | $2.59 | — | https://lambda.ai/pricing | 2026-12-27T01:22:52Z |
+| NVIDIA H100 NVL | 94 | RunPod | On-demand | Community Cloud lowest · 1-GPU instance | $2.59 | — | https://api.runpod.io/graphql | 2026-12-27T01:22:52Z |
+| NVIDIA L40 | 48 | CoreWeave | On-demand | On-demand instance · 8-GPU instance | $2.65 | $21.20 | https://www.coreweave.com/pricing | 2026-12-27T01:22:52Z |
+| NVIDIA RTX PRO 6000 | 96 | RunPod | On-demand | Secure Cloud lowest · 1-GPU instance | $2.69 | — | https://api.runpod.io/graphql | 2026-12-27T01:22:52Z |
+| NVIDIA HGX H100 | 80 | CoreWeave | Spot | Spot instance · 8-GPU instance | $2.78 | $22.24 | https://www.coreweave.com/pricing | 2026-12-27T01:22:52Z |
+| NVIDIA RTX PRO 6000 WK | 96 | RunPod | On-demand | Secure Cloud lowest · 1-GPU instance | $2.79 | — | https://api.runpod.io/graphql | 2026-12-27T01:22:52Z |
+| AMD Instinct MI325X | 256 | DigitalOcean | Reserved | 12-month reserved · 1-GPU instance | $2.88 | — | https://www.digitalocean.com/pricing/gpu-droplets | 2026-12-27T01:22:52Z |
+| NVIDIA H100 PCIe | 80 | RunPod | On-demand | Secure Cloud list price · 1-GPU instance | $2.89 | — | https://www.runpod.io/pricing | 2026-12-27T01:22:52Z |
+| NVIDIA HGX H200 | 141 | CoreWeave | Spot | Spot instance · 8-GPU instance | $2.96 | $23.68 | https://www.coreweave.com/pricing | 2026-12-27T01:22:52Z |
+| AMD Instinct MI350X | 256 | DigitalOcean | Spot | Spot · 1-GPU instance | $3.00 | — | https://www.digitalocean.com/pricing/gpu-droplets | 2026-12-27T01:22:52Z |
+| NVIDIA HGX A100 | 80 | Lambda | On-demand | On-demand list · 8x · 8-GPU instance | $3.19 | — | https://lambda.ai/pricing | 2026-12-27T01:22:52Z |
+| NVIDIA H100 NVL | 94 | RunPod | On-demand | Secure Cloud lowest · 1-GPU instance | $3.19 | — | https://api.runpod.io/graphql | 2026-12-27T01:22:52Z |
+| NVIDIA HGX H100 | 80 | DigitalOcean | Reserved | 12-month reserved · 1-GPU instance | $3.26 | — | https://www.digitalocean.com/pricing/gpu-droplets | 2026-12-27T01:22:52Z |
+| NVIDIA H200 SXM | 141 | Vast.ai | On-demand | Lowest offer (n=18) | $3.28 | — | https://console.vast.ai/api/v0/bundles | 2026-12-27T01:22:52Z |
+| NVIDIA L40S | 48 | CoreWeave | On-demand | On-demand instance · 8-GPU instance | $3.30 | $26.40 | https://www.coreweave.com/pricing | 2026-12-27T01:22:52Z |
+| NVIDIA H100 NVL | 94 | Vast.ai | On-demand | Lowest offer (n=3) | $3.38 | — | https://console.vast.ai/api/v0/bundles | 2026-12-27T01:22:52Z |
+| NVIDIA HGX H200 | 141 | DigitalOcean | Reserved | 12-month reserved · 1-GPU instance | $3.40 | — | https://www.digitalocean.com/pricing/gpu-droplets | 2026-12-27T01:22:52Z |
+| NVIDIA H100 NVL | 94 | Vast.ai | On-demand | Median offer (n=3) | $3.68 | — | https://console.vast.ai/api/v0/bundles | 2026-12-27T01:22:52Z |
+| NVIDIA H100 PCIe | 80 | Lambda | On-demand | On-demand list · 1x · 1-GPU instance | $3.79 | — | https://lambda.ai/pricing | 2026-12-27T01:22:52Z |
+| AMD Instinct MI325X | 256 | DigitalOcean | On-demand | On-demand list · 1-GPU instance | $3.80 | — | https://www.digitalocean.com/pricing/gpu-droplets | 2026-12-27T01:22:52Z |
+| NVIDIA H200 SXM | 141 | Vast.ai | On-demand | Median offer (n=18) | $4.06 | — | https://console.vast.ai/api/v0/bundles | 2026-12-27T01:22:52Z |
+| NVIDIA GH200 | 96 | CoreWeave | Spot | Spot instance · 1-GPU instance | $4.10 | $4.10 | https://www.coreweave.com/pricing | 2026-12-27T01:22:52Z |
+| NVIDIA A100 | 80 | CoreWeave | On-demand | On-demand instance · 8-GPU instance | $4.24 | $33.92 | https://www.coreweave.com/pricing | 2026-12-27T01:22:52Z |
+| NVIDIA H100 SXM | 80 | RunPod | On-demand | Secure Cloud lowest · 1-GPU instance | $4.39 | — | https://api.runpod.io/graphql | 2026-12-27T01:22:52Z |
+| NVIDIA HGX H100 | 80 | DigitalOcean | On-demand | On-demand list · 1-GPU instance | $4.41 | — | https://www.digitalocean.com/pricing/gpu-droplets | 2026-12-27T01:22:52Z |
+| NVIDIA HGX H200 | 141 | DigitalOcean | On-demand | On-demand list · 1-GPU instance | $4.47 | — | https://www.digitalocean.com/pricing/gpu-droplets | 2026-12-27T01:22:52Z |
+| AMD Instinct MI355X | 256 | DigitalOcean | Spot | Spot · 1-GPU instance | $4.50 | — | https://www.digitalocean.com/pricing/gpu-droplets | 2026-12-27T01:22:52Z |
+| NVIDIA HGX H100 | 80 | Lambda | On-demand | On-demand list · 8x · 8-GPU instance | $4.59 | — | https://lambda.ai/pricing | 2026-12-27T01:22:52Z |
+| NVIDIA H100 SXM | 80 | Lambda | On-demand | On-demand list · 4x · 4-GPU instance | $4.69 | — | https://lambda.ai/pricing | 2026-12-27T01:22:52Z |
+| AMD Instinct MI350X | 294 | DigitalOcean | Reserved | 12-month reserved · 1-GPU instance | $4.76 | — | https://www.digitalocean.com/pricing/gpu-droplets | 2026-12-27T01:22:52Z |
+| NVIDIA H100 SXM | 80 | Lambda | On-demand | On-demand list · 2x · 2-GPU instance | $4.79 | — | https://lambda.ai/pricing | 2026-12-27T01:22:52Z |
+| NVIDIA H100 SXM | 80 | Lambda | On-demand | On-demand list · 1x · 1-GPU instance | $4.89 | — | https://lambda.ai/pricing | 2026-12-27T01:22:52Z |
+| NVIDIA RTX PRO 6000 Blackwell Server Edition (Standard Memory) | 96 | CoreWeave | On-demand | On-demand instance · Standard Memory · 8-GPU instance | $4.90 | $39.20 | https://www.coreweave.com/pricing | 2026-12-27T01:22:52Z |
+| NVIDIA HGX B200 | 180 | CoreWeave | Spot | Spot instance · 8-GPU instance | $5.01 | $40.08 | https://www.coreweave.com/pricing | 2026-12-27T01:22:52Z |
+| NVIDIA H200 SXM | 141 | RunPod | On-demand | Secure Cloud lowest · 1-GPU instance | $5.29 | — | https://api.runpod.io/graphql | 2026-12-27T01:22:52Z |
+| NVIDIA HGX B300 | 270 | CoreWeave | Spot | Spot instance · 8-GPU instance | $5.40 | $43.20 | https://www.coreweave.com/pricing | 2026-12-27T01:22:52Z |
+| NVIDIA RTX PRO 6000 Blackwell Server Edition (High Memory) | 96 | CoreWeave | On-demand | On-demand instance · High Memory · 8-GPU instance | $5.42 | $43.36 | https://www.coreweave.com/pricing | 2026-12-27T01:22:52Z |
+| MI350X | 294 | RunPod | On-demand | Secure Cloud lowest · 1-GPU instance | $5.49 | — | https://api.runpod.io/graphql | 2026-12-27T01:22:52Z |
+| NVIDIA GB200 NVL72 | 186 | CoreWeave | Spot | Spot instance · 4-GPU instance | $5.85 | $23.40 | https://www.coreweave.com/pricing | 2026-12-27T01:22:52Z |
+| NVIDIA HGX B300 | 288 | DigitalOcean | Spot | Spot · 1-GPU instance | $6.17 | — | https://www.digitalocean.com/pricing/gpu-droplets | 2026-12-27T01:22:52Z |
+| NVIDIA GH200 | 96 | CoreWeave | On-demand | On-demand instance · 1-GPU instance | $6.50 | $6.50 | https://www.coreweave.com/pricing | 2026-12-27T01:22:52Z |
+| NVIDIA B200 | 180 | Vast.ai | On-demand | Lowest offer (n=26) | $7.49 | — | https://console.vast.ai/api/v0/bundles | 2026-12-27T01:22:52Z |
+| NVIDIA GB300 NVL72 | 279 | CoreWeave | Spot | Spot instance · 4-GPU instance | $7.69 | $30.76 | https://www.coreweave.com/pricing | 2026-12-27T01:22:52Z |
+| NVIDIA HGX B200 | 180 | Lambda | On-demand | On-demand list · 8x · 8-GPU instance | $7.69 | — | https://lambda.ai/pricing | 2026-12-27T01:22:52Z |
+| NVIDIA B200 | 180 | Vast.ai | On-demand | Median offer (n=26) | $7.79 | — | https://console.vast.ai/api/v0/bundles | 2026-12-27T01:22:52Z |
+| NVIDIA B200 SXM6 | 180 | Lambda | On-demand | On-demand list · 4x · 4-GPU instance | $7.79 | — | https://lambda.ai/pricing | 2026-12-27T01:22:52Z |
+| NVIDIA B200 SXM6 | 180 | Lambda | On-demand | On-demand list · 2x · 2-GPU instance | $7.89 | — | https://lambda.ai/pricing | 2026-12-27T01:22:52Z |
+| NVIDIA HGX B300 | 288 | DigitalOcean | Reserved | 12-month reserved · 1-GPU instance | $7.94 | — | https://www.digitalocean.com/pricing/gpu-droplets | 2026-12-27T01:22:52Z |
+| NVIDIA B200 SXM6 | 180 | Lambda | On-demand | On-demand list · 1x · 1-GPU instance | $7.99 | — | https://lambda.ai/pricing | 2026-12-27T01:22:52Z |
+| NVIDIA HGX H100 | 80 | CoreWeave | On-demand | On-demand instance · 8-GPU instance | $8.07 | $64.56 | https://www.coreweave.com/pricing | 2026-12-27T01:22:52Z |
+| NVIDIA HGX H200 | 141 | CoreWeave | On-demand | On-demand instance · 8-GPU instance | $8.14 | $65.12 | https://www.coreweave.com/pricing | 2026-12-27T01:22:52Z |
+| NVIDIA B200 | 180 | RunPod | On-demand | Secure Cloud lowest · 1-GPU instance | $8.99 | — | https://api.runpod.io/graphql | 2026-12-27T01:22:52Z |
+| NVIDIA B300 | 288 | RunPod | On-demand | Secure Cloud lowest · 1-GPU instance | $9.29 | — | https://api.runpod.io/graphql | 2026-12-27T01:22:52Z |
+| NVIDIA B300 SXM6 | 288 | Lambda | On-demand | On-demand list · 8x · 8-GPU instance | $9.50 | — | https://lambda.ai/pricing | 2026-12-27T01:22:52Z |
+| NVIDIA GB200 NVL72 | 186 | CoreWeave | On-demand | On-demand instance · 4-GPU instance | $13.77 | $55.08 | https://www.coreweave.com/pricing | 2026-12-27T01:22:52Z |
+| NVIDIA HGX B200 | 180 | CoreWeave | On-demand | On-demand instance · 8-GPU instance | $14.38 | $115.04 | https://www.coreweave.com/pricing | 2026-12-27T01:22:52Z |
+| NVIDIA HGX B300 | 270 | CoreWeave | On-demand | On-demand instance · 8-GPU instance | $18.80 | $150.40 | https://www.coreweave.com/pricing | 2026-12-27T01:22:52Z |
 
 ## Sources & collection status
 
 | Provider | Status | Records | Source | Method | Collected |
 | --- | --- | ---: | --- | --- | --- |
-| Vast.ai | verified | 24 | https://console.vast.ai/api/v0/bundles | Public marketplace search API: POST https://console.vast.ai/api/v0/bundles (no auth) — on-demand, verified, rentable offers per GPU model; lowest and median $/GPU-hour (dph_total / num_gpus). | 2026-12-26T19:22:59Z |
-| RunPod | verified | 30 | https://www.runpod.io/pricing | Public GraphQL gpuTypes.lowestPrice (gpuCount=1, secureCloud true/false) + official pricing page JSON-LD (Secure Cloud list prices). | 2026-12-26T19:22:59Z |
-| Lambda | verified | 23 | https://lambda.ai/pricing | Official pricing page HTML — self-serve on-demand instances, PRICE/GPU/HR for 8x/4x/2x/1x plans. | 2026-12-26T19:22:59Z |
-| DigitalOcean | verified | 16 | https://www.digitalocean.com/pricing/gpu-droplets | Official GPU Droplets pricing page — 12-month reserved, spot, and on-demand $/GPU/hour. | 2026-12-26T19:22:59Z |
-| CoreWeave | verified | 23 | https://www.coreweave.com/pricing | Official pricing page HTML — on-demand and spot instance $/hour divided by GPU count per instance. | 2026-12-26T19:22:59Z |
+| Vast.ai | verified | 24 | https://console.vast.ai/api/v0/bundles | Public marketplace search API: POST https://console.vast.ai/api/v0/bundles (no auth) — on-demand, verified, rentable offers per GPU model; lowest and median $/GPU-hour (dph_total / num_gpus). | 2026-12-27T01:22:52Z |
+| RunPod | verified | 32 | https://www.runpod.io/pricing | Public GraphQL gpuTypes.lowestPrice (gpuCount=1, secureCloud true/false) + official pricing page JSON-LD (Secure Cloud list prices). | 2026-12-27T01:22:52Z |
+| Lambda | verified | 23 | https://lambda.ai/pricing | Official pricing page HTML — self-serve on-demand instances, PRICE/GPU/HR for 8x/4x/2x/1x plans. | 2026-12-27T01:22:52Z |
+| DigitalOcean | verified | 16 | https://www.digitalocean.com/pricing/gpu-droplets | Official GPU Droplets pricing page — 12-month reserved, spot, and on-demand $/GPU/hour. | 2026-12-27T01:22:52Z |
+| CoreWeave | verified | 23 | https://www.coreweave.com/pricing | Official pricing page HTML — on-demand and spot instance $/hour divided by GPU count per instance. | 2026-12-27T01:22:52Z |
 
 Unavailable sources: none
 
