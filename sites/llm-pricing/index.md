@@ -3,7 +3,7 @@
 > Input, output, and cache token prices per 1M tokens for every model listed on OpenRouter — with a baseline snapshot for future price-change diffs.
 
 - Source: OpenRouter Models API — https://openrouter.ai/api/v1/models
-- Fetched: 2026-12-27T13:22:28Z
+- Fetched: 2026-12-27T19:22:31Z
 - Canonical models: 467 (API entries: 496, aliases: 29)
 - Providers: 58 · Free entries: 15 · Batch variants: 94
 - Unit: USD per 1M tokens
@@ -31,11 +31,11 @@
 
 ## Change log
 
+- 2026-12-27T19:22:31Z — price_diff — models compared: 467, price changes: 10
 - 2026-12-27T13:22:28Z — price_diff — models compared: 467, price changes: 5
 - 2026-12-27T07:22:32Z — price_diff — models compared: 467, price changes: 31
 - 2026-12-27T01:22:28Z — price_diff — models compared: 466, price changes: 17
 - 2026-12-26T19:22:44Z — price_diff — models compared: 464, price changes: 8
-- 2026-12-26T13:22:38Z — price_diff — models compared: 461, price changes: 5
 
 ## Files
 
