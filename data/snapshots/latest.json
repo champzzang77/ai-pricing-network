@@ -1,5 +1,5 @@
 {
-  "captured_at": "2026-12-28T01:22:37Z",
+  "captured_at": "2026-12-28T07:22:52Z",
   "count": 467,
   "models": {
     "moonshotai/kimi-k3.2-flash": {
@@ -475,9 +475,9 @@
       "context_length": 1048576,
       "max_completion_tokens": 65536,
       "price": {
-        "input_per_1m": 0.02,
-        "output_per_1m": 0.15,
-        "cache_read_per_1m": null,
+        "input_per_1m": 0.06,
+        "output_per_1m": 0.36,
+        "cache_read_per_1m": 0.003,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -1867,9 +1867,9 @@
       "context_length": 1048576,
       "max_completion_tokens": 262144,
       "price": {
-        "input_per_1m": 0.075,
-        "output_per_1m": 0.225,
-        "cache_read_per_1m": 0.015,
+        "input_per_1m": 0.4,
+        "output_per_1m": 1.2,
+        "cache_read_per_1m": 0.08,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -4379,9 +4379,9 @@
       "context_length": 262144,
       "max_completion_tokens": 235929,
       "price": {
-        "input_per_1m": 0.05625,
-        "output_per_1m": 0.16875,
-        "cache_read_per_1m": 0.028125,
+        "input_per_1m": 0.075,
+        "output_per_1m": 0.225,
+        "cache_read_per_1m": 0.0375,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -4427,9 +4427,9 @@
       "context_length": 262144,
       "max_completion_tokens": 16384,
       "price": {
-        "input_per_1m": 0.049,
-        "output_per_1m": 0.082,
-        "cache_read_per_1m": 0.025,
+        "input_per_1m": 0.069,
+        "output_per_1m": 0.116,
+        "cache_read_per_1m": 0.034,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -6331,8 +6331,8 @@
       "context_length": 128000,
       "max_completion_tokens": 8192,
       "price": {
-        "input_per_1m": 0.1,
-        "output_per_1m": 0.45,
+        "input_per_1m": 0.2,
+        "output_per_1m": 0.9,
         "cache_read_per_1m": null,
         "cache_write_per_1m": null
       },

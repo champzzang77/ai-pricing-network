@@ -3958,8 +3958,115 @@
         "free_flag": []
       },
       "compared_against": "2026-12-27T19:22:31Z"
+    },
+    {
+      "run_id": "2026-12-28T07:22:52Z",
+      "baseline_snapshot_created": false,
+      "type": "price_diff",
+      "changed": true,
+      "summary": {
+        "models_compared": 467,
+        "added": 0,
+        "removed": 0,
+        "price_changes": 14,
+        "context_changes": 0,
+        "free_flag_changes": 0
+      },
+      "changes": {
+        "price": [
+          {
+            "id": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+            "field": "input_per_1m",
+            "old": 0.1,
+            "new": 0.2
+          },
+          {
+            "id": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+            "field": "output_per_1m",
+            "old": 0.45,
+            "new": 0.9
+          },
+          {
+            "id": "google/gemma-4-26b-a4b-it",
+            "field": "input_per_1m",
+            "old": 0.05625,
+            "new": 0.075
+          },
+          {
+            "id": "google/gemma-4-26b-a4b-it",
+            "field": "output_per_1m",
+            "old": 0.16875,
+            "new": 0.225
+          },
+          {
+            "id": "google/gemma-4-26b-a4b-it",
+            "field": "cache_read_per_1m",
+            "old": 0.028125,
+            "new": 0.0375
+          },
+          {
+            "id": "google/gemma-4-31b-it",
+            "field": "input_per_1m",
+            "old": 0.049,
+            "new": 0.069
+          },
+          {
+            "id": "google/gemma-4-31b-it",
+            "field": "output_per_1m",
+            "old": 0.082,
+            "new": 0.116
+          },
+          {
+            "id": "google/gemma-4-31b-it",
+            "field": "cache_read_per_1m",
+            "old": 0.025,
+            "new": 0.034
+          },
+          {
+            "id": "inclusionai/ling-3.1-flash",
+            "field": "input_per_1m",
+            "old": 0.075,
+            "new": 0.4
+          },
+          {
+            "id": "inclusionai/ling-3.1-flash",
+            "field": "output_per_1m",
+            "old": 0.225,
+            "new": 1.2
+          },
+          {
+            "id": "inclusionai/ling-3.1-flash",
+            "field": "cache_read_per_1m",
+            "old": 0.015,
+            "new": 0.08
+          },
+          {
+            "id": "qwen/qwen4-35b-a3b",
+            "field": "input_per_1m",
+            "old": 0.02,
+            "new": 0.06
+          },
+          {
+            "id": "qwen/qwen4-35b-a3b",
+            "field": "output_per_1m",
+            "old": 0.15,
+            "new": 0.36
+          },
+          {
+            "id": "qwen/qwen4-35b-a3b",
+            "field": "cache_read_per_1m",
+            "old": null,
+            "new": 0.003
+          }
+        ],
+        "added": [],
+        "removed": [],
+        "context": [],
+        "free_flag": []
+      },
+      "compared_against": "2026-12-28T01:22:37Z"
     }
   ],
-  "updated_at": "2026-12-28T01:22:37Z",
+  "updated_at": "2026-12-28T07:22:52Z",
   "note": "Each run compares normalized prices/context/free flags by canonical model id against data/snapshots/latest.json (alias entries starting with '~' are excluded from diffs). The first entry is the baseline snapshot."
 }
