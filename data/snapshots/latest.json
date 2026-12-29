@@ -1,5 +1,5 @@
 {
-  "captured_at": "2026-12-29T13:22:47Z",
+  "captured_at": "2026-12-29T19:22:48Z",
   "count": 462,
   "models": {
     "moonshotai/kimi-k3.2-flash": {
@@ -475,9 +475,9 @@
       "context_length": 1048576,
       "max_completion_tokens": 65536,
       "price": {
-        "input_per_1m": 0.02,
-        "output_per_1m": 0.15,
-        "cache_read_per_1m": null,
+        "input_per_1m": 0.06,
+        "output_per_1m": 0.36,
+        "cache_read_per_1m": 0.003,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -1531,9 +1531,9 @@
       "context_length": 1048576,
       "max_completion_tokens": 524288,
       "price": {
-        "input_per_1m": 0.15,
-        "output_per_1m": 0.6,
-        "cache_read_per_1m": 0.015,
+        "input_per_1m": 0.075,
+        "output_per_1m": 0.3,
+        "cache_read_per_1m": 0.0075,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -4251,7 +4251,7 @@
       "context_length": 1048576,
       "max_completion_tokens": 393216,
       "price": {
-        "input_per_1m": 0.89,
+        "input_per_1m": 0.87894,
         "output_per_1m": 1.5069,
         "cache_read_per_1m": 0.2,
         "cache_write_per_1m": null
@@ -4379,9 +4379,9 @@
       "context_length": 262144,
       "max_completion_tokens": 235929,
       "price": {
-        "input_per_1m": 0.075,
-        "output_per_1m": 0.225,
-        "cache_read_per_1m": 0.0375,
+        "input_per_1m": 0.06375,
+        "output_per_1m": 0.19125,
+        "cache_read_per_1m": 0.031875,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
