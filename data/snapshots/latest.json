@@ -1,5 +1,5 @@
 {
-  "captured_at": "2026-12-28T19:22:34Z",
+  "captured_at": "2026-12-29T01:22:35Z",
   "count": 462,
   "models": {
     "moonshotai/kimi-k3.2-flash": {
@@ -633,7 +633,7 @@
       "is_free": false,
       "is_variable_priced": false,
       "context_length": 1048576,
-      "max_completion_tokens": 64000,
+      "max_completion_tokens": 943718,
       "price": {
         "input_per_1m": 1.0,
         "output_per_1m": 2.7,
@@ -1531,9 +1531,9 @@
       "context_length": 1048576,
       "max_completion_tokens": 524288,
       "price": {
-        "input_per_1m": 0.075,
-        "output_per_1m": 0.3,
-        "cache_read_per_1m": 0.0075,
+        "input_per_1m": 0.15,
+        "output_per_1m": 0.6,
+        "cache_read_per_1m": 0.015,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -4251,8 +4251,8 @@
       "context_length": 1048576,
       "max_completion_tokens": 393216,
       "price": {
-        "input_per_1m": 0.8688,
-        "output_per_1m": 1.5217,
+        "input_per_1m": 0.89,
+        "output_per_1m": 1.5069,
         "cache_read_per_1m": 0.2,
         "cache_write_per_1m": null
       },
@@ -4427,9 +4427,9 @@
       "context_length": 262144,
       "max_completion_tokens": 16384,
       "price": {
-        "input_per_1m": 0.2,
-        "output_per_1m": 0.4,
-        "cache_read_per_1m": null,
+        "input_per_1m": 0.08,
+        "output_per_1m": 0.133,
+        "cache_read_per_1m": 0.04,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -6249,11 +6249,11 @@
       "is_free": false,
       "is_variable_priced": false,
       "context_length": 262144,
-      "max_completion_tokens": 235929,
+      "max_completion_tokens": 16384,
       "price": {
-        "input_per_1m": 0.14,
-        "output_per_1m": 0.8,
-        "cache_read_per_1m": 0.05,
+        "input_per_1m": 0.09,
+        "output_per_1m": 0.55,
+        "cache_read_per_1m": null,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -6267,8 +6267,8 @@
       "context_length": 128000,
       "max_completion_tokens": 8192,
       "price": {
-        "input_per_1m": 0.2,
-        "output_per_1m": 0.9,
+        "input_per_1m": 0.1,
+        "output_per_1m": 0.45,
         "cache_read_per_1m": null,
         "cache_write_per_1m": null
       },
