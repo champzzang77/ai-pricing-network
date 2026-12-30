@@ -1,5 +1,5 @@
 {
-  "captured_at": "2026-12-30T13:22:26Z",
+  "captured_at": "2026-12-30T19:22:28Z",
   "count": 462,
   "models": {
     "moonshotai/kimi-k3.2-flash": {
@@ -1531,9 +1531,9 @@
       "context_length": 1048576,
       "max_completion_tokens": 524288,
       "price": {
-        "input_per_1m": 0.15,
-        "output_per_1m": 0.6,
-        "cache_read_per_1m": 0.015,
+        "input_per_1m": 0.075,
+        "output_per_1m": 0.3,
+        "cache_read_per_1m": 0.0075,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -4251,9 +4251,9 @@
       "context_length": 1048576,
       "max_completion_tokens": 393216,
       "price": {
-        "input_per_1m": 0.9,
-        "output_per_1m": 1.7,
-        "cache_read_per_1m": 0.08,
+        "input_per_1m": 0.89908,
+        "output_per_1m": 1.79816,
+        "cache_read_per_1m": 0.07448,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -4427,9 +4427,9 @@
       "context_length": 262144,
       "max_completion_tokens": 16384,
       "price": {
-        "input_per_1m": 0.061,
-        "output_per_1m": 0.103,
-        "cache_read_per_1m": 0.031,
+        "input_per_1m": 0.087,
+        "output_per_1m": 0.146,
+        "cache_read_per_1m": 0.044,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
