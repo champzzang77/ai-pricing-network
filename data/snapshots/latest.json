@@ -1,6 +1,6 @@
 {
-  "captured_at": "2026-12-31T07:22:38Z",
-  "count": 462,
+  "captured_at": "2026-12-31T13:22:28Z",
+  "count": 459,
   "models": {
     "moonshotai/kimi-k3.2-flash": {
       "name": "MoonshotAI: Kimi K3.2 Flash",
@@ -347,9 +347,9 @@
       "context_length": 1048576,
       "max_completion_tokens": 393216,
       "price": {
-        "input_per_1m": 0.3,
-        "output_per_1m": 1.2,
-        "cache_read_per_1m": 0.006,
+        "input_per_1m": 0.15,
+        "output_per_1m": 0.6,
+        "cache_read_per_1m": 0.003,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -475,9 +475,9 @@
       "context_length": 1048576,
       "max_completion_tokens": 65536,
       "price": {
-        "input_per_1m": 0.06,
-        "output_per_1m": 0.36,
-        "cache_read_per_1m": 0.003,
+        "input_per_1m": 0.02,
+        "output_per_1m": 0.15,
+        "cache_read_per_1m": null,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -587,8 +587,8 @@
       "context_length": 1048576,
       "max_completion_tokens": 131072,
       "price": {
-        "input_per_1m": 0.5,
-        "output_per_1m": 1.498,
+        "input_per_1m": 0.468,
+        "output_per_1m": 1.403,
         "cache_read_per_1m": 0.015,
         "cache_write_per_1m": null
       },
@@ -1609,11 +1609,11 @@
       "is_free": false,
       "is_variable_priced": false,
       "context_length": 1048576,
-      "max_completion_tokens": 131072,
+      "max_completion_tokens": 943718,
       "price": {
-        "input_per_1m": 0.125,
-        "output_per_1m": 0.4,
-        "cache_read_per_1m": 0.015,
+        "input_per_1m": 0.26,
+        "output_per_1m": 1.0,
+        "cache_read_per_1m": 0.04,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -4427,9 +4427,9 @@
       "context_length": 262144,
       "max_completion_tokens": 16384,
       "price": {
-        "input_per_1m": 0.076,
-        "output_per_1m": 0.127,
-        "cache_read_per_1m": 0.038,
+        "input_per_1m": 0.059,
+        "output_per_1m": 0.098,
+        "cache_read_per_1m": 0.029,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -6098,38 +6098,6 @@
       },
       "per_request_usd": null
     },
-    "mistralai/codestral-2508": {
-      "name": "Mistral: Codestral 2508",
-      "provider": "mistralai",
-      "variant": null,
-      "is_free": false,
-      "is_variable_priced": false,
-      "context_length": 256000,
-      "max_completion_tokens": 204800,
-      "price": {
-        "input_per_1m": 0.3,
-        "output_per_1m": 0.9,
-        "cache_read_per_1m": 0.03,
-        "cache_write_per_1m": null
-      },
-      "per_request_usd": null
-    },
-    "mistralai/codestral-2508:batch": {
-      "name": "Mistral: Codestral 2508 (batch)",
-      "provider": "mistralai",
-      "variant": "batch",
-      "is_free": false,
-      "is_variable_priced": false,
-      "context_length": 256000,
-      "max_completion_tokens": 204800,
-      "price": {
-        "input_per_1m": 0.15,
-        "output_per_1m": 0.45,
-        "cache_read_per_1m": 0.015,
-        "cache_write_per_1m": null
-      },
-      "per_request_usd": null
-    },
     "qwen/qwen3-coder-30b-a3b-instruct": {
       "name": "Qwen: Qwen3 Coder 30B A3B Instruct",
       "provider": "qwen",
@@ -6797,22 +6765,6 @@
       "price": {
         "input_per_1m": 1.0,
         "output_per_1m": 1.0,
-        "cache_read_per_1m": null,
-        "cache_write_per_1m": null
-      },
-      "per_request_usd": null
-    },
-    "microsoft/phi-4": {
-      "name": "Microsoft: Phi 4",
-      "provider": "microsoft",
-      "variant": null,
-      "is_free": false,
-      "is_variable_priced": false,
-      "context_length": 16384,
-      "max_completion_tokens": 14745,
-      "price": {
-        "input_per_1m": 0.07,
-        "output_per_1m": 0.14,
         "cache_read_per_1m": null,
         "cache_write_per_1m": null
       },

@@ -5285,8 +5285,119 @@
         "free_flag": []
       },
       "compared_against": "2026-12-31T01:22:54Z"
+    },
+    {
+      "run_id": "2026-12-31T13:22:28Z",
+      "baseline_snapshot_created": false,
+      "type": "price_diff",
+      "changed": true,
+      "summary": {
+        "models_compared": 459,
+        "added": 0,
+        "removed": 3,
+        "price_changes": 14,
+        "context_changes": 0,
+        "free_flag_changes": 0
+      },
+      "changes": {
+        "price": [
+          {
+            "id": "amazon/ergo-1.0:batch",
+            "field": "input_per_1m",
+            "old": 0.5,
+            "new": 0.468
+          },
+          {
+            "id": "amazon/ergo-1.0:batch",
+            "field": "output_per_1m",
+            "old": 1.498,
+            "new": 1.403
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1214",
+            "field": "input_per_1m",
+            "old": 0.3,
+            "new": 0.15
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1214",
+            "field": "output_per_1m",
+            "old": 1.2,
+            "new": 0.6
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1214",
+            "field": "cache_read_per_1m",
+            "old": 0.006,
+            "new": 0.003
+          },
+          {
+            "id": "google/gemma-4-31b-it",
+            "field": "input_per_1m",
+            "old": 0.076,
+            "new": 0.059
+          },
+          {
+            "id": "google/gemma-4-31b-it",
+            "field": "output_per_1m",
+            "old": 0.127,
+            "new": 0.098
+          },
+          {
+            "id": "google/gemma-4-31b-it",
+            "field": "cache_read_per_1m",
+            "old": 0.038,
+            "new": 0.029
+          },
+          {
+            "id": "qwen/qwen4-35b-a3b",
+            "field": "input_per_1m",
+            "old": 0.06,
+            "new": 0.02
+          },
+          {
+            "id": "qwen/qwen4-35b-a3b",
+            "field": "output_per_1m",
+            "old": 0.36,
+            "new": 0.15
+          },
+          {
+            "id": "qwen/qwen4-35b-a3b",
+            "field": "cache_read_per_1m",
+            "old": 0.003,
+            "new": null
+          },
+          {
+            "id": "reflection/beam-1.0-501b-a23b",
+            "field": "input_per_1m",
+            "old": 0.125,
+            "new": 0.26
+          },
+          {
+            "id": "reflection/beam-1.0-501b-a23b",
+            "field": "output_per_1m",
+            "old": 0.4,
+            "new": 1.0
+          },
+          {
+            "id": "reflection/beam-1.0-501b-a23b",
+            "field": "cache_read_per_1m",
+            "old": 0.015,
+            "new": 0.04
+          }
+        ],
+        "added": [],
+        "removed": [
+          "microsoft/phi-4",
+          "mistralai/codestral-2508",
+          "mistralai/codestral-2508:batch"
+        ],
+        "context": [],
+        "free_flag": []
+      },
+      "compared_against": "2026-12-31T07:22:38Z"
     }
   ],
-  "updated_at": "2026-12-31T07:22:38Z",
+  "updated_at": "2026-12-31T13:22:28Z",
   "note": "Each run compares normalized prices/context/free flags by canonical model id against data/snapshots/latest.json (alias entries starting with '~' are excluded from diffs). The first entry is the baseline snapshot."
 }
