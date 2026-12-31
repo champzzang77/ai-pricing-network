@@ -3,7 +3,7 @@
 > Input, output, and cache token prices per 1M tokens for every model listed on OpenRouter — with a baseline snapshot for future price-change diffs.
 
 - Source: OpenRouter Models API — https://openrouter.ai/api/v1/models
-- Fetched: 2026-12-30T19:22:28Z
+- Fetched: 2026-12-31T01:22:54Z
 - Canonical models: 462 (API entries: 491, aliases: 29)
 - Providers: 58 · Free entries: 15 · Batch variants: 93
 - Unit: USD per 1M tokens
@@ -21,8 +21,8 @@
 | Google: Gemini 4 Neon | `google/gemini-4-neon` | Google | $3.00 | $15.00 | $0.15 | 1.05M | Google flagship |
 | Google: Gemini 3.8 Flash | `google/gemini-3.8-flash` | Google | $0.825 | $4.12 | $0.0825 | 1.05M | Google flash |
 | Google: Gemini 3.5 Flash Lite | `google/gemini-3.5-flash-lite` | Google | $0.30 | $2.50 | $0.03 | 1.05M | Google lite |
-| DeepSeek: DeepSeek V4.1 Flash | `deepseek/deepseek-v4.1-flash` | DeepSeek | $0.05 | $0.24 | $0.018 | 1.05M | DeepSeek value |
-| DeepSeek: DeepSeek V4 Pro 0423 | `deepseek/deepseek-v4-pro` | DeepSeek | $0.89908 | $1.80 | $0.07448 | 1.05M | DeepSeek pro |
+| DeepSeek: DeepSeek V4.1 Flash | `deepseek/deepseek-v4.1-flash` | DeepSeek | $0.05 | $0.24 | $0.024 | 1.05M | DeepSeek value |
+| DeepSeek: DeepSeek V4 Pro 0423 | `deepseek/deepseek-v4-pro` | DeepSeek | $0.90 | $1.70 | $0.08 | 1.05M | DeepSeek pro |
 | SpaceXSI: Grok 4.7 | `x-ai/grok-4.7` | SpaceXSI | $2.00 | $6.00 | $0.50 | 500K | xAI |
 | Qwen: Qwen3 Coder 480B A35B | `qwen/qwen3-coder` | Qwen | $0.30 | $1.00 | $0.10 | 262K | Qwen open-weight |
 | Z.ai: GLM 5.3 | `z-ai/glm-5.3` | Z.ai | $0.0774 | $1.55 | $0.0765 | 1.05M | Z.ai open-weight |
@@ -31,11 +31,11 @@
 
 ## Change log
 
+- 2026-12-31T01:22:54Z — price_diff — models compared: 462, price changes: 20
 - 2026-12-30T19:22:28Z — price_diff — models compared: 462, price changes: 9
 - 2026-12-30T13:22:26Z — price_diff — models compared: 462, price changes: 14
 - 2026-12-30T07:23:01Z — no_change — models compared: 462, price changes: 0
 - 2026-12-30T07:22:47Z — price_diff — models compared: 462, price changes: 12
-- 2026-12-30T01:22:30Z — price_diff — models compared: 462, price changes: 18
 
 ## Files
 

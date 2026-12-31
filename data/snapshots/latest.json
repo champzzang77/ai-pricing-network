@@ -1,5 +1,5 @@
 {
-  "captured_at": "2026-12-30T19:22:28Z",
+  "captured_at": "2026-12-31T01:22:54Z",
   "count": 462,
   "models": {
     "moonshotai/kimi-k3.2-flash": {
@@ -347,9 +347,9 @@
       "context_length": 1048576,
       "max_completion_tokens": 393216,
       "price": {
-        "input_per_1m": 0.15,
-        "output_per_1m": 0.6,
-        "cache_read_per_1m": 0.003,
+        "input_per_1m": 0.3,
+        "output_per_1m": 1.2,
+        "cache_read_per_1m": 0.006,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -587,8 +587,8 @@
       "context_length": 1048576,
       "max_completion_tokens": 131072,
       "price": {
-        "input_per_1m": 0.496,
-        "output_per_1m": 1.451,
+        "input_per_1m": 0.458,
+        "output_per_1m": 1.338,
         "cache_read_per_1m": 0.015,
         "cache_write_per_1m": null
       },
@@ -1531,9 +1531,9 @@
       "context_length": 1048576,
       "max_completion_tokens": 524288,
       "price": {
-        "input_per_1m": 0.075,
-        "output_per_1m": 0.3,
-        "cache_read_per_1m": 0.0075,
+        "input_per_1m": 0.15,
+        "output_per_1m": 0.6,
+        "cache_read_per_1m": 0.015,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -2445,7 +2445,7 @@
       "price": {
         "input_per_1m": 0.05,
         "output_per_1m": 0.24,
-        "cache_read_per_1m": 0.018,
+        "cache_read_per_1m": 0.024,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -2875,9 +2875,9 @@
       "context_length": 262144,
       "max_completion_tokens": 235929,
       "price": {
-        "input_per_1m": 0.16,
-        "output_per_1m": 2.0,
-        "cache_read_per_1m": 0.04,
+        "input_per_1m": 0.12,
+        "output_per_1m": 1.5,
+        "cache_read_per_1m": 0.03,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -4251,9 +4251,9 @@
       "context_length": 1048576,
       "max_completion_tokens": 393216,
       "price": {
-        "input_per_1m": 0.89908,
-        "output_per_1m": 1.79816,
-        "cache_read_per_1m": 0.07448,
+        "input_per_1m": 0.9,
+        "output_per_1m": 1.7,
+        "cache_read_per_1m": 0.08,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -6029,7 +6029,7 @@
       "price": {
         "input_per_1m": 0.0296,
         "output_per_1m": 0.136,
-        "cache_read_per_1m": null,
+        "cache_read_per_1m": 0.0148,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -6077,7 +6077,7 @@
       "price": {
         "input_per_1m": 0.024,
         "output_per_1m": 0.112,
-        "cache_read_per_1m": null,
+        "cache_read_per_1m": 0.012,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
@@ -6585,11 +6585,11 @@
       "is_free": false,
       "is_variable_priced": false,
       "context_length": 131072,
-      "max_completion_tokens": 16384,
+      "max_completion_tokens": 117964,
       "price": {
-        "input_per_1m": 0.05,
-        "output_per_1m": 0.1,
-        "cache_read_per_1m": null,
+        "input_per_1m": 0.04,
+        "output_per_1m": 0.05,
+        "cache_read_per_1m": 0.02,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
