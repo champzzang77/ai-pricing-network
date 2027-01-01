@@ -2,7 +2,7 @@
 > Input, output, and cache token prices per 1M tokens for every model listed on OpenRouter — with a baseline snapshot for future price-change diffs.
 
 Canonical: https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/
-Source: OpenRouter Models API (https://openrouter.ai/api/v1/models) — fetched 2027-01-01T07:22:30Z
+Source: OpenRouter Models API (https://openrouter.ai/api/v1/models) — fetched 2027-01-01T13:22:22Z
 Unit: USD per 1,000,000 tokens. Currency: USD.
 No prices are estimated; all values come from the live API response.
 
@@ -11,7 +11,7 @@ No prices are estimated; all values come from the live API response.
 - Providers: 57
 - Free entries: 15 (13 canonical)
 - Variants (canonical): standard 332, batch 92, free 12, tee 24
-- Models with tiered/time price overrides: 79
+- Models with tiered/time price overrides: 80
 
 ## Machine-readable files
 - [data.json](https://champzzang77.github.io/ai-pricing-network/sites/llm-pricing/data.json): full catalog, providers, stats, diff log summary, sponsor config state
@@ -28,9 +28,9 @@ No prices are estimated; all values come from the live API response.
 - anthropic/claude-sonnet-5.5 (Anthropic: Claude Sonnet 5.5): $2.00 / $10.00 / $0.10, context 1,000,000 [Anthropic balanced]
 - anthropic/claude-haiku-5.5 (Anthropic: Claude Haiku 5.5): $0.10 / $0.50 / $0.01, context 1,000,000 [Anthropic small]
 - google/gemini-4-neon (Google: Gemini 4 Neon): $3.00 / $15.00 / $0.15, context 1,048,576 [Google flagship]
-- google/gemini-3.8-flash (Google: Gemini 3.8 Flash): $0.825 / $4.12 / $0.0825, context 1,048,576 [Google flash]
+- google/gemini-3.8-flash (Google: Gemini 3.8 Flash): $1.65 / $8.25 / $0.165, context 1,048,576 [Google flash]
 - google/gemini-3.5-flash-lite (Google: Gemini 3.5 Flash Lite): $0.30 / $2.50 / $0.03, context 1,048,576 [Google lite]
-- deepseek/deepseek-v4.1-flash (DeepSeek: DeepSeek V4.1 Flash): $0.13 / $0.59 / $0.002, context 1,048,576 [DeepSeek value]
+- deepseek/deepseek-v4.1-flash (DeepSeek: DeepSeek V4.1 Flash): $0.05 / $0.24 / $0.024, context 1,048,576 [DeepSeek value]
 - deepseek/deepseek-v4-pro (DeepSeek: DeepSeek V4 Pro 0423): $1.30 / $2.60 / $0.10, context 1,048,576 [DeepSeek pro]
 - x-ai/grok-4.7 (SpaceXSI: Grok 4.7): $2.00 / $6.00 / $0.50, context 500,000 [xAI]
 - qwen/qwen3-coder (Qwen: Qwen3 Coder 480B A35B): $0.30 / $1.00 / $0.10, context 262,144 [Qwen open-weight]

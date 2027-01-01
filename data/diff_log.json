@@ -5695,8 +5695,247 @@
         "free_flag": []
       },
       "compared_against": "2027-01-01T01:22:17Z"
+    },
+    {
+      "run_id": "2027-01-01T13:22:22Z",
+      "baseline_snapshot_created": false,
+      "type": "price_diff",
+      "changed": true,
+      "summary": {
+        "models_compared": 460,
+        "added": 0,
+        "removed": 0,
+        "price_changes": 36,
+        "context_changes": 0,
+        "free_flag_changes": 0
+      },
+      "changes": {
+        "price": [
+          {
+            "id": "deepseek/deepseek-v4.1-flash",
+            "field": "input_per_1m",
+            "old": 0.13,
+            "new": 0.05
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash",
+            "field": "output_per_1m",
+            "old": 0.59,
+            "new": 0.24
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash",
+            "field": "cache_read_per_1m",
+            "old": 0.002,
+            "new": 0.024
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1214",
+            "field": "input_per_1m",
+            "old": 0.03,
+            "new": 0.15
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1214",
+            "field": "output_per_1m",
+            "old": 0.12,
+            "new": 0.6
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1214",
+            "field": "cache_read_per_1m",
+            "old": 0.0006,
+            "new": 0.003
+          },
+          {
+            "id": "google/gemini-3.6-flash",
+            "field": "input_per_1m",
+            "old": 0.75,
+            "new": 1.5
+          },
+          {
+            "id": "google/gemini-3.6-flash",
+            "field": "output_per_1m",
+            "old": 3.75,
+            "new": 7.5
+          },
+          {
+            "id": "google/gemini-3.6-flash",
+            "field": "cache_read_per_1m",
+            "old": 0.075,
+            "new": 0.15
+          },
+          {
+            "id": "google/gemini-3.6-flash",
+            "field": "cache_write_per_1m",
+            "old": 0.041667,
+            "new": 0.083333
+          },
+          {
+            "id": "google/gemini-3.6-flash:batch",
+            "field": "input_per_1m",
+            "old": 0.375,
+            "new": 0.75
+          },
+          {
+            "id": "google/gemini-3.6-flash:batch",
+            "field": "output_per_1m",
+            "old": 1.875,
+            "new": 3.75
+          },
+          {
+            "id": "google/gemini-3.6-flash:batch",
+            "field": "cache_read_per_1m",
+            "old": 0.0375,
+            "new": 0.075
+          },
+          {
+            "id": "google/gemini-3.6-flash:batch",
+            "field": "cache_write_per_1m",
+            "old": 0.041667,
+            "new": 0.083333
+          },
+          {
+            "id": "google/gemini-3.7-flash",
+            "field": "input_per_1m",
+            "old": 0.75,
+            "new": 1.5
+          },
+          {
+            "id": "google/gemini-3.7-flash",
+            "field": "output_per_1m",
+            "old": 3.75,
+            "new": 7.5
+          },
+          {
+            "id": "google/gemini-3.7-flash",
+            "field": "cache_read_per_1m",
+            "old": 0.075,
+            "new": 0.15
+          },
+          {
+            "id": "google/gemini-3.7-flash",
+            "field": "cache_write_per_1m",
+            "old": 0.041667,
+            "new": 0.083333
+          },
+          {
+            "id": "google/gemini-3.7-flash:batch",
+            "field": "input_per_1m",
+            "old": 0.375,
+            "new": 0.75
+          },
+          {
+            "id": "google/gemini-3.7-flash:batch",
+            "field": "output_per_1m",
+            "old": 1.875,
+            "new": 3.75
+          },
+          {
+            "id": "google/gemini-3.7-flash:batch",
+            "field": "cache_read_per_1m",
+            "old": 0.0375,
+            "new": 0.075
+          },
+          {
+            "id": "google/gemini-3.7-flash:batch",
+            "field": "cache_write_per_1m",
+            "old": 0.041667,
+            "new": 0.083333
+          },
+          {
+            "id": "google/gemini-3.8-flash",
+            "field": "input_per_1m",
+            "old": 0.825,
+            "new": 1.65
+          },
+          {
+            "id": "google/gemini-3.8-flash",
+            "field": "output_per_1m",
+            "old": 4.125,
+            "new": 8.25
+          },
+          {
+            "id": "google/gemini-3.8-flash",
+            "field": "cache_read_per_1m",
+            "old": 0.0825,
+            "new": 0.165
+          },
+          {
+            "id": "google/gemini-3.8-flash",
+            "field": "cache_write_per_1m",
+            "old": 0.041667,
+            "new": 0.083333
+          },
+          {
+            "id": "google/gemini-3.8-flash:batch",
+            "field": "input_per_1m",
+            "old": 0.375,
+            "new": 0.75
+          },
+          {
+            "id": "google/gemini-3.8-flash:batch",
+            "field": "output_per_1m",
+            "old": 1.875,
+            "new": 3.75
+          },
+          {
+            "id": "google/gemini-3.8-flash:batch",
+            "field": "cache_read_per_1m",
+            "old": 0.0375,
+            "new": 0.075
+          },
+          {
+            "id": "google/gemini-3.8-flash:batch",
+            "field": "cache_write_per_1m",
+            "old": 0.041667,
+            "new": 0.083333
+          },
+          {
+            "id": "google/gemma-4-31b-it",
+            "field": "input_per_1m",
+            "old": 0.079,
+            "new": 0.059
+          },
+          {
+            "id": "google/gemma-4-31b-it",
+            "field": "output_per_1m",
+            "old": 0.132,
+            "new": 0.098
+          },
+          {
+            "id": "google/gemma-4-31b-it",
+            "field": "cache_read_per_1m",
+            "old": 0.039,
+            "new": 0.029
+          },
+          {
+            "id": "meta-llama/llama-3.1-8b-instruct",
+            "field": "input_per_1m",
+            "old": 0.05,
+            "new": 0.02
+          },
+          {
+            "id": "meta-llama/llama-3.1-8b-instruct",
+            "field": "output_per_1m",
+            "old": 0.08,
+            "new": 0.04
+          },
+          {
+            "id": "meta-llama/llama-3.1-8b-instruct",
+            "field": "cache_read_per_1m",
+            "old": 0.025,
+            "new": null
+          }
+        ],
+        "added": [],
+        "removed": [],
+        "context": [],
+        "free_flag": []
+      },
+      "compared_against": "2027-01-01T07:22:30Z"
     }
   ],
-  "updated_at": "2027-01-01T07:22:30Z",
+  "updated_at": "2027-01-01T13:22:22Z",
   "note": "Each run compares normalized prices/context/free flags by canonical model id against data/snapshots/latest.json (alias entries starting with '~' are excluded from diffs). The first entry is the baseline snapshot."
 }
