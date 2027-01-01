@@ -3,9 +3,9 @@
 > Input, output, and cache token prices per 1M tokens for every model listed on OpenRouter — with a baseline snapshot for future price-change diffs.
 
 - Source: OpenRouter Models API — https://openrouter.ai/api/v1/models
-- Fetched: 2027-01-01T13:22:22Z
-- Canonical models: 460 (API entries: 489, aliases: 29)
-- Providers: 57 · Free entries: 15 · Batch variants: 92
+- Fetched: 2027-01-01T19:22:28Z
+- Canonical models: 461 (API entries: 490, aliases: 29)
+- Providers: 58 · Free entries: 15 · Batch variants: 92
 - Unit: USD per 1M tokens
 
 ## Headline models
@@ -21,21 +21,21 @@
 | Google: Gemini 4 Neon | `google/gemini-4-neon` | Google | $3.00 | $15.00 | $0.15 | 1.05M | Google flagship |
 | Google: Gemini 3.8 Flash | `google/gemini-3.8-flash` | Google | $1.65 | $8.25 | $0.165 | 1.05M | Google flash |
 | Google: Gemini 3.5 Flash Lite | `google/gemini-3.5-flash-lite` | Google | $0.30 | $2.50 | $0.03 | 1.05M | Google lite |
-| DeepSeek: DeepSeek V4.1 Flash | `deepseek/deepseek-v4.1-flash` | DeepSeek | $0.05 | $0.24 | $0.024 | 1.05M | DeepSeek value |
+| DeepSeek: DeepSeek V4.1 Flash | `deepseek/deepseek-v4.1-flash` | DeepSeek | $0.13 | $0.59 | $0.002 | 1.05M | DeepSeek value |
 | DeepSeek: DeepSeek V4 Pro 0423 | `deepseek/deepseek-v4-pro` | DeepSeek | $1.30 | $2.60 | $0.10 | 1.05M | DeepSeek pro |
 | SpaceXSI: Grok 4.7 | `x-ai/grok-4.7` | SpaceXSI | $2.00 | $6.00 | $0.50 | 500K | xAI |
 | Qwen: Qwen3 Coder 480B A35B | `qwen/qwen3-coder` | Qwen | $0.30 | $1.00 | $0.10 | 262K | Qwen open-weight |
 | Z.ai: GLM 5.3 | `z-ai/glm-5.3` | Z.ai | $0.0774 | $1.55 | $0.0765 | 1.05M | Z.ai open-weight |
-| Mistral: Mistral 5 Flash | `mistralai/mistral-5-flash` | Mistral | $0.084 | $0.24 | $0.01 | 1.05M | Mistral |
+| Mistral: Mistral 5 Flash | `mistralai/mistral-5-flash` | Mistral | $0.168 | $0.48 | $0.02 | 1.05M | Mistral |
 | MoonshotAI: Kimi K3.1 Pro | `moonshotai/kimi-k3.1-pro` | MoonshotAI | $0.30 | $8.00 | $0.15 | 1.05M | Moonshot |
 
 ## Change log
 
+- 2027-01-01T19:22:28Z — price_diff — models compared: 461, price changes: 18
 - 2027-01-01T13:22:22Z — price_diff — models compared: 460, price changes: 36
 - 2027-01-01T07:22:30Z — price_diff — models compared: 460, price changes: 11
 - 2027-01-01T01:22:17Z — price_diff — models compared: 460, price changes: 16
 - 2026-12-31T19:22:25Z — price_diff — models compared: 460, price changes: 11
-- 2026-12-31T13:22:28Z — price_diff — models compared: 459, price changes: 14
 
 ## Files
 
