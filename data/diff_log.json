@@ -5487,8 +5487,127 @@
         "free_flag": []
       },
       "compared_against": "2026-12-31T13:22:28Z"
+    },
+    {
+      "run_id": "2027-01-01T01:22:17Z",
+      "baseline_snapshot_created": false,
+      "type": "price_diff",
+      "changed": true,
+      "summary": {
+        "models_compared": 460,
+        "added": 0,
+        "removed": 0,
+        "price_changes": 16,
+        "context_changes": 0,
+        "free_flag_changes": 0
+      },
+      "changes": {
+        "price": [
+          {
+            "id": "google/gemma-3-4b-it",
+            "field": "input_per_1m",
+            "old": 0.05,
+            "new": 0.04
+          },
+          {
+            "id": "google/gemma-3-4b-it",
+            "field": "output_per_1m",
+            "old": 0.1,
+            "new": 0.05
+          },
+          {
+            "id": "google/gemma-3-4b-it",
+            "field": "cache_read_per_1m",
+            "old": null,
+            "new": 0.02
+          },
+          {
+            "id": "google/gemma-4-26b-a4b-it",
+            "field": "input_per_1m",
+            "old": 0.0455,
+            "new": 0.032878
+          },
+          {
+            "id": "google/gemma-4-26b-a4b-it",
+            "field": "output_per_1m",
+            "old": 0.221,
+            "new": 0.120553
+          },
+          {
+            "id": "google/gemma-4-26b-a4b-it",
+            "field": "cache_read_per_1m",
+            "old": 0.02275,
+            "new": 0.009225
+          },
+          {
+            "id": "meta-llama/llama-3.1-8b-instruct",
+            "field": "input_per_1m",
+            "old": 0.02,
+            "new": 0.05
+          },
+          {
+            "id": "meta-llama/llama-3.1-8b-instruct",
+            "field": "output_per_1m",
+            "old": 0.04,
+            "new": 0.08
+          },
+          {
+            "id": "meta-llama/llama-3.1-8b-instruct",
+            "field": "cache_read_per_1m",
+            "old": null,
+            "new": 0.025
+          },
+          {
+            "id": "minimax/minimax-m3.1-flash",
+            "field": "input_per_1m",
+            "old": 0.075,
+            "new": 0.15
+          },
+          {
+            "id": "minimax/minimax-m3.1-flash",
+            "field": "output_per_1m",
+            "old": 0.3,
+            "new": 0.6
+          },
+          {
+            "id": "minimax/minimax-m3.1-flash",
+            "field": "cache_read_per_1m",
+            "old": 0.0075,
+            "new": 0.015
+          },
+          {
+            "id": "qwen/qwen3.5-27b",
+            "field": "input_per_1m",
+            "old": 0.26,
+            "new": 0.195
+          },
+          {
+            "id": "qwen/qwen3.5-27b",
+            "field": "output_per_1m",
+            "old": 2.6,
+            "new": 1.56
+          },
+          {
+            "id": "qwen/qwen3.6-27b",
+            "field": "input_per_1m",
+            "old": 0.45,
+            "new": 0.32
+          },
+          {
+            "id": "qwen/qwen3.6-27b",
+            "field": "cache_read_per_1m",
+            "old": 0.1,
+            "new": null
+          }
+        ],
+        "added": [],
+        "removed": [],
+        "context": [],
+        "free_flag": []
+      },
+      "compared_against": "2026-12-31T19:22:25Z"
     }
   ],
-  "updated_at": "2026-12-31T19:22:25Z",
+  "updated_at": "2027-01-01T01:22:17Z",
   "note": "Each run compares normalized prices/context/free flags by canonical model id against data/snapshots/latest.json (alias entries starting with '~' are excluded from diffs). The first entry is the baseline snapshot."
 }
