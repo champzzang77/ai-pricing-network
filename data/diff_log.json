@@ -6067,8 +6067,169 @@
         "free_flag": []
       },
       "compared_against": "2027-01-01T13:22:22Z"
+    },
+    {
+      "run_id": "2027-01-02T01:22:22Z",
+      "baseline_snapshot_created": false,
+      "type": "price_diff",
+      "changed": true,
+      "summary": {
+        "models_compared": 461,
+        "added": 0,
+        "removed": 0,
+        "price_changes": 23,
+        "context_changes": 0,
+        "free_flag_changes": 0
+      },
+      "changes": {
+        "price": [
+          {
+            "id": "deepseek/deepseek-v4.1-flash",
+            "field": "input_per_1m",
+            "old": 0.13,
+            "new": 0.05
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash",
+            "field": "output_per_1m",
+            "old": 0.59,
+            "new": 0.24
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash",
+            "field": "cache_read_per_1m",
+            "old": 0.002,
+            "new": 0.024
+          },
+          {
+            "id": "google/gemma-4-26b-a4b-it",
+            "field": "input_per_1m",
+            "old": 0.0455,
+            "new": 0.032878
+          },
+          {
+            "id": "google/gemma-4-26b-a4b-it",
+            "field": "output_per_1m",
+            "old": 0.221,
+            "new": 0.120553
+          },
+          {
+            "id": "google/gemma-4-26b-a4b-it",
+            "field": "cache_read_per_1m",
+            "old": 0.02275,
+            "new": 0.009225
+          },
+          {
+            "id": "meta-llama/llama-3.1-8b-instruct",
+            "field": "input_per_1m",
+            "old": 0.02,
+            "new": 0.05
+          },
+          {
+            "id": "meta-llama/llama-3.1-8b-instruct",
+            "field": "output_per_1m",
+            "old": 0.04,
+            "new": 0.08
+          },
+          {
+            "id": "meta-llama/llama-3.1-8b-instruct",
+            "field": "cache_read_per_1m",
+            "old": null,
+            "new": 0.025
+          },
+          {
+            "id": "minimax/minimax-m3.1-flash",
+            "field": "input_per_1m",
+            "old": 0.075,
+            "new": 0.15
+          },
+          {
+            "id": "minimax/minimax-m3.1-flash",
+            "field": "output_per_1m",
+            "old": 0.3,
+            "new": 0.6
+          },
+          {
+            "id": "minimax/minimax-m3.1-flash",
+            "field": "cache_read_per_1m",
+            "old": 0.0075,
+            "new": 0.015
+          },
+          {
+            "id": "mistralai/mistral-large-2512",
+            "field": "cache_read_per_1m",
+            "old": null,
+            "new": 0.05
+          },
+          {
+            "id": "mistralai/mistral-medium-3-5",
+            "field": "cache_read_per_1m",
+            "old": null,
+            "new": 0.15
+          },
+          {
+            "id": "mistralai/mistral-medium-3-5:batch",
+            "field": "cache_read_per_1m",
+            "old": null,
+            "new": 0.075
+          },
+          {
+            "id": "qwen/qwen3-coder-30b-a3b-instruct",
+            "field": "input_per_1m",
+            "old": 0.07,
+            "new": 0.15
+          },
+          {
+            "id": "qwen/qwen3-coder-30b-a3b-instruct",
+            "field": "output_per_1m",
+            "old": 0.28,
+            "new": 0.6
+          },
+          {
+            "id": "river/river-1-base",
+            "field": "input_per_1m",
+            "old": 1.0,
+            "new": 0.5
+          },
+          {
+            "id": "river/river-1-base",
+            "field": "output_per_1m",
+            "old": 5.0,
+            "new": 2.5
+          },
+          {
+            "id": "river/river-1-base",
+            "field": "cache_read_per_1m",
+            "old": 0.1,
+            "new": 0.05
+          },
+          {
+            "id": "z-ai/glm-5.1",
+            "field": "input_per_1m",
+            "old": 1.95,
+            "new": 1.19
+          },
+          {
+            "id": "z-ai/glm-5.1",
+            "field": "output_per_1m",
+            "old": 6.2,
+            "new": 3.74
+          },
+          {
+            "id": "z-ai/glm-5.1",
+            "field": "cache_read_per_1m",
+            "old": 0.312,
+            "new": 0.6
+          }
+        ],
+        "added": [],
+        "removed": [],
+        "context": [],
+        "free_flag": []
+      },
+      "compared_against": "2027-01-01T19:22:28Z"
     }
   ],
-  "updated_at": "2027-01-01T19:22:28Z",
+  "updated_at": "2027-01-02T01:22:22Z",
   "note": "Each run compares normalized prices/context/free flags by canonical model id against data/snapshots/latest.json (alias entries starting with '~' are excluded from diffs). The first entry is the baseline snapshot."
 }
