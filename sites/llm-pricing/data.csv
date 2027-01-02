@@ -307,7 +307,7 @@ z-ai/glm-5.1:tee,Z.ai: GLM 5.1 (TEE),z-ai,Z.ai,tee,False,False,,202752,65535,1.9
 google/gemma-4-26b-a4b-it,Google: Gemma 4 26B A4B ,google,Google,standard,False,False,,262144,235929,0.032878,0.120553,0.009225,,True,False,https://openrouter.ai/google/gemma-4-26b-a4b-it
 google/gemma-4-26b-a4b-it:free,Google: Gemma 4 26B A4B  (free),google,Google,free,True,False,,262144,32768,0.0,0.0,,,True,False,https://openrouter.ai/google/gemma-4-26b-a4b-it:free
 google/gemma-4-26b-a4b-it:tee,Google: Gemma 4 26B A4B  (TEE),google,Google,tee,False,False,,262144,235929,0.032,0.117,0.00864,,True,False,https://openrouter.ai/google/gemma-4-26b-a4b-it:tee
-google/gemma-4-31b-it,Google: Gemma 4 31B,google,Google,standard,False,False,,262144,16384,0.059,0.098,0.029,,True,False,https://openrouter.ai/google/gemma-4-31b-it
+google/gemma-4-31b-it,Google: Gemma 4 31B,google,Google,standard,False,False,,262144,16384,0.083,0.14,0.042,,True,False,https://openrouter.ai/google/gemma-4-31b-it
 google/gemma-4-31b-it:free,Google: Gemma 4 31B (free),google,Google,free,True,False,,262144,32768,0.0,0.0,,,True,False,https://openrouter.ai/google/gemma-4-31b-it:free
 google/gemma-4-31b-it:tee,Google: Gemma 4 31B (TEE),google,Google,tee,False,False,,262144,65536,0.095,0.29,0.05605,,True,False,https://openrouter.ai/google/gemma-4-31b-it:tee
 qwen/qwen3.6-plus,Qwen: Qwen3.6 Plus,qwen,Qwen,standard,False,False,,1000000,65536,0.325,1.95,0.0325,0.40625,False,False,https://openrouter.ai/qwen/qwen3.6-plus

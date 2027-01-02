@@ -6289,8 +6289,49 @@
         "free_flag": []
       },
       "compared_against": "2027-01-02T01:22:22Z"
+    },
+    {
+      "run_id": "2027-01-02T13:22:16Z",
+      "baseline_snapshot_created": false,
+      "type": "price_diff",
+      "changed": true,
+      "summary": {
+        "models_compared": 462,
+        "added": 0,
+        "removed": 0,
+        "price_changes": 3,
+        "context_changes": 0,
+        "free_flag_changes": 0
+      },
+      "changes": {
+        "price": [
+          {
+            "id": "google/gemma-4-31b-it",
+            "field": "input_per_1m",
+            "old": 0.059,
+            "new": 0.083
+          },
+          {
+            "id": "google/gemma-4-31b-it",
+            "field": "output_per_1m",
+            "old": 0.098,
+            "new": 0.14
+          },
+          {
+            "id": "google/gemma-4-31b-it",
+            "field": "cache_read_per_1m",
+            "old": 0.029,
+            "new": 0.042
+          }
+        ],
+        "added": [],
+        "removed": [],
+        "context": [],
+        "free_flag": []
+      },
+      "compared_against": "2027-01-02T07:22:19Z"
     }
   ],
-  "updated_at": "2027-01-02T07:22:19Z",
+  "updated_at": "2027-01-02T13:22:16Z",
   "note": "Each run compares normalized prices/context/free flags by canonical model id against data/snapshots/latest.json (alias entries starting with '~' are excluded from diffs). The first entry is the baseline snapshot."
 }

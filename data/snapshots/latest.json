@@ -1,5 +1,5 @@
 {
-  "captured_at": "2027-01-02T07:22:19Z",
+  "captured_at": "2027-01-02T13:22:16Z",
   "count": 462,
   "models": {
     "river/river-1-base": {
@@ -4475,9 +4475,9 @@
       "context_length": 262144,
       "max_completion_tokens": 16384,
       "price": {
-        "input_per_1m": 0.059,
-        "output_per_1m": 0.098,
-        "cache_read_per_1m": 0.029,
+        "input_per_1m": 0.083,
+        "output_per_1m": 0.14,
+        "cache_read_per_1m": 0.042,
         "cache_write_per_1m": null
       },
       "per_request_usd": null
